@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MapPin } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -31,6 +31,9 @@ export function SiteFooter() {
           <p className="flex items-start gap-2.5 text-sm leading-6 text-slate-300">
             <Clock3 className="mt-1 shrink-0 text-emerald" size={16} /> Monday–Friday, 8:00 am–5:00 pm EAT
           </p>
+          <a className="mt-3 flex items-start gap-2.5 text-sm leading-6 text-slate-300 transition hover:text-white" href="mailto:info@vemarsconsultancy.co.ke">
+            <Mail className="mt-1 shrink-0 text-emerald" size={16} /> info@vemarsconsultancy.co.ke
+          </a>
           <Link className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-300 hover:text-white" href="/contact">
             Let&apos;s talk <ArrowUpRight size={15} />
           </Link>

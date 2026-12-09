@@ -11,6 +11,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": "AccountingService",
   name: "Vemars Consultancy",
+  email: "info@vemarsconsultancy.co.ke",
   description: "Bookkeeping, accounting, tax filing and payroll consultancy serving businesses and professionals across Kenya.",
   areaServed: { "@type": "Country", name: "Kenya" },
   serviceType: ["Bookkeeping", "Accounting", "Tax preparation", "Payroll services"],

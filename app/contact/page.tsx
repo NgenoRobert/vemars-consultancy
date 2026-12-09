@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 
 export const metadata: Metadata = {
@@ -45,11 +45,11 @@ export default function ContactPage() {
                   <span><span className="block text-sm font-bold text-navy">WhatsApp us</span><span className="mt-1 block text-sm text-slate-600">Start a conversation in WhatsApp</span></span>
                 </a>
                 <div className="flex gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Phone size={19} /></span>
-                  <div><h3 className="text-sm font-bold text-navy">Phone & email</h3><p className="mt-1 text-sm leading-6 text-slate-600">Share your preferred contact details in the form and we’ll respond through your preferred channel.</p></div>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Mail size={19} /></span>
+                  <div><h3 className="text-sm font-bold text-navy">Email us</h3><a className="mt-1 inline-block text-sm text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-emerald" href="mailto:info@vemarsconsultancy.co.ke">info@vemarsconsultancy.co.ke</a></div>
                 </div>
                 <div className="flex gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Mail size={19} /></span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Clock3 size={19} /></span>
                   <div><h3 className="text-sm font-bold text-navy">A quick response</h3><p className="mt-1 text-sm text-slate-600">We aim to get back to you within one business day.</p></div>
                 </div>
               </div>
