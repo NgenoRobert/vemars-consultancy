@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-navy text-white">
+      <div className="container-wide grid gap-12 py-14 md:grid-cols-[1.4fr_.8fr_1fr] md:py-16">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald text-lg font-black">V</span>
+            <span className="text-lg font-extrabold tracking-tight">vemars <span className="font-medium text-slate-300">consultancy</span></span>
+          </Link>
+          <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
+            Clear books. Confident decisions. Practical bookkeeping, tax and payroll support for Kenyan businesses.
+          </p>
+        </div>
+        <div>
+          <h2 className="mb-4 text-sm font-bold">Explore</h2>
+          <ul className="space-y-3 text-sm text-slate-300">
+            <li><Link className="hover:text-white" href="/services">Our services</Link></li>
+            <li><Link className="hover:text-white" href="/tax-calendar">Tax calendar</Link></li>
+            <li><Link className="hover:text-white" href="/about">About Vemars</Link></li>
+            <li><Link className="hover:text-white" href="/contact">Contact us</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-4 text-sm font-bold">Based in Kenya. Here for you.</h2>
+          <p className="mb-3 flex items-start gap-2.5 text-sm leading-6 text-slate-300">
+            <MapPin className="mt-1 shrink-0 text-emerald" size={16} /> Serving SMEs, professionals and organisations across Kenya.
+          </p>
+          <p className="flex items-start gap-2.5 text-sm leading-6 text-slate-300">
+            <Clock3 className="mt-1 shrink-0 text-emerald" size={16} /> Monday–Friday, 8:00 am–5:00 pm EAT
+          </p>
+          <Link className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-300 hover:text-white" href="/contact">
+            Let&apos;s talk <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="container-wide flex flex-col gap-2 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Vemars Consultancy. All rights reserved.</p>
+          <p>Thoughtful finance support, grounded in Kenya.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
