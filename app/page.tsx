@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, BookOpenCheck,
-  BriefcaseBusiness, Calculator, Check, FileCheck2, Landmark, ShieldCheck,
-  Sparkles, WalletCards,
+  BriefcaseBusiness, Calculator, Check, ClipboardCheck, FileCheck2, Globe2,
+  Landmark, ShieldCheck, Sparkles, TrendingUp, WalletCards,
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 
@@ -27,6 +27,27 @@ const services = [
     description: "Accurate payroll processing and practical support with Kenya’s monthly statutory obligations.",
     bullets: ["Payslips & payroll summaries", "PAYE, NSSF & SHIF", "Affordable Housing Levy"],
     href: "/services#payroll",
+  },
+  {
+    icon: TrendingUp,
+    title: "Budgeting & cash flow",
+    description: "Plan ahead with useful budgets, cash-flow forecasts and business plans built around your goals.",
+    bullets: ["Cash-flow forecasts", "Budgets & performance tracking", "Business plan financials"],
+    href: "/services#planning",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Audit preparation & support",
+    description: "Get your records and schedules organised to make an independent audit process run more smoothly.",
+    bullets: ["Audit-ready reconciliations", "Supporting schedules & records", "Coordination with your auditor"],
+    href: "/services#audit-support",
+  },
+  {
+    icon: Globe2,
+    title: "Business websites",
+    description: "Create a polished online home for your business with a clear, mobile-friendly website.",
+    bullets: ["Business websites & landing pages", "Mobile-friendly design", "Contact forms & enquiry flows"],
+    href: "/services#web-development",
   },
 ];
 

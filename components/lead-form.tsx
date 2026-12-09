@@ -12,6 +12,9 @@ const services = [
   "Bookkeeping & accounting",
   "KRA tax filing",
   "Payroll & statutory compliance",
+  "Budgeting, cash flow & business plans",
+  "Audit preparation & support",
+  "Business website development",
   "A little bit of everything",
 ];
 
