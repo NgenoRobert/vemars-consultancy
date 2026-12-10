@@ -6,10 +6,13 @@ A mobile-first Next.js App Router website for Vemars Consultancy, styled with Ta
 
 1. Install Node.js 18.17 or later.
 2. Run `npm install`.
-3. Optionally copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_NUMBER` to Vemars' WhatsApp number in international format (digits only, including the 254 country code).
-4. Run `npm run dev` and open the local URL printed by Next.js.
+3. Run `npm run dev` and open the local URL printed by Next.js.
 
-Without a configured WhatsApp number, the contact form and WhatsApp button open WhatsApp with a prefilled message so the visitor can select a recipient.
+The WhatsApp links and enquiry form open a prefilled message to Vemars at +254 788 888 496.
+
+## Website analytics
+
+The site includes Vercel Web Analytics. After deploying, open the Vercel project dashboard, select **Analytics**, and enable Web Analytics to see visitor and page-view data.
 
 ## Available commands
 

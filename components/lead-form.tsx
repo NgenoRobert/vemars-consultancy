@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 type LeadFormProps = {
   compact?: boolean;
@@ -47,11 +48,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
       `Service: ${service || "Not specified"}`,
       details ? `A little more about what I need: ${details}` : "",
     ].filter(Boolean).join("\n");
-    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-    const url = number
-      ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
-      : `https://wa.me/?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
     setSent(true);
   }
 

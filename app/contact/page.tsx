@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
+import { getWhatsAppUrl, WHATSAPP_DISPLAY_NUMBER } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact Vemars Consultancy | Book a Free Consultation",
@@ -40,9 +41,9 @@ export default function ContactPage() {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><MapPin size={19} /></span>
                   <div><h3 className="text-sm font-bold text-navy">Service area</h3><p className="mt-1 text-sm text-slate-600">Nairobi and organisations across Kenya</p></div>
                 </div>
-                <a className="flex gap-3 rounded-xl transition hover:bg-white/70" href="https://wa.me/?text=Hello%20Vemars%20Consultancy%2C%20I%20would%20like%20to%20ask%20about%20your%20accounting%20services." target="_blank" rel="noreferrer">
+                <a className="flex gap-3 rounded-xl transition hover:bg-white/70" href={getWhatsAppUrl("Hello Vemars Consultancy, I would like to ask about your accounting services.")} target="_blank" rel="noreferrer">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><MessageCircle size={19} /></span>
-                  <span><span className="block text-sm font-bold text-navy">WhatsApp us</span><span className="mt-1 block text-sm text-slate-600">Start a conversation in WhatsApp</span></span>
+                  <span><span className="block text-sm font-bold text-navy">WhatsApp us</span><span className="mt-1 block text-sm text-slate-600">{WHATSAPP_DISPLAY_NUMBER}</span></span>
                 </a>
                 <div className="flex gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Mail size={19} /></span>
