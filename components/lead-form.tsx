@@ -24,6 +24,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
   const [service, setService] = useState(defaultService);
   const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
   const [fallbackUrl, setFallbackUrl] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -51,6 +52,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
       details ? `A little more about what I need: ${details}` : "",
     ].filter(Boolean).join("\n");
     setFallbackUrl(getWhatsAppUrl(message));
+    setErrorMessage("");
     setStatus("submitting");
 
     try {
@@ -60,7 +62,16 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
         body: JSON.stringify({ name, phone, email, business, service, details }),
       });
 
+      const result: unknown = await response.json().catch(() => null);
       if (!response.ok) {
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "We couldn't send your request right now. Please try WhatsApp or email us directly.";
+        setErrorMessage(message);
         setStatus("error");
         return;
       }
@@ -68,6 +79,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
       track("consultation_request");
       setStatus("sent");
     } catch {
+      setErrorMessage("We couldn't connect to the email service. Please try WhatsApp or email us directly.");
       setStatus("error");
     }
   }
@@ -128,7 +140,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="alert">
           <p className="flex items-start gap-2">
             <CircleAlert className="mt-1 shrink-0" size={17} />
-            <span>We couldn’t send your request by email. Please try again or use one of these alternatives:</span>
+            <span>{errorMessage || "We couldn't send your request by email."} You can also use one of these alternatives:</span>
           </p>
           <div className="mt-3 flex flex-wrap gap-4 pl-6 font-semibold">
             <a className="underline underline-offset-4" href={fallbackUrl} target="_blank" rel="noreferrer">Send your request via WhatsApp</a>
