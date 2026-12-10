@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
-import { getWhatsAppUrl, WHATSAPP_DISPLAY_NUMBER } from "@/lib/whatsapp";
+import { WHATSAPP_DISPLAY_NUMBER } from "@/lib/whatsapp";
+import { TrackedWhatsAppLink } from "@/components/tracked-whatsapp-link";
 
 export const metadata: Metadata = {
   title: "Contact Vemars Consultancy | Book a Free Consultation",
@@ -41,10 +42,15 @@ export default function ContactPage() {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><MapPin size={19} /></span>
                   <div><h3 className="text-sm font-bold text-navy">Service area</h3><p className="mt-1 text-sm text-slate-600">Nairobi and organisations across Kenya</p></div>
                 </div>
-                <a className="flex gap-3 rounded-xl transition hover:bg-white/70" href={getWhatsAppUrl("Hello Vemars Consultancy, I would like to ask about your accounting services.")} target="_blank" rel="noreferrer">
+                <TrackedWhatsAppLink
+                  className="flex gap-3 rounded-xl transition hover:bg-white/70"
+                  message="Hello Vemars Consultancy, I would like to ask about your accounting services."
+                  location="contact_page"
+                  ariaLabel={`Start a WhatsApp chat with Vemars Consultancy at ${WHATSAPP_DISPLAY_NUMBER}`}
+                >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><MessageCircle size={19} /></span>
                   <span><span className="block text-sm font-bold text-navy">WhatsApp us</span><span className="mt-1 block text-sm text-slate-600">{WHATSAPP_DISPLAY_NUMBER}</span></span>
-                </a>
+                </TrackedWhatsAppLink>
                 <div className="flex gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Mail size={19} /></span>
                   <div><h3 className="text-sm font-bold text-navy">Email us</h3><a className="mt-1 inline-block text-sm text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-emerald" href="mailto:info@vemarsconsultancy.co.ke">info@vemarsconsultancy.co.ke</a></div>

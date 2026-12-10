@@ -10,9 +10,18 @@ A mobile-first Next.js App Router website for Vemars Consultancy, styled with Ta
 
 The WhatsApp links and enquiry form open a prefilled message to Vemars at +254 788 888 496.
 
+## Consultation enquiries
+
+The form sends requests to `info@vemarsconsultancy.co.ke` through Resend. Configure these environment variables locally and in Vercel:
+
+- `RESEND_API_KEY` — a Resend API key
+- `RESEND_FROM_EMAIL` — a sender address on a domain verified with Resend, for example `Vemars Consultancy <website@vemarsconsultancy.co.ke>`
+
+Copy `.env.example` to `.env.local` for local development. Set the same variables in the Vercel project's environment settings for production. The form offers WhatsApp and email fallbacks if delivery is unavailable. Do not commit API keys.
+
 ## Website analytics
 
-The site includes Vercel Web Analytics. After deploying, open the Vercel project dashboard, select **Analytics**, and enable Web Analytics to see visitor and page-view data.
+The site includes Vercel Web Analytics. Enable Web Analytics in the Vercel project dashboard to see page views and visitors. Custom events track successful consultation requests and WhatsApp clicks without sending form details to analytics.
 
 ## Available commands
 
@@ -21,4 +30,4 @@ The site includes Vercel Web Analytics. After deploying, open the Vercel project
 - `npm run start` — serve a production build
 - `npm run lint` — run Next.js ESLint checks
 
-The enquiry form prepares a WhatsApp message; it does not store or transmit submissions to a backend.
+The enquiry form sends submissions to the firm through Resend; it does not store submissions in a website database.

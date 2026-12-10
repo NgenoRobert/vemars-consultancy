@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, CircleAlert } from "lucide-react";
+import { track } from "@vercel/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 type LeadFormProps = {
@@ -21,7 +22,8 @@ const services = [
 
 export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps) {
   const [service, setService] = useState(defaultService);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [fallbackUrl, setFallbackUrl] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -31,7 +33,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
     }
   }, []);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
@@ -48,12 +50,36 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
       `Service: ${service || "Not specified"}`,
       details ? `A little more about what I need: ${details}` : "",
     ].filter(Boolean).join("\n");
-    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    setSent(true);
+    setFallbackUrl(getWhatsAppUrl(message));
+    setStatus("submitting");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, email, business, service, details }),
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+
+      track("consultation_request");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
+      <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label>
+          Leave this field blank
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-semibold text-slate-700">
           Your name <span className="text-emerald">*</span>
@@ -89,13 +115,26 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
           <textarea className="form-field mt-2 min-h-28 resize-y" name="details" placeholder="Tell us what’s on your mind…" rows={4} />
         </label>
       )}
-      <button className="button-primary w-full sm:w-auto" type="submit">
-        {compact ? "Request a call back" : "Send consultation request"} <ArrowRight size={16} aria-hidden="true" />
+      <button className="button-primary w-full sm:w-auto" type="submit" disabled={status === "submitting"}>
+        {status === "submitting" ? "Sending request…" : compact ? "Request a call back" : "Send consultation request"}
+        {status !== "submitting" && <ArrowRight size={16} aria-hidden="true" />}
       </button>
-      {sent && (
+      {status === "sent" && (
         <p className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-sm leading-6 text-emerald-800" role="status">
-          <CheckCircle2 className="mt-1 shrink-0" size={17} /> Your message is ready in WhatsApp. Choose Vemars Consultancy to send it.
+          <CheckCircle2 className="mt-1 shrink-0" size={17} /> Thanks, your request has been sent to Vemars. We’ll be in touch within one business day.
         </p>
+      )}
+      {status === "error" && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="alert">
+          <p className="flex items-start gap-2">
+            <CircleAlert className="mt-1 shrink-0" size={17} />
+            <span>We couldn’t send your request by email. Please try again or use one of these alternatives:</span>
+          </p>
+          <div className="mt-3 flex flex-wrap gap-4 pl-6 font-semibold">
+            <a className="underline underline-offset-4" href={fallbackUrl} target="_blank" rel="noreferrer">Send your request via WhatsApp</a>
+            <a className="underline underline-offset-4" href="mailto:info@vemarsconsultancy.co.ke">Email Vemars</a>
+          </div>
+        </div>
       )}
       <p className="text-xs leading-5 text-slate-500">No obligation. Your details are only used to respond to your enquiry.</p>
     </form>
