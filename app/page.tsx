@@ -5,6 +5,8 @@ import {
   Landmark, ShieldCheck, Sparkles, TrendingUp, WalletCards,
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
+import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
+import { CareersSection } from "@/components/careers-section";
 
 const services = [
   {
@@ -167,6 +169,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ClientTestimonialsSection />
+
       <section className="section-pad bg-paper">
         <div className="container-wide">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -220,6 +224,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <CareersSection />
     </>
   );
 }
