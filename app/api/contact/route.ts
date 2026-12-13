@@ -1,6 +1,5 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
-import { careerRoles } from "@/lib/career-roles";
 
 const recipient = "info@vemarsconsultancy.co.ke";
 
@@ -47,101 +46,53 @@ export async function POST(request: Request) {
   const service = readField(fields.service, 120);
   const details = fields.details === undefined ? "" : readField(fields.details, 2000);
   const website = fields.website === undefined ? "" : readField(fields.website, 200);
-  const type = fields.type === undefined ? "contact" : fields.type;
 
   if (website === null || website !== "") {
     return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
   }
 
-  let subject: string;
-  let text: string;
-  let replyTo: string | undefined;
-
-  if (type === "application") {
-    const applicantName = readField(fields.name, 120);
-    const applicantEmail = readField(fields.email, 254);
-    const profileUrl = fields.profileUrl === undefined ? "" : readField(fields.profileUrl, 500);
-    const role = readField(fields.role, 120);
-    const roles = new Set<string>([...careerRoles.map((item) => item.title), "Open application"]);
-
-    let profileIsValid = profileUrl === "";
-    if (profileUrl) {
-      try {
-        profileIsValid = new URL(profileUrl).protocol === "https:";
-      } catch {
-        profileIsValid = false;
-      }
-    }
-
-    if (
-      !applicantName ||
-      !applicantEmail ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applicantEmail) ||
-      !role ||
-      !roles.has(role) ||
-      profileUrl === null ||
-      !profileIsValid
-    ) {
-      return NextResponse.json({ error: "Please check the application fields and try again." }, { status: 400 });
-    }
-
-    subject = `Career interest: ${role}`;
-    replyTo = applicantEmail;
-    text = [
-      "A new expression of interest was submitted on the Vemars Consultancy website.",
-      "",
-      "Note: example role cards are not active vacancies.",
-      `Name: ${applicantName}`,
-      `Email: ${applicantEmail}`,
-      `Role of interest: ${role}`,
-      `LinkedIn/portfolio: ${profileUrl || "Not provided"}`,
-    ].join("\n");
-  } else if (type === "contact") {
-    if (
-      name === null ||
-      phone === null ||
-      email === null ||
-      business === null ||
-      service === null ||
-      details === null
-    ) {
-      return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
-    }
-
-    const submission: ContactSubmission = {
-      name,
-      phone,
-      email,
-      business,
-      service,
-      details,
-    };
-
-    if (
-      !submission.name ||
-      !submission.phone ||
-      !/^[+\d\s().-]{7,30}$/.test(submission.phone) ||
-      !submission.service ||
-      (submission.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submission.email))
-    ) {
-      return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
-    }
-
-    subject = "New website consultation request";
-    replyTo = submission.email || undefined;
-    text = [
-      "A new consultation request was submitted on the Vemars Consultancy website.",
-      "",
-      `Name: ${submission.name}`,
-      `Phone: ${submission.phone}`,
-      `Email: ${submission.email || "Not provided"}`,
-      `Business: ${submission.business || "Not provided"}`,
-      `Service: ${submission.service}`,
-      `Additional details: ${submission.details || "Not provided"}`,
-    ].join("\n");
-  } else {
+  if (
+    name === null ||
+    phone === null ||
+    email === null ||
+    business === null ||
+    service === null ||
+    details === null
+  ) {
     return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
   }
+
+  const submission: ContactSubmission = {
+    name,
+    phone,
+    email,
+    business,
+    service,
+    details,
+  };
+
+  if (
+    !submission.name ||
+    !submission.phone ||
+    !/^[+\d\s().-]{7,30}$/.test(submission.phone) ||
+    !submission.service ||
+    (submission.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submission.email))
+  ) {
+    return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
+  }
+
+  const subject = "New website consultation request";
+  const replyTo = submission.email || undefined;
+  const text = [
+    "A new consultation request was submitted on the Vemars Consultancy website.",
+    "",
+    `Name: ${submission.name}`,
+    `Phone: ${submission.phone}`,
+    `Email: ${submission.email || "Not provided"}`,
+    `Business: ${submission.business || "Not provided"}`,
+    `Service: ${submission.service}`,
+    `Additional details: ${submission.details || "Not provided"}`,
+  ].join("\n");
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;

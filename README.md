@@ -17,9 +17,9 @@ The form sends requests to `info@vemarsconsultancy.co.ke` through Resend. Config
 - `RESEND_API_KEY` — a Resend API key
 - `RESEND_FROM_EMAIL` — a sender address on a domain verified with Resend, for example `Vemars Consultancy <website@vemarsconsultancy.co.ke>`
 
-Copy `.env.example` to `.env.local` for local development. Set the same variables in the Vercel project's environment settings for production. Consultation enquiries and career expressions of interest are emailed to the firm through Resend. Do not commit API keys.
+Copy `.env.example` to `.env.local` for local development. Set the same variables in the Vercel project's environment settings for production. Consultation enquiries and career applications are emailed to the firm through Resend. Career applications accept a PDF or DOCX CV up to 4 MB, attached to the email; the website does not store uploaded CVs. Do not commit API keys.
 
-The homepage career cards are clearly labeled role examples, not current vacancies. The testimonial section invites approved client stories rather than publishing invented endorsements.
+The homepage Careers section uses an open application form. The testimonial section invites approved client stories rather than publishing invented endorsements.
 
 ## Website analytics
 
