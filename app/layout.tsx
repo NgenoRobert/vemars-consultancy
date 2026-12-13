@@ -10,6 +10,9 @@ export const metadata: Metadata = {
     default: "Vemars Consultancy | Accounting & Tax Support in Kenya",
     template: "%s | Vemars Consultancy",
   },
+  verification: {
+    google: "googlef5474c6f4a68b508",
+  },
   description: "Practical bookkeeping, accounting, KRA tax filing, payroll, business planning and website development for Kenyan SMEs, startups, NGOs and professionals.",
   keywords: ["accountant Kenya", "bookkeeping Nairobi", "KRA tax filing", "payroll services Kenya", "business planning Kenya", "website development Kenya", "eTIMS support"],
   openGraph: {
