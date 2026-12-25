@@ -8,6 +8,7 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/tax-calendar", label: "Tax calendar" },
   { href: "/about", label: "About us" },
+  { href: "/careers", label: "Careers" },
 ];
 
 export function SiteHeader() {
@@ -24,7 +25,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
           {links.map((link) => (
             <Link key={link.href} className="text-sm font-semibold text-slate-600 transition hover:text-emerald" href={link.href}>
               {link.label}
@@ -37,7 +38,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-navy md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-navy lg:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -46,7 +47,7 @@ export function SiteHeader() {
         </button>
       </div>
       {menuOpen && (
-        <nav className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 md:hidden" aria-label="Mobile navigation">
+        <nav className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 lg:hidden" aria-label="Mobile navigation">
           {links.map((link) => (
             <Link key={link.href} className="block border-b border-slate-100 py-3.5 text-sm font-semibold text-slate-700" href={link.href} onClick={() => setMenuOpen(false)}>
               {link.label}

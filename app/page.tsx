@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, BookOpenCheck,
-  BriefcaseBusiness, Calculator, Check, ClipboardCheck, FileCheck2, Globe2,
-  Landmark, ShieldCheck, Sparkles, TrendingUp, WalletCards,
+  ArrowRight, ArrowUpRight, BookOpenCheck,
+  BriefcaseBusiness, Check, ClipboardCheck, FileCheck2, Globe2,
+  Landmark, TrendingUp, WalletCards,
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
@@ -62,121 +62,46 @@ const plans = [
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-paper">
-        <div className="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-emerald-100/70 blur-3xl" />
-        <div className="pointer-events-none absolute left-[45%] top-40 -z-10 h-48 w-48 rounded-full bg-blue-100/40 blur-3xl" />
-        <div className="container-wide grid min-h-[650px] items-center gap-12 py-16 md:grid-cols-[1.02fr_.98fr] md:py-20 lg:min-h-[690px]">
-          <div className="max-w-[620px]">
-            <span className="eyebrow">Your numbers, in good hands</span>
-            <h1 className="mt-6 text-[2.8rem] font-extrabold leading-[1.06] tracking-[-.055em] text-navy sm:text-6xl lg:text-[4.15rem]">
-              Build your business. <span className="text-emerald">We’ll mind the books.</span>
-            </h1>
-            <p className="mt-6 max-w-[530px] text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Stress less about KRA deadlines and avoid preventable penalties. We keep your books tidy and your Kenyan tax compliance on track.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-slate-500">Made for Kenyan SMEs, startups, NGOs and independent professionals.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link className="button-primary" href="/contact">Book a free consultation <ArrowUpRight size={17} /></Link>
-              <Link className="button-secondary" href="/services">Explore our services <ArrowDownRight size={17} /></Link>
-            </div>
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-slate-500">
-              <span className="flex items-center gap-2"><Check size={15} className="text-emerald" /> Straightforward monthly pricing</span>
-              <span className="flex items-center gap-2"><Check size={15} className="text-emerald" /> Personal, responsive support</span>
-            </div>
+      <section className="bg-gradient-to-br from-navy via-navy to-teal-900 text-white">
+        <div className="container-wide grid gap-6 py-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14 lg:py-14">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">Vemars Consultancy / Kenya</p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Clear accounts.<br/><span className="text-emerald-300">Confident decisions.</span></h1>
           </div>
-          <div className="relative mx-auto w-full max-w-[490px]">
-            <div className="grid-dots absolute -right-6 -top-7 h-32 w-32 rounded-2xl opacity-70" />
-            <div className="relative rounded-[2rem] border border-white bg-white p-5 shadow-soft sm:p-7">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-5">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500">YOUR BUSINESS SNAPSHOT</p>
-                  <p className="mt-1 text-lg font-extrabold tracking-tight text-navy">A clearer month starts here.</p>
-                </div>
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald"><Calculator size={22} /></span>
-              </div>
-              <div className="mt-5 rounded-2xl bg-navy p-5 text-white">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-xs font-medium text-slate-300">Compliance at a glance</p>
-                    <p className="mt-2 text-2xl font-bold">On track</p>
-                  </div>
-                  <span className="rounded-full bg-emerald/20 px-3 py-1 text-xs font-bold text-emerald-200">Monthly view</span>
-                </div>
-                <div className="mt-5 flex h-16 items-end gap-2">
-                  {[34, 52, 43, 74, 58, 88, 70, 100, 79, 91, 67, 94].map((height, index) => (
-                    <span key={index} className="flex-1 rounded-t-sm bg-emerald-400/80" style={{ height: `${height}%` }} />
-                  ))}
-                </div>
-                <div className="mt-2 flex justify-between text-[.65rem] font-medium text-slate-400"><span>Jan</span><span>Jun</span><span>Dec</span></div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-slate-100 p-4">
-                  <p className="text-xs font-medium text-slate-500">Books</p>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-navy"><BadgeCheck size={16} className="text-emerald" /> Reconciled</p>
-                </div>
-                <div className="rounded-xl border border-slate-100 p-4">
-                  <p className="text-xs font-medium text-slate-500">Next deadline</p>
-                  <p className="mt-1.5 text-sm font-bold text-navy">On your calendar</p>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center gap-3 rounded-xl bg-emerald-50 p-3.5">
-                <span className="grid h-9 w-9 place-items-center rounded-lg bg-white text-emerald"><ShieldCheck size={18} /></span>
-                <p className="text-xs font-semibold leading-5 text-slate-700">Less admin. Fewer surprises. More room to grow.</p>
-              </div>
-            </div>
-            <div className="absolute -bottom-5 -left-7 hidden items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-soft sm:flex">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald"><Sparkles size={18} /></span>
-              <span><span className="block text-xs font-bold text-navy">Your finance partner</span><span className="mt-1 block text-[.68rem] text-slate-500">Here when you need us</span></span>
-            </div>
+          <div className="lg:border-l lg:border-white/20 lg:pl-10">
+            <p className="leading-7 text-slate-200">We manage bookkeeping, payroll and KRA filings for Kenyan businesses, NGOs and independent professionals.</p>
+            <Link className="button-primary mt-5" href="/contact">Book a free consultation <ArrowUpRight size={17} /></Link>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-white py-7">
-        <div className="container-wide flex flex-col items-center justify-between gap-5 md:flex-row">
-          <p className="text-center text-xs font-bold uppercase tracking-[.14em] text-slate-400 md:text-left">Tools & standards you can count on</p>
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-            {["CPA-K / ICPAK", "KRA iTax", "eTIMS", "QuickBooks", "Xero"].map((item) => (
-              <span key={item} className="rounded-full border border-slate-200 bg-paper px-4 py-2 text-xs font-bold text-slate-600">{item}</span>
-            ))}
-          </div>
+      <section className="container-wide py-9">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-2xl font-bold tracking-tight text-navy">Our services</h2>
+          <Link href="/services" className="flex items-center gap-2 text-sm font-bold text-teal-800">View all <ArrowRight size={16}/></Link>
         </div>
-      </section>
-
-      <section className="section-pad bg-white">
-        <div className="container-wide">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">The right support, right on time</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy sm:text-4xl">Finance should make growth easier.</h2>
-            <p className="mt-4 leading-7 text-slate-600">From your first invoice to a full finance function, we bring order, clarity and calm to the important details.</p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {services.map(({ icon: Icon, ...service }, index) => (
-              <article key={service.title} className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-soft sm:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald"><Icon size={22} /></span>
-                  <span className="text-xs font-extrabold text-slate-300">0{index + 1}</span>
-                </div>
-                <h3 className="mt-6 text-lg font-bold text-navy">{service.title}</h3>
-                <p className="mt-2 min-h-[3.5rem] text-sm leading-6 text-slate-600">{service.description}</p>
-                <ul className="mt-5 space-y-3 border-t border-slate-100 pt-5">
-                  {service.bullets.map((bullet) => <li key={bullet} className="flex gap-2 text-sm text-slate-600"><Check size={16} className="mt-0.5 shrink-0 text-emerald" />{bullet}</li>)}
-                </ul>
-                <Link className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-emerald group-hover:gap-3" href={service.href}>Explore service <ArrowRight size={15} /></Link>
-              </article>
-            ))}
-          </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map(({ icon: Icon, title, href, bullets }) => (
+            <Link key={href} href={href} className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-500 hover:shadow-md focus-visible:outline-teal-700">
+              <Icon className="shrink-0 rounded-lg bg-teal-50 p-2 text-teal-800" size={38}/>
+              <div className="flex-1">
+                <h3 className="font-bold text-navy group-hover:text-teal-800">{title}</h3>
+                <p className="mt-1 text-sm leading-5 text-slate-600">{bullets.slice(0,2).join(" ? ")}</p>
+              </div>
+              <ArrowUpRight size={16} className="shrink-0 text-teal-700"/>
+            </Link>
+          ))}
         </div>
       </section>
 
       <ClientTestimonialsSection />
 
-      <section className="section-pad bg-paper">
+      <section className="py-10 bg-paper">
         <div className="container-wide">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-xl">
               <span className="eyebrow">Clear pricing, no surprises</span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy sm:text-4xl">A plan that fits your next chapter.</h2>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy sm:text-4xl">Monthly accounting plans</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-slate-600">Every business is different. These starting points help you plan, and we’ll tailor the details together.</p>
           </div>
@@ -203,7 +128,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-pad">
+      <section className="py-10">
         <div className="container-wide grid overflow-hidden rounded-[2rem] bg-navy shadow-soft lg:grid-cols-[.9fr_1.1fr]">
           <div className="p-7 text-white sm:p-10 lg:p-12">
             <span className="eyebrow !text-emerald-300">Your first step is easy</span>
@@ -225,7 +150,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CareersSection />
+
     </>
   );
 }

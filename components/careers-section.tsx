@@ -61,9 +61,9 @@ export function CareersSection() {
       <div className="container-wide">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">Grow with us</span>
-          <h2 id="careers-heading" className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy sm:text-4xl">
-            Join Our Team
-          </h2>
+          <h1 id="careers-heading" className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy sm:text-4xl">
+            Careers at Vemars
+          </h1>
           <p className="mt-4 leading-7 text-slate-600">
             We’re building a thoughtful, collaborative team that helps Kenyan businesses thrive. Share a little about yourself and the role you’re interested in.
           </p>
