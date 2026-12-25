@@ -42,7 +42,7 @@ export function SiteHeader() {
               if(!event.currentTarget.contains(event.relatedTarget)) setDropdown("");
             }} onKeyDown={event=>{if(event.key==="Escape"){setDropdown("");event.currentTarget.querySelector("button")?.focus();}}}>
               <button className="text-sm font-semibold text-slate-600 hover:text-teal-800" aria-expanded={dropdown===link.href}
-                onClick={()=>setDropdown(dropdown===link.href?"":link.href)}>{link.label} ?</button>
+                onClick={()=>setDropdown(dropdown===link.href?"":link.href)}>{link.label}</button>
               {dropdown===link.href && <div className="absolute left-0 top-full mt-3 w-64 rounded-xl border bg-white p-2 shadow-lg">
                 {(link.href==="/services" ? [["All services","/services"], ...categories.map((group,i)=>[group.title,"/services#category-"+i])] :
                   [["Calculators","/tools"],["Tax calendar","/tax-calendar"]]).map(([label,href])=>(
