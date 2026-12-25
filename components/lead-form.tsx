@@ -158,6 +158,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
           </label>
         </>}
       </fieldset>}
+      <p className="text-xs leading-5 text-slate-600">Your details will be emailed to Vemars to handle your request. Read our <a className="underline" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a className="underline" href="/terms" target="_blank" rel="noopener">Terms of Service</a>.</p>
       <button className="button-primary w-full sm:w-auto" type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending request…" : compact ? "Request a call back" : appointment ? "Request appointment" : "Send consultation request"}
         {status !== "submitting" && <ArrowRight size={16} aria-hidden="true" />}
@@ -179,7 +180,6 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
           </div>
         </div>
       )}
-      <p className="text-xs leading-5 text-slate-500">No obligation. Your details are only used to respond to your enquiry.</p>
     </form>
   );
 }

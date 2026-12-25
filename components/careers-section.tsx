@@ -141,14 +141,11 @@ export function CareersSection() {
                 </div>
               )}
 
+              <p className="text-xs leading-5 text-slate-600">Your application and CV will be emailed to Vemars for recruitment review. Read our <a className="underline" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a className="underline" href="/terms" target="_blank" rel="noopener">Terms of Service</a>.</p>
               <button className="button-primary w-full sm:w-auto" type="submit" disabled={status === "submitting"}>
                 {status === "submitting" ? "Sending application…" : "Submit application"}
                 {status !== "submitting" && <ArrowRight size={16} aria-hidden="true" />}
               </button>
-
-              <p className="text-xs leading-5 text-slate-500">
-                Your application and CV will be emailed to Vemars for review. The website does not store uploaded files.
-              </p>
             </form>
           )}
         </div>

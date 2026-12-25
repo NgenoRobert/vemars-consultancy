@@ -13,6 +13,8 @@ export const pages = {
   "/insights": ["Economics & Research Insights", "Use worked examples to adjust sales for inflation, estimate survey sample sizes and assess how a price cut changes break-even sales."],
   "/careers": ["Careers & Open Applications", "Submit an open application to Vemars Consultancy in Kenya. Share your background and attach your CV in PDF or DOCX format."],
   "/contact": ["Contact Us for a Free Consultation", "Request a consultation about accounting, tax, business advisory or research. Find our working hours and contact options in Kenya."],
+  "/privacy": ["Privacy Policy", "How Vemars Consultancy handles enquiries, CVs, appointments and website data, and how to exercise your privacy rights in Kenya."],
+  "/terms": ["Terms of Service", "Read the terms for Vemars Consultancy tools, appointment requests, online applications and published information."],
   "/faq": ["Frequently Asked Questions", "Find answers about Vemars accounting fees, project quotes, remote consultations and how to discuss sensitive business records."],
 } as const;
 

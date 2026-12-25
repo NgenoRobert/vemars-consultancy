@@ -45,7 +45,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-wide flex flex-col gap-2 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Vemars Consultancy. All rights reserved.</p>
-          <p>Thoughtful finance support, grounded in Kenya.</p>
+          <div className="flex gap-4 text-slate-200"><Link href="/privacy" className="hover:underline">Privacy Policy</Link><Link href="/terms" className="hover:underline">Terms of Service</Link></div>
         </div>
       </div>
     </footer>
