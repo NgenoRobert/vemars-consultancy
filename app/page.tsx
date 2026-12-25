@@ -9,11 +9,7 @@ import {
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
-const plans = [
-  { name: "Starter", price: "From KES 8,000", cadence: "/ month", description: "For solo professionals and early-stage businesses.", features: ["Monthly bookkeeping", "Bank reconciliation", "One monthly check-in", "Annual return support"], featured: false },
-  { name: "Growth", price: "From KES 18,000", cadence: "/ month", description: "For growing teams ready for a clearer financial view.", features: ["Everything in Starter", "VAT & monthly tax filing", "Payroll for up to 5 staff", "Management reports"], featured: true },
-  { name: "Corporate", price: "Custom quote", cadence: "", description: "For established organisations with more complex needs.", features: ["Dedicated account manager", "Multi-entity or project support", "Payroll & statutory compliance", "Tailored reporting cadence"], featured: false },
-];
+import { plans } from "@/lib/plans";
 
 export default function HomePage() {
   return (
@@ -96,6 +92,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <div className="container-wide py-5 text-center"><Link className="font-bold text-teal-800 underline" href="/faq">Questions about pricing or getting started? Read our FAQs</Link></div>
       <section className="py-10">
         <div className="container-wide grid overflow-hidden rounded-[2rem] bg-navy shadow-soft lg:grid-cols-[.9fr_1.1fr]">
           <div className="p-7 text-white sm:p-10 lg:p-12">
