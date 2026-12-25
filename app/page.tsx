@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BookOpenCheck,
@@ -62,18 +63,34 @@ const plans = [
 export default function HomePage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-navy via-navy to-teal-900 text-white">
-        <div className="container-wide grid gap-6 py-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14 lg:py-14">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">Vemars Consultancy / Kenya</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Clear accounts.<br/><span className="text-emerald-300">Confident decisions.</span></h1>
-          </div>
-          <div className="lg:border-l lg:border-white/20 lg:pl-10">
-            <p className="leading-7 text-slate-200">We manage bookkeeping, payroll and KRA filings for Kenyan businesses, NGOs and independent professionals.</p>
-            <Link className="button-primary mt-5" href="/contact">Book a free consultation <ArrowUpRight size={17} /></Link>
-          </div>
+      <Link href="/tax-calendar" className="flex items-center justify-center gap-3 bg-emerald-50 px-4 py-2 text-xs font-bold text-teal-900 hover:underline sm:text-sm">
+        <span className="rounded bg-teal-800 px-2 py-1 text-[10px] uppercase tracking-wider text-white">Tax calendar</span>
+        Check upcoming KRA deadlines <ArrowRight size={15}/>
+      </Link>
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <Image src="/finance-desk.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center"/>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40 md:via-navy/75 md:to-transparent"/>
+        <div className="container-wide pb-20 pt-10 sm:pb-24 sm:pt-16">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-emerald-300"><span className="h-0.5 w-9 bg-emerald-300"/>Vemars Consultancy</p>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-6xl">Clear accounts.<br/><span className="text-emerald-300">Confident decisions.</span></h1>
+          <p className="mt-4 max-w-lg leading-7 text-white sm:text-lg">Bookkeeping, payroll and KRA tax support for Kenyan businesses, NGOs and independent professionals.</p>
+          <Link className="button-primary mt-6" href="/contact">Book a free consultation <ArrowUpRight size={17}/></Link>
         </div>
       </section>
+      <nav aria-label="Quick links" className="container-wide relative -mt-10">
+        <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-white shadow-lg sm:grid-cols-4">
+          {([
+            [BookOpenCheck, "Services", "/services"],
+            [ClipboardCheck, "Tax calendar", "/tax-calendar"],
+            [WalletCards, "Pricing", "#pricing"],
+            [BriefcaseBusiness, "Careers", "/careers"],
+          ] as const).map(([Icon, label, href]) => (
+            <Link key={href} href={href} className="flex items-center justify-center gap-2 border border-slate-100 py-4 text-sm font-bold text-navy hover:bg-emerald-50 sm:py-7 sm:text-base">
+              <Icon size={22} className="text-teal-700"/>{label}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <section className="container-wide py-9">
         <div className="mb-5 flex items-center justify-between">
@@ -96,7 +113,7 @@ export default function HomePage() {
 
       <ClientTestimonialsSection />
 
-      <section className="py-10 bg-paper">
+      <section id="pricing" className="scroll-mt-24 py-10 bg-paper">
         <div className="container-wide">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-xl">
