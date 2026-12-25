@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Clock3, Mail, MessageCircle } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { TrackedWhatsAppLink } from "@/components/tracked-whatsapp-link";
 
@@ -36,10 +36,6 @@ export default function ContactPage() {
                 <div className="flex gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Clock3 size={19} /></span>
                   <div><h3 className="text-sm font-bold text-navy">Business hours (EAT)</h3><p className="mt-1 text-sm text-slate-600">Monday–Friday, 8:00 am–5:00 pm<br />Saturday, 8:00 am–12:00 pm</p></div>
-                </div>
-                <div className="flex gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><MapPin size={19} /></span>
-                  <div><h3 className="text-sm font-bold text-navy">Service area</h3><p className="mt-1 text-sm text-slate-600">Nairobi and organisations across Kenya</p></div>
                 </div>
                 <TrackedWhatsAppLink
                   className="flex gap-3 rounded-xl transition hover:bg-white/70"
