@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Menu, Mail, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, Mail, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -20,7 +20,6 @@ export function SiteHeader() {
     <div className="bg-navy text-white">
       <div className="container-wide flex flex-wrap items-center justify-between gap-2 py-2 text-[11px] sm:justify-start sm:gap-7 sm:text-sm">
         <a className="flex items-center gap-1 hover:underline" href="mailto:info@vemarsconsultancy.co.ke"><Mail size={14}/>info@vemarsconsultancy.co.ke</a>
-        <a className="flex items-center gap-1 hover:underline" href="tel:+254788888496"><Phone size={14}/>0788 888 496</a>
         <Link className="ml-auto hidden text-emerald-300 hover:underline sm:block" href="/contact">Contact us</Link>
       </div>
     </div>
