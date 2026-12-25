@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock3, Mail, MapPin } from "lucide-react";
 
@@ -7,11 +8,10 @@ export function SiteFooter() {
       <div className="container-wide grid gap-12 py-14 md:grid-cols-[1.4fr_.8fr_1fr] md:py-16">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald text-lg font-black">V</span>
-            <span className="text-lg font-extrabold tracking-tight">vemars <span className="font-medium text-slate-300">consultancy</span></span>
+            <Image src="/vemars-silver.svg" width={238} height={63} alt="Vemars Consultancy" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
-            Clear books. Confident decisions. Practical bookkeeping, tax and payroll support for Kenyan businesses.
+            Insight. Strategy. Growth.
           </p>
         </div>
         <div>

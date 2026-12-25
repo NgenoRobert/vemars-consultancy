@@ -1,6 +1,7 @@
 "use client";
 
 import { categories } from "@/lib/categories";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, Mail, X } from "lucide-react";
@@ -29,11 +30,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="container-wide flex h-[76px] items-center justify-between">
         <Link href="/" className="flex items-center gap-3" aria-label="Vemars Consultancy home" onClick={() => setMenuOpen(false)}>
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-lg font-black tracking-tight text-white">V</span>
-          <span className="leading-tight">
-            <span className="block text-[1.05rem] font-extrabold tracking-[-.04em] text-navy">vemars</span>
-            <span className="block text-[.62rem] font-bold uppercase tracking-[.17em] text-slate-500">consultancy</span>
-          </span>
+            <Image src="/vemars-navy.svg" width={187} height={50} alt="Vemars Consultancy" priority />
         </Link>
 
         <nav className="hidden items-center gap-4 lg:flex" aria-label="Main navigation">
