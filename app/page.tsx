@@ -1,6 +1,6 @@
 import { categories } from "@/lib/categories";
 import { serviceSections } from "@/lib/catalogue";
-import Image from "next/image";
+import { HomeBanner } from "@/components/home-banner";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BookOpenCheck,
@@ -22,16 +22,7 @@ export default function HomePage() {
         <span className="rounded bg-teal-800 px-2 py-1 text-[10px] uppercase tracking-wider text-white">Tax calendar</span>
         Check upcoming KRA deadlines <ArrowRight size={15}/>
       </Link>
-      <section className="relative isolate overflow-hidden bg-navy text-white">
-        <Image src="/finance-desk.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center"/>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40 md:via-navy/75 md:to-transparent"/>
-        <div className="container-wide pb-20 pt-10 sm:pb-24 sm:pt-16">
-          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-emerald-300"><span className="h-0.5 w-9 bg-emerald-300"/>Vemars Consultancy</p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-6xl">Beyond numbers.<br/><span className="text-emerald-300">Better decisions.</span></h1>
-          <p className="mt-4 max-w-lg leading-7 text-white sm:text-lg">Accounting, economic research and data analytics for businesses, NGOs and researchers across Kenya.</p>
-          <Link className="button-primary mt-6" href="/contact">Book a free consultation <ArrowUpRight size={17}/></Link>
-        </div>
-      </section>
+      <HomeBanner />
       <nav aria-label="Quick links" className="container-wide relative -mt-10">
         <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-white shadow-lg sm:grid-cols-4">
           {([
