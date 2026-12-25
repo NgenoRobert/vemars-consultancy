@@ -1,5 +1,6 @@
 "use client";
 
+import { appointmentDays, appointmentTimes } from "@/lib/appointments";
 import { additionalServices } from "@/lib/additional-services";
 import { FormEvent, useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, CircleAlert } from "lucide-react";
@@ -23,6 +24,8 @@ const services = [
 ];
 
 export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps) {
+  const [appointment, setAppointment] = useState(false);
+  const [day, setDay] = useState("");
   const [service, setService] = useState(defaultService);
   const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
   const [fallbackUrl, setFallbackUrl] = useState("");
@@ -44,7 +47,9 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
     const email = String(data.get("email") ?? "").trim();
     const business = String(data.get("business") ?? "").trim();
     const details = String(data.get("details") ?? "").trim();
+    const meeting = appointment ? { day, time: data.get("time"), mode: data.get("mode") } : undefined;
     const message = [
+      meeting ? [day, meeting.time, "EAT", meeting.mode, "(pending confirmation)"].join(" ") : "",
       "Hello Vemars Consultancy, I would like a free consultation.",
       `Name: ${name}`,
       `Business: ${business || "Not specified"}`,
@@ -61,7 +66,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, business, service, details }),
+        body: JSON.stringify({ name, phone, email, business, service, details, meeting }),
       });
 
       const result: unknown = await response.json().catch(() => null);
@@ -108,7 +113,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm font-semibold text-slate-700">
             Work email
-            <input className="form-field mt-2" type="email" name="email" placeholder="you@business.co.ke" autoComplete="email" />
+            <input className="form-field mt-2" type="email" required={appointment} name="email" placeholder="you@business.co.ke" autoComplete="email" />
           </label>
           <label className="block text-sm font-semibold text-slate-700">
             Business or organisation
@@ -129,13 +134,37 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
           <textarea className="form-field mt-2 min-h-28 resize-y" name="details" placeholder="Tell us what’s on your mind…" rows={4} />
         </label>
       )}
+      {!compact && <fieldset className="space-y-3 rounded-xl bg-teal-50 p-4 text-sm text-navy">
+        <label className="flex items-center gap-2 font-bold">
+          <input type="checkbox" checked={appointment} onChange={e=>{setAppointment(e.target.checked);setDay("");setStatus("idle");}}/>
+          Request an appointment
+        </label>
+        {appointment && <>
+          <p>Choose a preferred 30-minute slot in East Africa Time. Enter your email above. Your appointment is pending until our team confirms by email.</p>
+          <label className="block">Meeting format
+            <select className="form-field mt-1" name="mode" required><option>Online</option><option>In person</option></select>
+          </label>
+          <label className="block">Preferred date
+            <select className="form-field mt-1" required value={day} onChange={e=>setDay(e.target.value)}>
+              <option value="">Choose a date</option>
+              {appointmentDays().map(date=><option key={date} value={date}>{new Date(date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Africa/Nairobi"})}</option>)}
+            </select>
+          </label>
+          <label className="block">Preferred time (EAT)
+            <select key={day} className="form-field mt-1" name="time" required disabled={!day}>
+              <option value="">Choose a time</option>
+              {appointmentTimes(day).map(time=><option key={time}>{time}</option>)}
+            </select>
+          </label>
+        </>}
+      </fieldset>}
       <button className="button-primary w-full sm:w-auto" type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending request…" : compact ? "Request a call back" : "Send consultation request"}
+        {status === "submitting" ? "Sending request…" : compact ? "Request a call back" : appointment ? "Request appointment" : "Send consultation request"}
         {status !== "submitting" && <ArrowRight size={16} aria-hidden="true" />}
       </button>
       {status === "sent" && (
         <p className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-sm leading-6 text-emerald-800" role="status">
-          <CheckCircle2 className="mt-1 shrink-0" size={17} /> Thanks, your request has been sent to Vemars. We’ll be in touch within one business day.
+          <CheckCircle2 className="mt-1 shrink-0" size={17} /> {appointment ? "Request sent. Please wait for an email from Vemars confirming the time and meeting details." : "Thanks, your request has been sent to Vemars."}
         </p>
       )}
       {status === "error" && (

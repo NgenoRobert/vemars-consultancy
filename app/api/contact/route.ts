@@ -1,3 +1,4 @@
+import { appointmentTimes } from "@/lib/appointments";
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
@@ -81,11 +82,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
   }
 
-  const subject = "New website consultation request";
+  let preference = "";
+  if (fields.meeting !== undefined) {
+    const slot = fields.meeting as Record<string, unknown> | null;
+    if (!submission.email || !slot || typeof slot.day !== "string" || typeof slot.time !== "string" ||
+        !appointmentTimes(slot.day).includes(slot.time) || (slot.mode !== "Online" && slot.mode !== "In person")) {
+      return NextResponse.json({error:"Check your email and choose a valid appointment time."},{status:400});
+    }
+    preference = ["Requested appointment",slot.day,slot.time,"EAT (30 minutes)",slot.mode,
+      "Check availability and reply by email to confirm or suggest another time."].join(" / ");
+  }
+  const subject = preference ? "Appointment request pending confirmation" : "New website consultation request";
   const replyTo = submission.email || undefined;
   const text = [
     "A new consultation request was submitted on the Vemars Consultancy website.",
     "",
+    preference,
     `Name: ${submission.name}`,
     `Phone: ${submission.phone}`,
     `Email: ${submission.email || "Not provided"}`,
