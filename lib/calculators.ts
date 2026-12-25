@@ -76,16 +76,33 @@ export const calculators: Tool[] = [
     }
   },
   {
-    name: "PAYE and net salary",
-    fields: [["Monthly gross pay (KES)", 80000], ["Tax-deductible payroll contributions (KES)", 0], ["Other deductions after tax (KES)", 0], ["Monthly tax relief (KES)", 2400]],
-    note: "Illustration using Kenya monthly bands effective July 2023. Enter applicable deductions yourself, including eligible NSSF, SHIF and housing levy amounts. Zero defaults exclude contributions. Assumes cash pay only. Check current KRA rules before payroll use.",
-    calculate: ([gross,d,other,relief]) => {
-      if(d>gross) throw Error("Contributions exceed gross pay.");
-      const pay=gross-d;
+    name: "Kenya PAYE calculator",
+    fields: [["Gross monthly salary (KES)", 80000], ["Other after-tax deductions (KES)", 0], ["Monthly personal relief (KES)", 2400]],
+    note: "Monthly estimate for a resident employee from February 2026. Assumes all cash pay is pensionable. Employee NSSF is 6% up to KES 6,480, SHIF is 2.75% (minimum KES 300) and housing levy is 1.5%. These are deducted automatically before tax. Excludes benefits and additional reliefs.",
+    calculate: ([gross,other,relief]) => {
+      if (relief > 2400) throw Error("Personal relief cannot exceed KES 2,400.");
+      const money = (n:number) => Math.round(n*100)/100;
+      const nssf = money(Math.min(gross,108000)*0.06);
+      const shif = money(Math.max(300,gross*0.0275));
+      const housing = money(gross*0.015);
+      const pay = money(gross-nssf-shif-housing);
+      if (pay < 0) throw Error("Salary is below the minimum deductions.");
       const tax=[ [0,24000,.1], [24000,32333,.25], [32333,500000,.3], [500000,800000,.325], [800000,Infinity,.35] ]
         .reduce((sum,[min,max,rate])=>sum+Math.max(0,Math.min(pay,max)-min)*rate,0);
-      const paye=Math.max(0,tax-relief);
-      return { "PAYE (KES)": paye, "Net pay (KES)": pay-paye-other };
+      const paye = money(Math.max(0,tax-relief));
+      const net = money(pay-paye-other);
+      if (net < 0) throw Error("Other deductions exceed the available take-home pay.");
+      return {
+        "Net salary (KES)": net,
+        "PAYE (KES)": paye,
+        "Employee NSSF (KES)": nssf,
+        "SHIF (KES)": shif,
+        "Housing levy (KES)": housing,
+        "Taxable income (KES)": pay,
+        "Tax before relief (KES)": money(tax),
+        "Personal relief used (KES)": money(Math.min(tax,relief)),
+        "Total deductions (KES)": money(gross-net)
+      };
     }
   }
 ];

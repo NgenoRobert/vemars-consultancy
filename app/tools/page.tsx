@@ -36,12 +36,16 @@ export default function Tools() {
         <h2 className="text-2xl font-bold text-navy">{exchange ? "Exchange rate calculator" : tool.name}</h2>
         {exchange ? <CurrencyConverter/> : <>
         <p className="my-4 text-sm leading-6 text-slate-600">{tool.note}</p>
+        {tool.name === "Kenya PAYE calculator" && <p className="mb-4 flex gap-4 text-sm text-teal-800 underline">
+          <a href="https://www.kra.go.ke/individual/filing-paying/types-of-taxes/paye">KRA PAYE guidance</a>
+          <a href="https://www.nssf.or.ke/notice-to-employers-year-4-2026-nssf-contribution-rates">NSSF 2026 rates</a>
+        </p>}
         <div className="grid gap-5 sm:grid-cols-2">
           <div>{tool.fields.map(([label],i)=><label key={label} className="mb-4 block text-sm font-semibold">{label}
             <input type="number" step="any" min="0" className="form-field mt-2 w-full" value={inputs[i]}
               onChange={e=>setInputs(inputs.map((v,j)=>i===j?e.target.value:v))}/>
           </label>)}</div>
-          <dl aria-live="polite" className="min-w-0 rounded-xl bg-navy p-5 text-white">{results}</dl>
+          <dl aria-live="polite" className="min-w-0 rounded-xl [&_dd]:text-xl [&_div:first-child_dd]:text-3xl bg-navy p-5 text-white">{results}</dl>
         </div>
         </>}
         <Link className="mt-5 inline-block font-bold text-teal-800" href="/contact">Discuss your results with Vemars →</Link>
