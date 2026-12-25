@@ -10,6 +10,28 @@ export default function Tools() {
   const exchange = index === -1;
   const tool=calculators[exchange ? 0 : index];
   const [inputs,setInputs]=useState(()=>tool.fields.map(([,v])=>String(v)));
+  const [reportStatus,setReportStatus] = useState<"idle"|"pending"|"error">("idle");
+  async function downloadReport() {
+    setReportStatus("pending");
+    try {
+      const values = evaluate(tool,inputs);
+      const { payeReport } = await import("@/lib/paye-report");
+      const logo = await fetch("/report-logo.png");
+      if (!logo.ok) throw Error();
+      const bytes = await payeReport(inputs,values,await logo.arrayBuffer());
+      const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:"application/pdf"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Vemars-Kenya-PAYE.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      setReportStatus("idle");
+    } catch {
+      setReportStatus("error");
+    }
+  }
   let results;
   try {
     results=Object.entries(evaluate(tool,inputs)).map(([label,value])=>(
@@ -48,6 +70,11 @@ export default function Tools() {
           </label>)}</div>
           <dl aria-live="polite" className="min-w-0 rounded-xl [&_dd]:text-xl [&_div:first-child_dd]:text-3xl bg-navy p-5 text-white">{results}</dl>
         </div>
+        {tool.name === "Kenya PAYE calculator" && Array.isArray(results) && <div className="mt-5">
+          <button className="button-primary" disabled={reportStatus==="pending"} onClick={downloadReport}>{reportStatus==="pending" ? "Creating PDF..." : "Download PAYE report (PDF)"}</button>
+          <p className="mt-2 text-sm text-slate-600">Generated on your device. The PDF contains your salary details.</p>
+          {reportStatus==="error" && <p role="alert">Unable to create the report. Please try again.</p>}
+        </div>}
         </>}
         <Link className="mt-5 inline-block font-bold text-teal-800" href="/contact">Discuss your results with Vemars →</Link>
       </div>
