@@ -12,6 +12,7 @@ export default function Insights(){
   return <section className="container-wide py-12">
     <p className="eyebrow">Vemars Insights</p>
     <h1 className="my-5 text-4xl font-bold text-navy">Economics and research in practice</h1>
+    <Link href="/economy" className="button-primary mb-6">View Kenya economic indicators</Link>
     <p>Worked examples using illustrative figures for Kenyan businesses and research teams.</p>
     <div className="mt-8 grid gap-5 lg:grid-cols-3">
       {guides.map(([topic,title,example,action,href,label])=><article key={title} className="flex flex-col rounded-xl border border-t-4 border-t-teal-700 bg-white p-6">

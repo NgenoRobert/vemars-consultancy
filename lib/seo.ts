@@ -9,6 +9,7 @@ export const pages = {
   "/tools": ["Kenya PAYE, VAT, Loan & Currency Calculators", "Estimate take-home pay, convert currencies and calculate loan payments, VAT, break-even sales, investment returns and survey sample sizes."],
   "/tax-calendar": ["Kenya Tax Calendar & Filing Deadlines", "Track common KRA deadlines for payroll, VAT and annual returns with a filterable checklist for Kenyan businesses."],
   "/portfolio": ["Sample Projects in Accounting & Research", "Explore a sales reconciliation, survey dashboard, tax planning checklist and cash flow forecast. Download a sample dataset for practice."],
+  "/economy": ["Kenya Economic Indicators & Exchange Rates", "Check dated figures for Kenyan inflation, real GDP growth, policy and bank lending rates. Convert six currencies to Kenyan shillings."],
   "/insights": ["Economics & Research Insights", "Use worked examples to adjust sales for inflation, estimate survey sample sizes and assess how a price cut changes break-even sales."],
   "/careers": ["Careers & Open Applications", "Submit an open application to Vemars Consultancy in Kenya. Share your background and attach your CV in PDF or DOCX format."],
   "/contact": ["Contact Us for a Free Consultation", "Request a consultation about accounting, tax, business advisory or research. Find our working hours and contact options in Kenya."],

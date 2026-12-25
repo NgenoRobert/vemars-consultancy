@@ -21,6 +21,7 @@ export function SiteFooter() {
             <li><Link className="hover:text-white" href="/services">Our services</Link></li>
             <li><Link className="hover:text-white" href="/tax-calendar">Tax calendar</Link></li>
             <li><Link className="hover:text-white" href="/about">About Vemars</Link></li>
+            <li><Link className="hover:text-white" href="/economy">Kenya economic indicators</Link></li>
             <li><Link className="hover:text-white" href="/faq">FAQs</Link></li>
             <li><Link className="hover:text-white" href="/contact">Contact us</Link></li>
           </ul>

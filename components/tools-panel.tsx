@@ -24,6 +24,7 @@ export default function Tools() {
     <h1 className="text-4xl font-bold text-navy">Free tools</h1>
     <p className="my-4">Try the example values or enter your own. Calculations run in your browser.</p>
     <Link className="font-bold text-teal-800 underline" href="/tax-calendar">Open the KRA tax calendar</Link>
+    <Link className="mt-3 block font-bold text-teal-800 underline" href="/economy">Compare Kenyan economic indicators and exchange rates</Link>
     <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_2fr]">
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
         <button aria-pressed={exchange} onClick={()=>setIndex(-1)}
