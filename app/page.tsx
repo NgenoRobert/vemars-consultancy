@@ -1,63 +1,14 @@
-import { offerings } from "@/lib/service-icons";
+import { categories } from "@/lib/categories";
+import { serviceSections } from "@/lib/catalogue";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BookOpenCheck,
-  BriefcaseBusiness, Check, ClipboardCheck, FileCheck2, Globe2,
-  Landmark, TrendingUp, WalletCards,
+  BriefcaseBusiness, Check, ClipboardCheck, ChevronDown,
+  Landmark, BarChart3, WalletCards,
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
-import { CareersSection } from "@/components/careers-section";
-
-const services = [
-  {
-    icon: BookOpenCheck,
-    title: "Bookkeeping & accounting",
-    description: "Reliable monthly books, reconciliations and financial statements that help you see the full picture.",
-    bullets: ["Bank & M-PESA reconciliation", "Monthly management reports", "IFRS for SMEs support"],
-    href: "/services#bookkeeping",
-  },
-  {
-    icon: FileCheck2,
-    title: "KRA tax filing",
-    description: "Take the guesswork out of filing returns, tracking deadlines and keeping your tax affairs in order.",
-    bullets: ["VAT, PAYE & income tax returns", "eTIMS onboarding & guidance", "Tax Compliance Certificate support"],
-    href: "/services#tax",
-  },
-  {
-    icon: WalletCards,
-    title: "Payroll & statutory compliance",
-    description: "Accurate payroll processing and practical support with Kenya’s monthly statutory obligations.",
-    bullets: ["Payslips & payroll summaries", "PAYE, NSSF & SHIF", "Affordable Housing Levy"],
-    href: "/services#payroll",
-  },
-  {
-    icon: TrendingUp,
-    title: "Budgeting & cash flow",
-    description: "Plan ahead with useful budgets, cash-flow forecasts and business plans built around your goals.",
-    bullets: ["Cash-flow forecasts", "Budgets & performance tracking", "Business plan financials"],
-    href: "/services#planning",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Audit preparation & support",
-    description: "Get your records and schedules organised to make an independent audit process run more smoothly.",
-    bullets: ["Audit-ready reconciliations", "Supporting schedules & records", "Coordination with your auditor"],
-    href: "/services#audit-support",
-  },
-  {
-    icon: Globe2,
-    title: "Business websites",
-    description: "Create a polished online home for your business with a clear, mobile-friendly website.",
-    bullets: ["Business websites & landing pages", "Mobile-friendly design", "Contact forms & enquiry flows"],
-    href: "/services#web-development",
-  },
-  ...offerings.filter(item => !item.specialist).map(({ id, icon, title, deliverables }) => ({
-    icon, title, bullets: deliverables, href: "/services#" + id,
-  })),
-];
-
 const plans = [
   { name: "Starter", price: "From KES 8,000", cadence: "/ month", description: "For solo professionals and early-stage businesses.", features: ["Monthly bookkeeping", "Bank reconciliation", "One monthly check-in", "Annual return support"], featured: false },
   { name: "Growth", price: "From KES 18,000", cadence: "/ month", description: "For growing teams ready for a clearer financial view.", features: ["Everything in Starter", "VAT & monthly tax filing", "Payroll for up to 5 staff", "Management reports"], featured: true },
@@ -76,8 +27,8 @@ export default function HomePage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40 md:via-navy/75 md:to-transparent"/>
         <div className="container-wide pb-20 pt-10 sm:pb-24 sm:pt-16">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-emerald-300"><span className="h-0.5 w-9 bg-emerald-300"/>Vemars Consultancy</p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-6xl">Clear accounts.<br/><span className="text-emerald-300">Confident decisions.</span></h1>
-          <p className="mt-4 max-w-lg leading-7 text-white sm:text-lg">Bookkeeping, payroll and KRA tax support for Kenyan businesses, NGOs and independent professionals.</p>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-6xl">Beyond numbers.<br/><span className="text-emerald-300">Better decisions.</span></h1>
+          <p className="mt-4 max-w-lg leading-7 text-white sm:text-lg">Accounting, economic research and data analytics for businesses, NGOs and researchers across Kenya.</p>
           <Link className="button-primary mt-6" href="/contact">Book a free consultation <ArrowUpRight size={17}/></Link>
         </div>
       </section>
@@ -86,8 +37,8 @@ export default function HomePage() {
           {([
             [BookOpenCheck, "Services", "/services"],
             [ClipboardCheck, "Tax calendar", "/tax-calendar"],
-            [WalletCards, "Pricing", "#pricing"],
-            [BriefcaseBusiness, "Careers", "/careers"],
+            [WalletCards, "Free tools", "/tools"],
+            [BarChart3, "Insights", "/insights"],
           ] as const).map(([Icon, label, href]) => (
             <Link key={href} href={href} className="flex items-center justify-center gap-2 border border-slate-100 py-4 text-sm font-bold text-navy hover:bg-emerald-50 sm:py-7 sm:text-base">
               <Icon size={22} className="text-teal-700"/>{label}
@@ -101,17 +52,22 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold tracking-tight text-navy">Our services</h2>
           <Link href="/services" className="flex items-center gap-2 text-sm font-bold text-teal-800">View all services <ArrowRight size={16}/></Link>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ icon: Icon, title, href, bullets }) => (
-            <Link key={href} href={href} className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-500 hover:shadow-md focus-visible:outline-teal-700">
-              <Icon className="shrink-0 rounded-lg bg-teal-50 p-2 text-teal-800" size={38}/>
-              <div className="flex-1">
-                <h3 className="font-bold text-navy group-hover:text-teal-800">{title}</h3>
-                <p className="mt-1 text-sm leading-5 text-slate-600">{bullets.slice(0,2).join(" ? ")}</p>
-              </div>
-              <ArrowUpRight size={16} className="shrink-0 text-teal-700"/>
-            </Link>
-          ))}
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          {categories.map(({title, ids}, i) => {
+            const Icon = [BookOpenCheck, BarChart3, BriefcaseBusiness, WalletCards][i];
+            return (
+              <details key={title} className="group rounded-xl border border-slate-200 bg-white open:border-teal-600">
+                <summary className="flex cursor-pointer items-center gap-3 p-5 font-bold text-navy">
+                  <Icon className="rounded-lg bg-teal-50 p-2 text-teal-800" size={40}/>
+                  {title}
+                  <ChevronDown className="ml-auto transition group-open:rotate-180" size={18}/>
+                </summary>
+                {serviceSections.filter(item => ids.includes(item.id)).map(item => (
+                  <Link className="flex justify-between border-t px-5 py-3 text-sm text-teal-800 hover:bg-teal-50" key={item.id} href={"/services#" + item.id}>{item.title}<ArrowUpRight size={16}/></Link>
+                ))}
+              </details>
+            );
+          })}
         </div>
       </section>
 

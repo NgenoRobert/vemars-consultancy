@@ -1,112 +1,13 @@
-import { offerings } from "@/lib/service-icons";
+import { categories } from "@/lib/categories";
+import { serviceSections } from "@/lib/catalogue";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Banknote, BookOpenCheck, Check, ClipboardCheck, FileCheck2, Globe2, ShieldCheck, TrendingUp, UsersRound } from "lucide-react";
+import { ArrowRight, Banknote, Check, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Accounting, Tax & Business Advisory in Kenya",
-  description: "Explore Vemars Consultancy bookkeeping, KRA tax filing, payroll, budgeting, audit support, business registration, analytics, training and website services in Kenya.",
+  description: "Explore Vemars Consultancy bookkeeping, KRA tax filing, payroll, budgeting, audit support, business registration, analytics, economic research, statistics, evaluation, training and website services in Kenya.",
 };
-
-const serviceSections = [
-  {
-    id: "bookkeeping",
-    icon: BookOpenCheck,
-    label: "01 / Clear, dependable records",
-    title: "Bookkeeping & accounting",
-    contactService: "Bookkeeping & accounting",
-    intro: "Know where your business stands with records that are kept current, reconciled and ready to support better decisions.",
-    deliverables: [
-      "Daily or periodic transaction entry and coding",
-      "Bank, M-PESA till and paybill reconciliations",
-      "Accounts payable and receivable tracking",
-      "Monthly trial balance and management reports",
-      "Financial statements prepared with IFRS for SMEs in mind",
-      "Year-end schedules and coordination with your auditor",
-    ],
-  },
-  {
-    id: "tax",
-    icon: FileCheck2,
-    label: "02 / KRA compliance without guesswork",
-    title: "KRA tax filing & advisory",
-    contactService: "KRA tax filing",
-    intro: "We help you understand your obligations, keep an eye on filing dates and prepare accurate returns using the information available.",
-    deliverables: [
-      "VAT, PAYE and Withholding Tax returns",
-      "Monthly Rental Income (MRI) and Turnover Tax (TOT)",
-      "Individual income tax and company returns (IT1 / IT2C)",
-      "eTIMS onboarding and practical invoicing guidance",
-      "Tax Compliance Certificate application support",
-      "Tax account reviews, notices and query support",
-    ],
-  },
-  {
-    id: "payroll",
-    icon: UsersRound,
-    label: "03 / People paid, obligations covered",
-    title: "Payroll & statutory compliance",
-    contactService: "Payroll & statutory compliance",
-    intro: "Reliable monthly payroll support that keeps employee records and statutory calculations organised.",
-    deliverables: [
-      "Monthly payroll processing and payslips",
-      "PAYE calculation, filing and remittance coordination",
-      "NSSF contribution schedules and support",
-      "SHIF deductions and statutory submission support",
-      "Affordable Housing Levy calculations and filing",
-      "Payroll summaries, leave records and year-end schedules",
-    ],
-  },
-  {
-    id: "planning",
-    icon: TrendingUp,
-    label: "04 / Plan with confidence",
-    title: "Budgeting, cash flow & business plans",
-    contactService: "Budgeting, cash flow & business plans",
-    intro: "Build a practical view of where your money is going and what your next stage of growth could require.",
-    deliverables: [
-      "Annual and project-based budgets",
-      "Cash-flow forecasts and scenario planning",
-      "Budget-to-actual tracking and variance reviews",
-      "Financial projections for business plans",
-      "Working capital and funding requirement estimates",
-      "Practical financial input for business decisions",
-    ],
-  },
-  {
-    id: "audit-support",
-    icon: ClipboardCheck,
-    label: "05 / Be ready for your audit",
-    title: "Audit preparation & support",
-    contactService: "Audit preparation & support",
-    intro: "Get your books and supporting documents in order to help your independent auditor work efficiently.",
-    deliverables: [
-      "Bank, control account and balance sheet reconciliations",
-      "Preparation of lead schedules and supporting records",
-      "Assistance organising requested documents",
-      "Follow-up on information requests with your team",
-      "Coordination with your appointed independent auditor",
-      "Support resolving bookkeeping queries identified during the process",
-    ],
-  },
-  {
-    id: "web-development",
-    icon: Globe2,
-    label: "06 / Put your business online",
-    title: "Business website development",
-    contactService: "Business website development",
-    intro: "Give your business a polished, mobile-friendly online presence with a website designed around your goals.",
-    deliverables: [
-      "Business websites and landing pages",
-      "Responsive, mobile-first layouts",
-      "Service, about and contact pages",
-      "Contact forms and enquiry flows",
-      "Basic on-page search optimisation",
-      "Launch guidance and handover",
-    ],
-  },
-  ...offerings,
-];
 
 export default function ServicesPage() {
   return (
@@ -114,7 +15,7 @@ export default function ServicesPage() {
       <section className="bg-navy px-5 py-16 text-white sm:py-20">
         <div className="container-wide">
           <span className="eyebrow !text-emerald-300">Practical help for the real work</span>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">Accounting, tax and business advisory</h1>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">Accounting, economics and business advisory</h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">Find support for everyday finances, business growth and specialist projects.</p>
           <Link className="button-primary mt-7" href="/contact">Discuss what you need <ArrowRight size={16} /></Link>
         </div>
@@ -123,10 +24,10 @@ export default function ServicesPage() {
       <section className="section-pad">
         <div className="container-wide space-y-7">
           <nav aria-label="Service directory" className="grid gap-5 md:grid-cols-2">
-            {["Core services", "Specialist services"].map((group, index) => (
-              <div key={group} className="rounded-xl border bg-white p-5">
+            {categories.map(({title: group, ids}, index) => (
+              <div key={group} id={"category-"+index} className="scroll-mt-28 rounded-xl border bg-white p-5">
                 <h2 className="mb-3 text-xl font-bold text-navy">{group}</h2>
-                {serviceSections.filter(item => Number("specialist" in item && item.specialist) === index).map(item => (
+                {serviceSections.filter(item => ids.includes(item.id)).map(item => (
                   <a key={item.id} href={"#" + item.id} className="block py-1 text-sm font-semibold text-teal-800 hover:underline">{item.title}</a>
                 ))}
               </div>

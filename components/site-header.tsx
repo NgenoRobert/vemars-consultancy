@@ -1,5 +1,6 @@
 "use client";
 
+import { categories } from "@/lib/categories";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, Mail, X } from "lucide-react";
@@ -8,11 +9,13 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
-  { href: "/tax-calendar", label: "Calendar" },
+  { href: "/tools", label: "Free Tools" },
+  { href: "/insights", label: "Insights" },
   { href: "/careers", label: "Careers" },
 ];
 
 export function SiteHeader() {
+  const [dropdown,setDropdown] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -20,7 +23,7 @@ export function SiteHeader() {
     <div className="bg-navy text-white">
       <div className="container-wide flex flex-wrap items-center justify-between gap-2 py-2 text-[11px] sm:justify-start sm:gap-7 sm:text-sm">
         <a className="flex items-center gap-1 hover:underline" href="mailto:info@vemarsconsultancy.co.ke"><Mail size={14}/>info@vemarsconsultancy.co.ke</a>
-        <Link className="ml-auto hidden text-emerald-300 hover:underline sm:block" href="/contact">Contact us</Link>
+        <Link className="ml-auto hidden text-emerald-300 hover:underline sm:block" href="/tax-calendar">Tax calendar</Link>
       </div>
     </div>
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
@@ -33,14 +36,27 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
-          {links.map((link) => (
+        <nav className="hidden items-center gap-4 lg:flex" aria-label="Main navigation">
+          {links.map((link) => ["/services","/tools"].includes(link.href) ? (
+            <div key={link.href} className="relative" onBlur={event=>{
+              if(!event.currentTarget.contains(event.relatedTarget)) setDropdown("");
+            }} onKeyDown={event=>{if(event.key==="Escape"){setDropdown("");event.currentTarget.querySelector("button")?.focus();}}}>
+              <button className="text-sm font-semibold text-slate-600 hover:text-teal-800" aria-expanded={dropdown===link.href}
+                onClick={()=>setDropdown(dropdown===link.href?"":link.href)}>{link.label} ?</button>
+              {dropdown===link.href && <div className="absolute left-0 top-full mt-3 w-64 rounded-xl border bg-white p-2 shadow-lg">
+                {(link.href==="/services" ? [["All services","/services"], ...categories.map((group,i)=>[group.title,"/services#category-"+i])] :
+                  [["Calculators","/tools"],["Tax calendar","/tax-calendar"]]).map(([label,href])=>(
+                    <Link key={href} href={href} onClick={()=>setDropdown("")} className="block rounded-lg p-3 text-sm font-semibold text-navy hover:bg-teal-50">{label}</Link>
+                  ))}
+              </div>}
+            </div>
+          ) : (
             <Link key={link.href} className="text-sm font-semibold text-slate-600 transition hover:text-emerald" href={link.href}>
               {link.label}
             </Link>
           ))}
           <Link className="button-primary !min-h-11 !rounded-lg !px-4 !py-2 !text-[.82rem]" href="/contact">
-            Book free consultation <ArrowUpRight size={16} aria-hidden="true" />
+            Contact us <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </nav>
 
@@ -56,13 +72,13 @@ export function SiteHeader() {
       </div>
       {menuOpen && (
         <nav className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 lg:hidden" aria-label="Mobile navigation">
-          {links.map((link) => (
+          {[...links, {href:"/tax-calendar", label:"Tax calendar"}].map((link) => (
             <Link key={link.href} className="block border-b border-slate-100 py-3.5 text-sm font-semibold text-slate-700" href={link.href} onClick={() => setMenuOpen(false)}>
               {link.label}
             </Link>
           ))}
           <Link className="button-primary mt-4 w-full" href="/contact" onClick={() => setMenuOpen(false)}>
-            Book free consultation <ArrowUpRight size={16} aria-hidden="true" />
+            Contact us <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </nav>
       )}
