@@ -52,7 +52,10 @@ export default function AboutPage() {
             <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy">Your finance function, with a human touch.</h2>
             <p className="mt-5 leading-7 text-slate-600">Running a business or organisation already asks a lot of you. We make the financial side easier to understand, easier to manage and easier to plan around.</p>
             <p className="mt-4 leading-7 text-slate-600">From the realities of M-PESA transactions to the details of KRA filings, our approach is grounded in the way Kenyan organisations actually work. You get a responsive partner, sensible processes and no unnecessary jargon.</p>
-            <Link className="button-primary mt-7" href="/contact">Get to know us <ArrowRight size={16} /></Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a className="button-primary" href="/vemars-company-profile.pdf" download>Download company profile (PDF)</a>
+              <Link className="button-secondary" href="/contact">Get to know us <ArrowRight size={16} /></Link>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
