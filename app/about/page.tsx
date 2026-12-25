@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Compass, HeartHandshake, MapPin, ShieldCheck, Sparkles, Target } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "About Vemars Consultancy | Accountants Serving Kenya",
-  description: "Meet Vemars Consultancy, your practical Kenyan partner for bookkeeping, accounting, KRA compliance and payroll support across Kenya.",
-};
 
 const schema = {
   "@context": "https://schema.org",
@@ -30,6 +25,8 @@ const schema = {
     },
   ],
 };
+
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (

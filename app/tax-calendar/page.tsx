@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendarDays, Clock3, FileClock, Sparkles } from "lucide-react";
 import { TaxChecklist } from "@/components/tax-checklist";
 
-export const metadata: Metadata = {
-  title: "Kenya Tax Calendar & Filing Deadlines",
-  description: "Keep track of common Kenyan payroll, VAT and annual return due dates with the Vemars Consultancy interactive tax calendar.",
-};
+export const metadata = pageMetadata("/tax-calendar");
 
 export default function TaxCalendarPage() {
   return (

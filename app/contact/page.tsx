@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Clock3, Mail, MessageCircle } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { TrackedWhatsAppLink } from "@/components/tracked-whatsapp-link";
 
-export const metadata: Metadata = {
-  title: "Contact Vemars Consultancy | Book a Free Consultation",
-  description: "Request a free accounting, bookkeeping or tax consultation with Vemars Consultancy. Serving businesses across Kenya, Monday to Saturday EAT.",
-};
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   return (

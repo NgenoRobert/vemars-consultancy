@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { categories } from "@/lib/categories";
 import { serviceSections } from "@/lib/catalogue";
 import { HomeBanner } from "@/components/home-banner";
@@ -10,6 +11,8 @@ import {
 import { LeadForm } from "@/components/lead-form";
 import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
 import { plans } from "@/lib/plans";
+
+export const metadata = pageMetadata("/");
 
 export default function HomePage() {
   return (

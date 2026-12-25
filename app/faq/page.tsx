@@ -1,11 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 ﻿import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { plans } from "@/lib/plans";
-
-export const metadata = {
-  title: "Frequently asked questions",
-  description: "Explore Vemars services, monthly accounting prices, consultation options and how to prepare for a confidential discussion.",
-};
 
 const groups = [
   {
@@ -39,6 +35,8 @@ const groups = [
     ],
   },
 ];
+
+export const metadata = pageMetadata("/faq");
 
 export default function FAQPage() {
   return <>

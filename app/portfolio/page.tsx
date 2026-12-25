@@ -1,7 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 ﻿import Link from "next/link";
 
 
-export const metadata = { title: "Portfolio | Sample projects" };
+export const metadata = pageMetadata("/portfolio");
 
 export default function Portfolio() {
   return (

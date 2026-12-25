@@ -1,0 +1,28 @@
+﻿import type { Metadata } from "next";
+
+export const origin = "https://www.vemarsconsultancy.co.ke";
+
+export const pages = {
+  "/": ["Accounting, Economics & Research in Kenya", "Get bookkeeping, KRA tax, payroll, economic research and data analysis support for your Kenyan business, NGO or research project."],
+  "/about": ["About Our Consultancy in Kenya", "Learn how Vemars works with clients across Kenya and download our company profile covering accounting, research, advisory and technology services."],
+  "/services": ["Accounting, Tax & Business Advisory in Kenya", "Explore 14 services across accounting and tax, economic research, business advisory, data analytics, websites and training in Kenya."],
+  "/tools": ["Kenya PAYE, VAT, Loan & Currency Calculators", "Estimate take-home pay, convert currencies and calculate loan payments, VAT, break-even sales, investment returns and survey sample sizes."],
+  "/tax-calendar": ["Kenya Tax Calendar & Filing Deadlines", "Track common KRA deadlines for payroll, VAT and annual returns with a filterable checklist for Kenyan businesses."],
+  "/portfolio": ["Sample Projects in Accounting & Research", "Explore a sales reconciliation, survey dashboard, tax planning checklist and cash flow forecast. Download a sample dataset for practice."],
+  "/insights": ["Economics & Research Insights", "Use worked examples to adjust sales for inflation, estimate survey sample sizes and assess how a price cut changes break-even sales."],
+  "/careers": ["Careers & Open Applications", "Submit an open application to Vemars Consultancy in Kenya. Share your background and attach your CV in PDF or DOCX format."],
+  "/contact": ["Contact Us for a Free Consultation", "Request a consultation about accounting, tax, business advisory or research. Find our working hours and contact options in Kenya."],
+  "/faq": ["Frequently Asked Questions", "Find answers about Vemars accounting fees, project quotes, remote consultations and how to discuss sensitive business records."],
+} as const;
+
+export function pageMetadata(path: keyof typeof pages): Metadata {
+  const [title, description] = pages[path];
+  const url = origin + path;
+  const full = title + " | Vemars Consultancy";
+  return {
+    title: { absolute: full }, description,
+    alternates: { canonical: url },
+    openGraph: { title: full, description, url, siteName: "Vemars Consultancy", locale: "en_KE", type: "website" },
+    twitter: { card: "summary", title: full, description },
+  };
+}

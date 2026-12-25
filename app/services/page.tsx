@@ -1,13 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import { categories } from "@/lib/categories";
 import { serviceSections } from "@/lib/catalogue";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Banknote, Check, ShieldCheck } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Accounting, Tax & Business Advisory in Kenya",
-  description: "Explore Vemars Consultancy bookkeeping, KRA tax filing, payroll, budgeting, audit support, business registration, analytics, economic research, statistics, evaluation, training and website services in Kenya.",
-};
+export const metadata = pageMetadata("/services");
 
 export default function ServicesPage() {
   return (
