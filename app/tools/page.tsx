@@ -1,12 +1,14 @@
 ﻿"use client";
 
+import { CurrencyConverter } from "@/components/currency-converter";
 import Link from "next/link";
 import { useState } from "react";
 import { calculators, evaluate } from "@/lib/calculators";
 
 export default function Tools() {
   const [index,setIndex]=useState(0);
-  const tool=calculators[index];
+  const exchange = index === -1;
+  const tool=calculators[exchange ? 0 : index];
   const [inputs,setInputs]=useState(()=>tool.fields.map(([,v])=>String(v)));
   let results;
   try {
@@ -24,12 +26,15 @@ export default function Tools() {
     <Link className="font-bold text-teal-800 underline" href="/tax-calendar">Open the KRA tax calendar</Link>
     <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_2fr]">
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+        <button aria-pressed={exchange} onClick={()=>setIndex(-1)}
+          className={"rounded-lg border p-3 text-left text-sm font-bold "+(exchange?"bg-teal-800 text-white":"bg-white text-navy hover:bg-teal-50")}>Exchange rate</button>
         {calculators.map(({name,fields},i)=><button key={name} aria-pressed={i===index}
           onClick={()=>{setIndex(i);setInputs(fields.map(([,v])=>String(v)));}}
           className={"rounded-lg border p-3 text-left text-sm font-bold "+(index===i?"bg-teal-800 text-white":"bg-white text-navy hover:bg-teal-50")}>{name}</button>)}
       </div>
       <div className="rounded-2xl border bg-white p-6">
-        <h2 className="text-2xl font-bold text-navy">{tool.name}</h2>
+        <h2 className="text-2xl font-bold text-navy">{exchange ? "Exchange rate calculator" : tool.name}</h2>
+        {exchange ? <CurrencyConverter/> : <>
         <p className="my-4 text-sm leading-6 text-slate-600">{tool.note}</p>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>{tool.fields.map(([label],i)=><label key={label} className="mb-4 block text-sm font-semibold">{label}
@@ -38,6 +43,7 @@ export default function Tools() {
           </label>)}</div>
           <dl aria-live="polite" className="min-w-0 rounded-xl bg-navy p-5 text-white">{results}</dl>
         </div>
+        </>}
         <Link className="mt-5 inline-block font-bold text-teal-800" href="/contact">Discuss your results with Vemars →</Link>
       </div>
     </div>
