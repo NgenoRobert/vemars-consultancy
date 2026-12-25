@@ -1,3 +1,4 @@
+import { offerings } from "@/lib/service-icons";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -52,6 +53,9 @@ const services = [
     bullets: ["Business websites & landing pages", "Mobile-friendly design", "Contact forms & enquiry flows"],
     href: "/services#web-development",
   },
+  ...offerings.filter(item => !item.specialist).map(({ id, icon, title, deliverables }) => ({
+    icon, title, bullets: deliverables, href: "/services#" + id,
+  })),
 ];
 
 const plans = [
@@ -95,7 +99,7 @@ export default function HomePage() {
       <section className="container-wide py-9">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-2xl font-bold tracking-tight text-navy">Our services</h2>
-          <Link href="/services" className="flex items-center gap-2 text-sm font-bold text-teal-800">View all <ArrowRight size={16}/></Link>
+          <Link href="/services" className="flex items-center gap-2 text-sm font-bold text-teal-800">View all services <ArrowRight size={16}/></Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ icon: Icon, title, href, bullets }) => (

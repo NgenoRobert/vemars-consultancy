@@ -1,10 +1,11 @@
+import { offerings } from "@/lib/service-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Banknote, BookOpenCheck, Check, ClipboardCheck, FileCheck2, Globe2, ShieldCheck, TrendingUp, UsersRound } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Accounting, Tax, Planning & Web Services in Kenya",
-  description: "Explore Vemars Consultancy bookkeeping, KRA tax filing, payroll, budgeting, audit preparation and business website services in Kenya.",
+  title: "Accounting, Tax & Business Advisory in Kenya",
+  description: "Explore Vemars Consultancy bookkeeping, KRA tax filing, payroll, budgeting, audit support, business registration, analytics, training and website services in Kenya.",
 };
 
 const serviceSections = [
@@ -104,6 +105,7 @@ const serviceSections = [
       "Launch guidance and handover",
     ],
   },
+  ...offerings,
 ];
 
 export default function ServicesPage() {
@@ -112,14 +114,24 @@ export default function ServicesPage() {
       <section className="bg-navy px-5 py-16 text-white sm:py-20">
         <div className="container-wide">
           <span className="eyebrow !text-emerald-300">Practical help for the real work</span>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">The finance support your business needs. <span className="text-emerald-300">Without the jargon.</span></h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">From clean books to KRA filings and payroll, we take care of the details so you can focus on the people and purpose behind your work.</p>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">Accounting, tax and business advisory</h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">Find support for everyday finances, business growth and specialist projects.</p>
           <Link className="button-primary mt-7" href="/contact">Discuss what you need <ArrowRight size={16} /></Link>
         </div>
       </section>
 
       <section className="section-pad">
         <div className="container-wide space-y-7">
+          <nav aria-label="Service directory" className="grid gap-5 md:grid-cols-2">
+            {["Core services", "Specialist services"].map((group, index) => (
+              <div key={group} className="rounded-xl border bg-white p-5">
+                <h2 className="mb-3 text-xl font-bold text-navy">{group}</h2>
+                {serviceSections.filter(item => Number("specialist" in item && item.specialist) === index).map(item => (
+                  <a key={item.id} href={"#" + item.id} className="block py-1 text-sm font-semibold text-teal-800 hover:underline">{item.title}</a>
+                ))}
+              </div>
+            ))}
+          </nav>
           {serviceSections.map(({ id, icon: Icon, contactService, ...service }) => (
             <article id={id} key={id} className="grid scroll-mt-28 gap-8 rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_10px_35px_rgba(15,23,42,.035)] sm:p-9 lg:grid-cols-[.8fr_1.2fr] lg:gap-14 lg:p-11">
               <div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { additionalServices } from "@/lib/additional-services";
 import { FormEvent, useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, CircleAlert } from "lucide-react";
 import { track } from "@vercel/analytics";
@@ -17,6 +18,7 @@ const services = [
   "Budgeting, cash flow & business plans",
   "Audit preparation & support",
   "Business website development",
+  ...additionalServices.map(({ title }) => title),
   "A little bit of everything",
 ];
 
