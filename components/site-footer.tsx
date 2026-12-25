@@ -29,7 +29,7 @@ export function SiteFooter() {
             <MapPin className="mt-1 shrink-0 text-emerald" size={16} /> Serving SMEs, professionals and organisations across Kenya.
           </p>
           <p className="flex items-start gap-2.5 text-sm leading-6 text-slate-300">
-            <Clock3 className="mt-1 shrink-0 text-emerald" size={16} /> Monday–Friday, 8:00 am–5:00 pm EAT
+            <Clock3 className="mt-1 shrink-0 text-emerald" size={16} /> <span>Monday–Friday, 8:00 am–5:00 pm EAT<br />Saturday, 8:00 am–12:00 pm EAT</span>
           </p>
           <a className="mt-3 flex items-start gap-2.5 text-sm leading-6 text-slate-300 transition hover:text-white" href="mailto:info@vemarsconsultancy.co.ke">
             <Mail className="mt-1 shrink-0 text-emerald" size={16} /> info@vemarsconsultancy.co.ke

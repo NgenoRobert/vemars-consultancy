@@ -22,6 +22,12 @@ const schema = {
       opens: "08:00",
       closes: "17:00",
     },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "08:00",
+      closes: "12:00",
+    },
   ],
 };
 

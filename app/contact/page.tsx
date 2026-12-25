@@ -5,7 +5,7 @@ import { TrackedWhatsAppLink } from "@/components/tracked-whatsapp-link";
 
 export const metadata: Metadata = {
   title: "Contact Vemars Consultancy | Book a Free Consultation",
-  description: "Request a free accounting, bookkeeping or tax consultation with Vemars Consultancy. Serving businesses across Kenya, Monday to Friday EAT.",
+  description: "Request a free accounting, bookkeeping or tax consultation with Vemars Consultancy. Serving businesses across Kenya, Monday to Saturday EAT.",
 };
 
 export default function ContactPage() {
@@ -35,7 +35,7 @@ export default function ContactPage() {
               <div className="mt-6 space-y-5">
                 <div className="flex gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><Clock3 size={19} /></span>
-                  <div><h3 className="text-sm font-bold text-navy">Business hours (EAT)</h3><p className="mt-1 text-sm text-slate-600">Monday–Friday, 8:00 am–5:00 pm</p></div>
+                  <div><h3 className="text-sm font-bold text-navy">Business hours (EAT)</h3><p className="mt-1 text-sm text-slate-600">Monday–Friday, 8:00 am–5:00 pm<br />Saturday, 8:00 am–12:00 pm</p></div>
                 </div>
                 <div className="flex gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald"><MapPin size={19} /></span>

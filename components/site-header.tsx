@@ -6,9 +6,9 @@ import { ArrowUpRight, Menu, Mail, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/tax-calendar", label: "Tax calendar" },
   { href: "/about", label: "About us" },
+  { href: "/services", label: "Services" },
+  { href: "/tax-calendar", label: "Calendar" },
   { href: "/careers", label: "Careers" },
 ];
 
