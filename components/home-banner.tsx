@@ -7,10 +7,10 @@ import { useEffect, useState } from "react";
 import { categories } from "@/lib/categories";
 
 const slides = [
-  { photo: "finance-desk", title: "Beyond numbers.", accent: "Better decisions.", text: "Get help with bookkeeping, payroll and KRA returns for your business in Kenya.", action: "Explore accounting & tax" },
-  { photo: "research", title: "Turning data", accent: "into insight.", text: "Design surveys, analyse economic trends and measure the impact of your programmes.", action: "Explore research services" },
-  { photo: "advisory", title: "From business ideas", accent: "to sustainable growth.", text: "Test your business idea, estimate funding needs and plan your cash flow.", action: "Explore business advisory" },
-  { photo: "training", title: "Empowering businesses", accent: "through technology.", text: "Build dashboards, launch a website or train your team in Excel and Power BI.", action: "Explore technology & training" },
+  { photo: "office", title: "Beyond numbers.", accent: "Better decisions.", text: "Get help with bookkeeping, payroll and KRA returns for your business in Kenya.", action: "Explore accounting & tax" },
+  { photo: "skyline", title: "Turning data", accent: "into insight.", text: "Design surveys, analyse economic trends and measure the impact of your programmes.", action: "Explore research services" },
+  { photo: "meeting", title: "From business ideas", accent: "to sustainable growth.", text: "Test your business idea, estimate funding needs and plan your cash flow.", action: "Explore business advisory" },
+  { photo: "classroom", title: "Empowering businesses", accent: "through technology.", text: "Build dashboards, launch a website or train your team in Excel and Power BI.", action: "Explore technology & training" },
 ];
 
 export function HomeBanner() {
@@ -38,7 +38,7 @@ export function HomeBanner() {
       onFocus={event => { if (event.target.matches(":focus-visible") && !event.currentTarget.contains(event.relatedTarget)) setPaused(true); }}>
       {slides.map(({photo}, i) => (
         <Image key={photo} src={"/" + photo + ".jpg"} alt="" fill priority={i===0} sizes="100vw"
-          className={"-z-20 object-cover transition-opacity duration-700 motion-reduce:transition-none " + (active===i ? "opacity-100" : "opacity-0")}/>
+          className={"-z-20 object-cover object-[center_39%] transition-opacity duration-700 motion-reduce:transition-none " + (active===i ? "opacity-100" : "opacity-0")}/>
       ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/70 lg:to-navy/20"/>
       <div className="container-wide pb-16 pt-8 sm:pt-12">
