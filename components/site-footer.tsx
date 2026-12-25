@@ -17,6 +17,7 @@ export function SiteFooter() {
         <div>
           <h2 className="mb-4 text-sm font-bold">Explore</h2>
           <ul className="space-y-3 text-sm text-slate-300">
+            <li><Link className="hover:text-white" href="/portfolio">Portfolio</Link></li>
             <li><Link className="hover:text-white" href="/services">Our services</Link></li>
             <li><Link className="hover:text-white" href="/tax-calendar">Tax calendar</Link></li>
             <li><Link className="hover:text-white" href="/about">About Vemars</Link></li>

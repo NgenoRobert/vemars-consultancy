@@ -11,6 +11,7 @@ const links = [
   { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/tools", label: "Free Tools" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/insights", label: "Insights" },
   { href: "/careers", label: "Careers" },
 ];
@@ -33,7 +34,7 @@ export function SiteHeader() {
             <Image src="/vemars-navy.svg" width={187} height={50} alt="Vemars Consultancy" priority />
         </Link>
 
-        <nav className="hidden items-center gap-4 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-4 xl:flex" aria-label="Main navigation">
           {links.map((link) => ["/services","/tools"].includes(link.href) ? (
             <div key={link.href} className="relative" onBlur={event=>{
               if(!event.currentTarget.contains(event.relatedTarget)) setDropdown("");
@@ -59,7 +60,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-navy lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-navy xl:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -68,7 +69,7 @@ export function SiteHeader() {
         </button>
       </div>
       {menuOpen && (
-        <nav className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 lg:hidden" aria-label="Mobile navigation">
+        <nav className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
           {[...links, {href:"/tax-calendar", label:"Tax calendar"}].map((link) => (
             <Link key={link.href} className="block border-b border-slate-100 py-3.5 text-sm font-semibold text-slate-700" href={link.href} onClick={() => setMenuOpen(false)}>
               {link.label}
