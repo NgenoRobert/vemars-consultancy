@@ -23,7 +23,7 @@ async function paystack(path:string,key:string,body?:object) {
 }
 
 export async function POST(req:NextRequest) {
-  const config = testConfig();
+  const config = testConfig(req.headers.get("origin") ?? undefined);
   if(!config || req.headers.get("origin")!==config.origin) return disabled();
   const {origin,key} = config;
   try {
@@ -43,7 +43,7 @@ export async function POST(req:NextRequest) {
 }
 
 export async function GET(req:NextRequest) {
-  const config = testConfig();
+  const config = testConfig(req.nextUrl.origin);
   if(!config) return disabled();
   const {origin,key} = config;
   const reference = req.cookies.get(cookie)?.value;

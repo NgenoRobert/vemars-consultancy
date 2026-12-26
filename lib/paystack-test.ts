@@ -1,7 +1,11 @@
 ﻿export const testAmount = 50000;
 
-export function testConfig() {
+export function testConfig(requestOrigin?: string) {
   const key = process.env.PAYSTACK_TEST_SECRET_KEY?.trim();
+  if (process.env.VERCEL_ENV === "preview" && key?.startsWith("sk_test_") &&
+      requestOrigin === "https://test.vemarsconsultancy.co.ke") {
+    return {key, origin: requestOrigin};
+  }
   const origin = process.env.VERCEL_ENV === "preview"
     ? (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : undefined)
     : process.env.PAYSTACK_TEST_ORIGIN;
