@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { ArrowUpRight, Bird, Car, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
+import { ArrowUpRight, Bird, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/store");
@@ -7,7 +7,6 @@ export const metadata = pageMetadata("/store");
 const plans = [
   ["M-PESA agency", "Financial services", Smartphone, "bg-teal-800", "Estimate the cash and electronic float needed at peak times. Compare commission income with rent, staffing and security costs."],
   ["Poultry farming", "Agriculture", Bird, "bg-emerald-900", "Model feed costs, flock losses and sales per production cycle. Test how changes in feed prices affect margins."],
-  ["Car wash", "Automotive", Car, "bg-sky-900", "Compare sites by rent, water supply and passing traffic. Estimate the daily vehicle count needed to cover operating costs."],
   ["Salon and barbershop", "Beauty and grooming", Scissors, "bg-purple-950", "Plan equipment purchases and staffing. Estimate revenue from chair occupancy, service mix and repeat visits."],
   ["Mini supermarket", "Retail", ShoppingBasket, "bg-orange-900", "Build an opening stock budget and compare margins across product lines. Allow for spoilage and supplier payment terms."],
 ] as const;
@@ -18,8 +17,9 @@ export default function Store() {
       <div className="container-wide">
         <p className="eyebrow !text-emerald-300">Kenya / Business resources</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight sm:text-5xl">Vemars Digital Store</h1>
-        <p className="max-w-2xl leading-7 text-slate-200">Explore the M-PESA agency plan for Kenya, download a free sample or request a package by email.</p>
+        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan car wash and M-PESA agency plans, download a free sample or request a package by email.</p>
         <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare M-PESA packages</a>
+        <a href="#car-wash" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare car wash packages</a>
       </div>
     </section>
     <section id="packages" className="container-wide scroll-mt-28 py-10">
@@ -39,6 +39,28 @@ export default function Store() {
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
             <p className="mb-5">{contents}</p>
             <a className="mt-auto font-bold text-teal-800 underline" href={"mailto:info@vemarsconsultancy.co.ke?subject="+encodeURIComponent("M-PESA agency plan - "+name)+"&body="+encodeURIComponent("Please confirm payment and delivery details for the "+name+" package at KES "+price+".")}>Request {name} by email</a>
+          </article>
+        ))}
+      </div>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Email info@vemarsconsultancy.co.ke with your package choice for payment and delivery details. Online checkout is unavailable. All projections are illustrative. Custom research is quoted separately.</p>
+    </section>
+    <section id="car-wash" className="container-wide scroll-mt-28 py-10">
+      <p className="eyebrow">Featured plan / Kenya</p>
+      <h2 className="mt-3 text-3xl font-bold text-navy">Car wash business plan</h2>
+      <p className="my-4 max-w-3xl leading-7">Can two wash bays cover rent and wages when water runs short? Compare service times, estimate water needs and test a slower month before signing a lease.</p>
+      <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/car-wash-preview.pdf">Download free preview (3-page PDF)</a>
+      <details className="my-6 rounded-xl bg-slate-50 p-5">
+        <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
+        <p className="mt-3 leading-7">The example starts with KES 575,000. At KES 500 per wash, 18 vehicles daily for 26 days generate KES 234,000. After operating costs, KES 51,120 remains before tax and financing. At 14 vehicles daily, that falls to KES 15,760.</p>
+        <p className="mt-3 leading-7">The higher estimate uses both bays at full practical capacity. Check customer demand, local water tariffs, equipment quotes, county permits and wastewater requirements before investing.</p>
+      </details>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[["Basic","750","28-page PDF plan"],["Standard","1,500","PDF and editable Word plan"],["Premium","2,500","PDF and Word plan, Excel financial model and eight operating templates"]].map(([name,price,contents])=>(
+          <article key={name} className="flex flex-col rounded-xl border p-6">
+            <h3 className="font-bold text-teal-800">{name}</h3>
+            <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
+            <p className="mb-5">{contents}</p>
+            <a className="mt-auto font-bold text-teal-800 underline" href={"mailto:info@vemarsconsultancy.co.ke?subject="+encodeURIComponent("Car wash plan - "+name)+"&body="+encodeURIComponent("Please confirm payment and delivery details for the "+name+" package at KES "+price+".")}>Request {name} by email</a>
           </article>
         ))}
       </div>
