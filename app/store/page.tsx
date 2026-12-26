@@ -18,14 +18,36 @@ export default function Store() {
       <div className="container-wide">
         <p className="eyebrow !text-emerald-300">Kenya / Business resources</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight sm:text-5xl">Vemars Digital Store</h1>
-        <p className="max-w-2xl leading-7 text-slate-200">Preview five business plans in development for Kenyan entrepreneurs. Downloads and payments are not yet available. You can request a quote for a customised plan today.</p>
-        <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare planned packages</a>
+        <p className="max-w-2xl leading-7 text-slate-200">Explore the M-PESA agency plan for Kenya, download a free sample or request a package by email.</p>
+        <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare M-PESA packages</a>
       </div>
+    </section>
+    <section id="packages" className="container-wide scroll-mt-28 py-10">
+      <p className="eyebrow">Featured plan / Kenya</p>
+      <h2 className="mt-3 text-3xl font-bold text-navy">M-PESA agency business plan</h2>
+      <p className="my-4 max-w-3xl leading-7">Should you open a dedicated outlet or add a counter to an existing shop? This 18-page plan compares both options and shows how transaction volume, cash float and staffing affect returns.</p>
+      <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/mpesa-preview.pdf">Download free preview (3-page PDF)</a>
+      <details className="my-6 rounded-xl bg-slate-50 p-5">
+        <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
+        <p className="mt-3 leading-7">The standalone example uses KES 425,000 in starting capital, 120 paid transactions daily for 26 days and KES 12.57 retained per transaction. After monthly operating costs of KES 25,000, about KES 14,218 remains before tax. Allowing KES 18,000 for owner time gives a monthly shortfall of KES 3,782.</p>
+        <p className="mt-3 leading-7">The model assumes 5% withholding and 30% company income tax. The KES 20,000 setup allowance is a planning budget. Confirm tax treatment, county permits, wage requirements, eligibility, commissions and settlement terms locally. This independent guide does not guarantee appointment or income.</p>
+      </details>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[["Basic","750","18-page PDF plan"],["Standard","1,500","PDF and editable Word plan"],["Premium","2,500","PDF and Word plan, 15-sheet Excel model and operating templates"]].map(([name,price,contents])=>(
+          <article key={name} className="flex flex-col rounded-xl border p-6">
+            <h3 className="font-bold text-teal-800">{name}</h3>
+            <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
+            <p className="mb-5">{contents}</p>
+            <a className="mt-auto font-bold text-teal-800 underline" href={"mailto:info@vemarsconsultancy.co.ke?subject="+encodeURIComponent("M-PESA agency plan - "+name)+"&body="+encodeURIComponent("Please confirm payment and delivery details for the "+name+" package at KES "+price+".")}>Request {name} by email</a>
+          </article>
+        ))}
+      </div>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Email info@vemarsconsultancy.co.ke with your package choice for payment and delivery details. Online checkout is unavailable. All projections are illustrative. Custom research is quoted separately.</p>
     </section>
     <section className="container-wide py-10">
       <h2 className="mb-6 text-2xl font-bold text-navy">Upcoming business plans</h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {plans.map(([title,sector,Icon,color,summary],i)=>(
+        {plans.slice(1).map(([title,sector,Icon,color,summary],i)=>(
           <article key={title} className="flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm">
             <div className={color+" relative isolate overflow-hidden p-6 text-white"}>
               <Icon aria-hidden="true" className="absolute -right-3 -top-4 -z-10 opacity-20" size={145} strokeWidth={1}/>
@@ -48,15 +70,6 @@ export default function Store() {
           <Link href="/services#category-4" className="font-bold text-teal-800 underline">Explore creative services</Link>
         </aside>
       </div>
-    </section>
-    <section id="packages" className="container-wide scroll-mt-28 pb-12">
-      <h2 className="mb-5 text-2xl font-bold text-navy">Planned download packages</h2>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[["Basic","PDF business plan"],["Standard","PDF and editable Word document"],["Premium","PDF, Word document and Excel financial model"]].map(([name,contents])=>(
-          <div key={name} className="rounded-xl border bg-white p-5"><h3 className="mb-2 font-bold text-teal-800">{name}</h3>{contents}</div>
-        ))}
-      </div>
-      <p className="mt-5 text-sm text-slate-600">These reference plans will need adapting to your location, budget and supplier quotes. Custom research is quoted separately.</p>
     </section>
   </>;
 }
