@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+import Order from "./Order";
+import Link from "next/link";
 import { ArrowUpRight, Bird, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,7 +18,7 @@ export default function Store() {
       <div className="container-wide">
         <p className="eyebrow !text-emerald-300">Kenya / Business resources</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight sm:text-5xl">Vemars Digital Store</h1>
-        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan car wash and M-PESA agency plans, download a free sample or request a package by email.</p>
+        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan car wash and M-PESA agency plans, download a free sample or place an order request online.</p>
         <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare M-PESA packages</a>
         <a href="#car-wash" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare car wash packages</a>
       </div>
@@ -38,11 +39,11 @@ export default function Store() {
             <h3 className="font-bold text-teal-800">{name}</h3>
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
             <p className="mb-5">{contents}</p>
-            <a className="mt-auto font-bold text-teal-800 underline" href={"mailto:info@vemarsconsultancy.co.ke?subject="+encodeURIComponent("M-PESA agency plan - "+name)+"&body="+encodeURIComponent("Please confirm payment and delivery details for the "+name+" package at KES "+price+".")}>Request {name} by email</a>
+            <Order plan="M-PESA agency" tier={name} price={price}/>
           </article>
         ))}
       </div>
-      <p className="mt-5 text-sm leading-6 text-slate-700">Email info@vemarsconsultancy.co.ke with your package choice for payment and delivery details. Online checkout is unavailable. All projections are illustrative. Custom research is quoted separately.</p>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Choose a package to request an order. We email payment instructions and deliver files after payment verification. All projections are illustrative. Custom research is quoted separately.</p>
     </section>
     <section id="car-wash" className="container-wide scroll-mt-28 py-10">
       <p className="eyebrow">Featured plan / Kenya</p>
@@ -60,11 +61,11 @@ export default function Store() {
             <h3 className="font-bold text-teal-800">{name}</h3>
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
             <p className="mb-5">{contents}</p>
-            <a className="mt-auto font-bold text-teal-800 underline" href={"mailto:info@vemarsconsultancy.co.ke?subject="+encodeURIComponent("Car wash plan - "+name)+"&body="+encodeURIComponent("Please confirm payment and delivery details for the "+name+" package at KES "+price+".")}>Request {name} by email</a>
+            <Order plan="Car wash" tier={name} price={price}/>
           </article>
         ))}
       </div>
-      <p className="mt-5 text-sm leading-6 text-slate-700">Email info@vemarsconsultancy.co.ke with your package choice for payment and delivery details. Online checkout is unavailable. All projections are illustrative. Custom research is quoted separately.</p>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Choose a package to request an order. We email payment instructions and deliver files after payment verification. All projections are illustrative. Custom research is quoted separately.</p>
     </section>
     <section className="container-wide py-10">
       <h2 className="mb-6 text-2xl font-bold text-navy">Upcoming business plans</h2>
