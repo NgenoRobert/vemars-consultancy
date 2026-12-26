@@ -94,5 +94,44 @@ export const additionalServices = [
       "Competitor benchmarking",
       "Consumer behaviour and segmentation"
     ]
+  },
+  {
+    "id": "print-design",
+    "icon": "Palette",
+    "title": "Brochures, flyers & posters",
+    "intro": "Promote an offer, event or business with a layout sized for your printer or social channel. Share your audience, dimensions, copy and deadline.",
+    "deliverables": [
+      "Business brochures",
+      "Event flyers and posters",
+      "Social media graphics",
+      "Business cards and letterheads",
+      "Logo design",
+      "Certificate design"
+    ]
+  },
+  {
+    "id": "catalogues",
+    "icon": "BookOpen",
+    "title": "Product catalogues & company profiles",
+    "intro": "Turn product lists, photographs and key facts about your business into a document customers can browse. Tell us the page count and whether you need a print or digital edition.",
+    "deliverables": [
+      "Product catalogues",
+      "Company profiles",
+      "Product descriptions and price tables",
+      "Print and screen layouts"
+    ]
+  },
+  {
+    "id": "documents",
+    "icon": "Files",
+    "title": "Professional documents & presentations",
+    "intro": "Request help with writing, formatting or visual design. Tell us the document type, length, desired file format and delivery date.",
+    "deliverables": [
+      "Professional CVs and cover letters",
+      "PowerPoint presentations",
+      "Tender document formatting",
+      "Business proposals",
+      "Report formatting"
+    ]
   }
 ] as const;

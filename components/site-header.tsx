@@ -10,6 +10,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
+  { href: "/store", label: "Digital Store" },
   { href: "/tools", label: "Free Tools" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/insights", label: "Insights" },
@@ -35,7 +36,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Main navigation">
-          {links.map((link) => ["/services","/tools"].includes(link.href) ? (
+          {links.map((link) => ["/services","/tools","/store"].includes(link.href) ? (
             <div key={link.href} className="relative" onBlur={event=>{
               if(!event.currentTarget.contains(event.relatedTarget)) setDropdown("");
             }} onKeyDown={event=>{if(event.key==="Escape"){setDropdown("");event.currentTarget.querySelector("button")?.focus();}}}>
@@ -43,6 +44,7 @@ export function SiteHeader() {
                 onClick={()=>setDropdown(dropdown===link.href?"":link.href)}>{link.label}</button>
               {dropdown===link.href && <div className="absolute left-0 top-full mt-3 w-64 rounded-xl border bg-white p-2 shadow-lg">
                 {(link.href==="/services" ? [["All services","/services"], ...categories.map((group,i)=>[group.title,"/services#category-"+i])] :
+                  link.href==="/store" ? [["Business plans","/store"],["Planned packages","/store#packages"],["Custom business plans","/services#feasibility"]] :
                   [["Calculators","/tools"],["Tax calendar","/tax-calendar"]]).map(([label,href])=>(
                     <Link key={href} href={href} onClick={()=>setDropdown("")} className="block rounded-lg p-3 text-sm font-semibold text-navy hover:bg-teal-50">{label}</Link>
                   ))}
@@ -69,7 +71,7 @@ export function SiteHeader() {
         </button>
       </div>
       {menuOpen && (
-        <nav className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
+        <nav className="max-h-[75vh] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
           {[...links, {href:"/tax-calendar", label:"Tax calendar"}].map((link) => (
             <Link key={link.href} className="block border-b border-slate-100 py-3.5 text-sm font-semibold text-slate-700" href={link.href} onClick={() => setMenuOpen(false)}>
               {link.label}

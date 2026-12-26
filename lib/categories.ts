@@ -3,4 +3,5 @@ export const categories = [
   { title: "Economics & Research", ids: ["economics", "statistics", "evaluation", "market"] },
   { title: "Business Advisory", ids: ["registration", "planning", "feasibility"] },
   { title: "Technology & Training", ids: ["analytics", "web-development", "training"] },
+  { title: "Creative & Digital Services", ids: ["print-design", "catalogues", "documents"] },
 ];

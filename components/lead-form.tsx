@@ -24,6 +24,7 @@ const services = [
 ];
 
 export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps) {
+  const [brief,setBrief] = useState("");
   const [appointment, setAppointment] = useState(false);
   const [day, setDay] = useState("");
   const [service, setService] = useState(defaultService);
@@ -36,6 +37,8 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
     const requestedService = params.get("service");
     if (requestedService && services.includes(requestedService)) {
       setService(requestedService);
+      const plan = params.get("plan");
+      if (plan && requestedService === "Business plans & feasibility studies") setBrief("I would like a quote for a customised business plan for " + plan.slice(0,70) + ".");
     }
   }, []);
 
@@ -131,7 +134,7 @@ export function LeadForm({ compact = false, defaultService = "" }: LeadFormProps
       {!compact && (
         <label className="block text-sm font-semibold text-slate-700">
           Anything else we should know?
-          <textarea className="form-field mt-2 min-h-28 resize-y" name="details" placeholder="Tell us what’s on your mind…" rows={4} />
+          <textarea className="form-field mt-2 min-h-28 resize-y" name="details" value={brief} onChange={e=>setBrief(e.target.value)} placeholder="Tell us what’s on your mind…" rows={4} />
         </label>
       )}
       {!compact && <fieldset className="space-y-3 rounded-xl bg-teal-50 p-4 text-sm text-navy">

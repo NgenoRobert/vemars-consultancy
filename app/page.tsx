@@ -6,7 +6,7 @@ import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BookOpenCheck,
   BriefcaseBusiness, Check, ClipboardCheck, ChevronDown,
-  Landmark, BarChart3, WalletCards,
+  Landmark, BarChart3, WalletCards, Palette,
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
@@ -44,7 +44,7 @@ export default function HomePage() {
         </div>
         <div className="grid items-start gap-4 sm:grid-cols-2">
           {categories.map(({title, ids}, i) => {
-            const Icon = [BookOpenCheck, BarChart3, BriefcaseBusiness, WalletCards][i];
+            const Icon = [BookOpenCheck, BarChart3, BriefcaseBusiness, WalletCards, Palette][i];
             return (
               <details key={title} className="group rounded-xl border border-slate-200 bg-white open:border-teal-600">
                 <summary className="flex cursor-pointer items-center gap-3 p-5 font-bold text-navy">
@@ -58,6 +58,7 @@ export default function HomePage() {
               </details>
             );
           })}
+          <Link href="/store" className="flex items-center justify-between rounded-xl bg-navy px-6 py-4 text-white hover:bg-teal-900"><span><strong>Vemars Digital Store</strong><span className="block text-sm text-teal-100">Preview upcoming business plans</span></span><ArrowRight size={20}/></Link>
         </div>
       </section>
 
