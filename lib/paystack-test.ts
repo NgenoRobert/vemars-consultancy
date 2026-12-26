@@ -1,4 +1,8 @@
-﻿export const testAmount = 50000;
+﻿export const packages = [
+  { id: "basic", name: "Basic", amount: 50000, description: "Five-page plan excerpt (PDF)" },
+  { id: "standard", name: "Standard", amount: 150000, description: "PDF excerpt and editable Word survey (ZIP)" },
+  { id: "premium", name: "Premium", amount: 250000, description: "PDF, Word survey and Excel break-even model (ZIP)" },
+];
 
 export function testConfig(requestOrigin?: string) {
   const key = process.env.PAYSTACK_TEST_SECRET_KEY?.trim();

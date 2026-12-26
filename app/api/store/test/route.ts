@@ -1,7 +1,8 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { PDFDocument, rgb } from "pdf-lib";
-import { testAmount, testConfig } from "@/lib/paystack-test";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { packages, testConfig } from "@/lib/paystack-test";
 
 export const dynamic = "force-dynamic";
 const cookie = "vemars_test_order";
@@ -27,11 +28,14 @@ export async function POST(req:NextRequest) {
   if(!config || req.headers.get("origin")!==config.origin) return disabled();
   const {origin,key} = config;
   try {
-    const email = String((await req.formData()).get("email") || "").trim();
+    const form = await req.formData();
+    const item = packages.find(p=>p.id===form.get("tier"));
+    if(!item) return errorPage(origin,"start");
+    const email = String(form.get("email") || "").trim();
     if(email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errorPage(origin,"start");
-    const reference = "vemars-demo-"+randomUUID();
+    const reference = "vemars-"+item.id+"-"+randomUUID();
     const data = await paystack("initialize",key,{
-      reference,email,amount:testAmount,currency:"KES",channels:["card","mobile_money"],
+      reference,email,amount:item.amount,currency:"KES",channels:["card","mobile_money"],
       callback_url:origin+"/api/store/test"
     });
     const url = new URL(data.authorization_url);
@@ -48,22 +52,20 @@ export async function GET(req:NextRequest) {
   const {origin,key} = config;
   const reference = req.cookies.get(cookie)?.value;
   const returned = req.nextUrl.searchParams.get("reference") ?? req.nextUrl.searchParams.get("trxref");
-  if(!reference || !/^vemars-demo-[a-f0-9-]{36}$/.test(reference) || (returned!==null && returned!==reference))
+  const item = packages.find(p=>reference?.startsWith("vemars-"+p.id+"-"));
+  if(!item || !reference || !/^vemars-(basic|standard|premium)-[a-f0-9-]{36}$/.test(reference) || (returned!==null && returned!==reference))
     return errorPage(origin,"expired");
   try {
     const tx = await paystack("verify/"+reference,key);
-    if(tx.domain!=="test" || tx.status!=="success" || tx.amount!==testAmount ||
+    if(tx.domain!=="test" || tx.status!=="success" || tx.amount!==item.amount ||
        tx.currency!=="KES" || tx.reference!==reference) return errorPage(origin,"pending");
-    const pdf=await PDFDocument.create();
-    const page=pdf.addPage([595,420]);
-    page.drawRectangle({x:0,y:315,width:595,height:105,color:rgb(0,.23,.38)});
-    page.drawText("VEMARS   /   DIGITAL STORE",{x:36,y:356,size:21,color:rgb(1,1,1)});
-    page.drawText("Test payment verified",{x:36,y:255,size:22});
-    page.drawText("Sample PDF   |   KES "+testAmount/100+" simulated   |   No funds collected",{x:36,y:205,size:13});
-    page.drawText(reference,{x:36,y:160,size:11});
-    page.drawText("For testing only. This document is not a receipt or tax invoice.",{x:36,y:64,size:11});
-    return new Response(new Uint8Array(await pdf.save()),{headers:{
-      "Content-Type":"application/pdf","Content-Disposition":"attachment; filename=Vemars-test.pdf",
+    const paid = Date.parse(tx.paid_at);
+    if(!Number.isFinite(paid) || Date.now()-paid>1800000) return errorPage(origin,"expired");
+    const bytes = await readFile(path.join(process.cwd(),"test-assets",item.id+(item.id==="basic"?".pdf":".zip")));
+    const extension = item.id==="basic" ? "pdf" : "zip";
+    return new Response(new Uint8Array(bytes),{headers:{
+      "Content-Type":"application/"+extension,
+      "Content-Disposition":"attachment; filename=Vemars-"+item.id+"-sample."+extension,
       "Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"
     }});
   } catch {return errorPage(origin,"pending");}
