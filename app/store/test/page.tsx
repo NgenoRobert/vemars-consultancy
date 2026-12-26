@@ -15,7 +15,7 @@ export default function TestCheckout({searchParams}:{searchParams:{status?:strin
     return <section className="container-wide py-14">
       <h1 className="text-2xl font-bold text-navy">Test checkout needs configuration</h1>
       <p className="my-4">{message}</p>
-      <p>After saving changes, redeploy the preview and open /store/test on the new deployment.</p>
+      <p>Preview build {process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,7) || "local"} ? {process.env.VERCEL_GIT_COMMIT_REF || "development"}</p>
     </section>;
   }
   const status = searchParams.status;
