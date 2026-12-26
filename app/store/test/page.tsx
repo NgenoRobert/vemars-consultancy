@@ -18,11 +18,19 @@ export default function TestCheckout({searchParams}:{searchParams:{status?:strin
       <p>Preview build {process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,7) || "local"} ? {process.env.VERCEL_GIT_COMMIT_REF || "development"}</p>
     </section>;
   }
+  const receiptsConfigured = Boolean(process.env.RESEND_API_KEY?.trim() &&
+    process.env.RESEND_FROM_EMAIL?.trim() && process.env.TEST_RECEIPT_EMAIL?.trim() &&
+    (process.env.TEST_DOWNLOAD_SECRET?.length ?? 0) >= 32);
+  const salesConfigured = (process.env.TEST_SALES_PASSWORD?.length ?? 0) >= 32;
   const status = searchParams.status;
   return <section className="mx-auto max-w-xl px-5 py-14">
     <p className="eyebrow">Vemars Digital Store / Test mode</p>
     <h1 className="my-4 text-3xl font-bold text-navy">M-PESA agency plan samples</h1>
     <p>Choose a test package. Prices are simulated. You will receive excerpts and practice files only. No real funds are collected.</p>
+    <div className="my-4 rounded-xl bg-teal-50 p-4 text-sm text-navy">
+      <p>{receiptsConfigured ? "Test email settings detected" : "Test email setup incomplete"}</p>
+      {salesConfigured ? <a className="font-bold underline" href="/store/test/sales">Open private test dashboard</a> : <p>Dashboard setup incomplete</p>}
+    </div>
     {status && <p role="status" className="my-4 rounded-xl bg-amber-50 p-4">
       {status==="pending" ? "Payment is unconfirmed. Retry verification in the same browser before starting another test." :
        status==="expired" ? "This test session expired or did not match the payment. Start a new test." :
