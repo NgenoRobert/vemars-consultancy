@@ -1,3 +1,4 @@
+import { testReceipt, validRecovery } from "@/lib/test-receipt";
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -50,18 +51,23 @@ export async function GET(req:NextRequest) {
   const config = testConfig(req.nextUrl.origin);
   if(!config) return disabled();
   const {origin,key} = config;
-  const reference = req.cookies.get(cookie)?.value;
+  const order = req.nextUrl.searchParams.get("order");
+  const proof = req.nextUrl.searchParams.get("proof");
+  if ((order===null)!==(proof===null)) return errorPage(origin,"expired");
+  const reference = order ?? req.cookies.get(cookie)?.value;
   const returned = req.nextUrl.searchParams.get("reference") ?? req.nextUrl.searchParams.get("trxref");
   const item = packages.find(p=>reference?.startsWith("vemars-"+p.id+"-"));
   if(!item || !reference || !/^vemars-(basic|standard|premium)-[a-f0-9-]{36}$/.test(reference) || (returned!==null && returned!==reference))
     return errorPage(origin,"expired");
+  if(order && !validRecovery(reference,proof ?? "",Date.now())) return errorPage(origin,"expired");
   try {
     const tx = await paystack("verify/"+reference,key);
     if(tx.domain!=="test" || tx.status!=="success" || tx.amount!==item.amount ||
        tx.currency!=="KES" || tx.reference!==reference) return errorPage(origin,"pending");
-    const paid = Date.parse(tx.paid_at);
-    if(!Number.isFinite(paid) || Date.now()-paid>1800000) return errorPage(origin,"expired");
+    const paid = Date.parse(tx.paid_at ?? tx.paidAt);
+    if(!Number.isFinite(paid) || paid>Date.now() || Date.now()-paid >= (order ? 86400000 : 1800000)) return errorPage(origin,"expired");
     const bytes = await readFile(path.join(process.cwd(),"test-assets",item.id+(item.id==="basic"?".pdf":".zip")));
+    if(!order) await testReceipt(origin,reference,item.name,item.amount,tx.customer?.email);
     const extension = item.id==="basic" ? "pdf" : "zip";
     return new Response(new Uint8Array(bytes),{headers:{
       "Content-Type":"application/"+extension,

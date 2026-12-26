@@ -39,7 +39,7 @@ export default function TestCheckout({searchParams}:{searchParams:{status?:strin
       <label className="block font-semibold">Test email
         <input name="email" type="email" required maxLength={254} className="form-field mt-2 w-full"/>
       </label>
-      <p className="my-4 text-sm">Paystack will receive this email. Complete checkout in this browser within 30 minutes to download the sample.</p>
+      <p className="my-4 text-sm">Paystack will receive this email. Complete checkout in this browser within 30 minutes. Only the configured test address can receive a confirmation and a 24-hour replacement link.</p>
       <button className="button-primary">Open Paystack test checkout</button>
     </form>
   </section>;
