@@ -5,7 +5,19 @@ export const dynamic = "force-dynamic";
 export const metadata = {title:"Test checkout",robots:{index:false,follow:false}};
 
 export default function TestCheckout({searchParams}:{searchParams:{status?:string}}) {
-  if (!testConfig()) notFound();
+  if (!testConfig()) {
+    if (process.env.VERCEL_ENV === "production") notFound();
+    const message = process.env.VERCEL_ENV !== "preview" || !process.env.VERCEL_URL
+      ? "Check that this is a Preview deployment and Vercel system environment variables are enabled."
+      : !process.env.PAYSTACK_TEST_SECRET_KEY?.trim()
+        ? "PAYSTACK_TEST_SECRET_KEY is missing. Check its Preview scope and branch selection in Vercel."
+        : "Check that PAYSTACK_TEST_SECRET_KEY contains the Paystack test secret key, without quotes.";
+    return <section className="container-wide py-14">
+      <h1 className="text-2xl font-bold text-navy">Test checkout needs configuration</h1>
+      <p className="my-4">{message}</p>
+      <p>After saving changes, redeploy the preview and open /store/test on the new deployment.</p>
+    </section>;
+  }
   const status = searchParams.status;
   return <section className="mx-auto max-w-xl px-5 py-14">
     <p className="eyebrow">Vemars Digital Store / Test mode</p>
