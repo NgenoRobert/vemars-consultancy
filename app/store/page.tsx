@@ -49,7 +49,7 @@ export default function Store() {
     <section id="dairy" className="container-wide scroll-mt-28 py-10">
       <p className="eyebrow">Featured plan / Kenya</p>
       <h2 className="mt-3 text-3xl font-bold text-navy">Dairy farming business plan</h2>
-      <p className="my-4 max-w-3xl leading-7">What can a dairy farm afford to borrow? Compare six farm setups from one to 25 cows. Test milk prices, feed costs and repayments over five years.</p>
+      <p className="my-4 max-w-3xl leading-7">Compare six farm setups from one to 25 cows. Version 4 shows what milk price would cover your investment and family labour, how much you could borrow and how to check local prices.</p>
       <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/dairy-preview.pdf">Download free preview (3-page PDF)</a>
       <details className="my-6 rounded-xl bg-slate-50 p-5">
         <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
@@ -57,7 +57,7 @@ export default function Store() {
         <p className="mt-3 leading-7">County figures and borrowing costs are planning examples. Confirm buyer prices, permits, veterinary advice and lender terms before investing.</p>
       </details>
       <div className="grid gap-4 sm:grid-cols-3">
-        {[["Basic","1,000","23-page PDF plan"],["Standard","2,000","PDF and editable Word plan"],["Premium","3,500","PDF and Word plan, Excel financial model and 13 farm record sheets"]].map(([name,price,contents])=>(
+        {[["Basic","1,000","24-page PDF plan"],["Standard","2,000","PDF and editable Word plan"],["Premium","3,500","PDF and Word plan, Excel financial model, printable investment summary and 13 farm record sheets"]].map(([name,price,contents])=>(
           <article key={name} className="flex flex-col rounded-xl border p-6">
             <h3 className="font-bold text-teal-800">{name}</h3>
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
