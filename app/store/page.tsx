@@ -1,6 +1,6 @@
 import Order from "./Order";
 import Link from "next/link";
-import { ArrowUpRight, Bird, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
+import { ArrowUpRight, Bird, ShoppingBasket, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/store");
@@ -8,7 +8,6 @@ export const metadata = pageMetadata("/store");
 const plans = [
   ["M-PESA agency", "Financial services", Smartphone, "bg-teal-800", "Estimate the cash and electronic float needed at peak times. Compare commission income with rent, staffing and security costs."],
   ["Poultry farming", "Agriculture", Bird, "bg-emerald-900", "Model feed costs, flock losses and sales per production cycle. Test how changes in feed prices affect margins."],
-  ["Salon and barbershop", "Beauty and grooming", Scissors, "bg-purple-950", "Plan equipment purchases and staffing. Estimate revenue from chair occupancy, service mix and repeat visits."],
   ["Mini supermarket", "Retail", ShoppingBasket, "bg-orange-900", "Build an opening stock budget and compare margins across product lines. Allow for spoilage and supplier payment terms."],
 ] as const;
 
@@ -18,9 +17,10 @@ export default function Store() {
       <div className="container-wide">
         <p className="eyebrow !text-emerald-300">Kenya / Business resources</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight sm:text-5xl">Vemars Digital Store</h1>
-        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan dairy farming, car wash and M-PESA agency plans, download a free sample or place an order request online.</p>
+        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan business plans for salons and barbershops, dairy farming, car washes and M-PESA agencies, download a free sample or place an order request online.</p>
         <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare M-PESA packages</a>
         <a href="#car-wash" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare car wash packages</a>
+        <a href="#salon" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare salon packages</a>
         <a href="#dairy" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare dairy packages</a>
       </div>
     </section>
@@ -85,6 +85,28 @@ export default function Store() {
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
             <p className="mb-5">{contents}</p>
             <Order plan="Car wash" tier={name} price={price}/>
+          </article>
+        ))}
+      </div>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Choose a package to request an order. We email payment instructions and deliver files after payment verification. All projections are illustrative. Custom research is quoted separately.</p>
+    </section>
+    <section id="salon" className="container-wide scroll-mt-28 py-10">
+      <p className="eyebrow">Featured plan / Kenya</p>
+      <h2 className="mt-3 text-3xl font-bold text-navy">Salon & Barbershop business plan</h2>
+      <p className="my-4 max-w-3xl leading-7">Can a KES 50 haircut cover rent and wages? Compare three neighbourhoods using local prices, staffing, chair time and the mix of haircuts and styling appointments.</p>
+      <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/salon-preview.pdf">Download free preview (3-page PDF)</a>
+      <details className="my-6 rounded-xl bg-slate-50 p-5">
+        <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
+        <p className="mt-3 leading-7">The budget shop starts with KES 135,000. At 20 haircuts for KES 50 each and three styling jobs for KES 300 each per day, it earns KES 49,400 over 26 days. That leaves KES 2,400 before tax and financing. One fewer styling job each day turns that into a KES 2,800 monthly loss.</p>
+        <p className="mt-3 leading-7">The middle-income and higher-income examples require KES 503,000 and KES 1,640,000 respectively. These are illustrative budgets. Check demand, lease costs, lawful pay and county requirements before investing.</p>
+      </details>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[["Basic","750","32-page PDF plan"],["Standard","1,500","PDF and editable Word plan"],["Premium","2,500","PDF and Word plan, three Excel financial models and nine operating templates"]].map(([name,price,contents])=>(
+          <article key={name} className="flex flex-col rounded-xl border p-6">
+            <h3 className="font-bold text-teal-800">{name}</h3>
+            <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
+            <p className="mb-5">{contents}</p>
+            <Order plan="Salon & Barbershop" tier={name} price={price}/>
           </article>
         ))}
       </div>

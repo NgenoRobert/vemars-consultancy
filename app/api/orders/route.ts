@@ -18,7 +18,7 @@ export async function POST(req:Request){
   const field=(k:string):string=>typeof body[k]==="string"?body[k].trim():"";
   const [name,email,phone,notes,plan,tier,id]=["name","email","phone","notes","plan","tier","id"].map(field);
   const price=(plan==="Dairy farming"?dairyPrices:prices).get(tier);
-  if(!price||!["M-PESA agency","Car wash","Dairy farming"].includes(plan)||!name||name.length>100||/[\r\n]/.test(name)||notes.length>600||
+  if(!price||!["M-PESA agency","Car wash","Dairy farming","Salon & Barbershop"].includes(plan)||!name||name.length>100||/[\r\n]/.test(name)||notes.length>600||
     !/^[a-f0-9-]{36}$/i.test(id)||email.length>254||!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||
     (phone&&!/^[+0-9() .-]{7,30}$/.test(phone)))return fail(invalid);
   const key=process.env.RESEND_API_KEY,from=process.env.RESEND_FROM_EMAIL;
