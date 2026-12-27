@@ -12,7 +12,7 @@ export default function Order({plan,tier,price}:{plan:string;tier:string;price:s
     <button className="mt-auto rounded-lg bg-teal-800 p-3 font-bold text-white" onClick={()=>dialog.current?.showModal()}>Order {tier}</button>
     <dialog ref={dialog} aria-label="Business plan order" className="m-auto w-[94%] max-w-lg rounded-2xl p-6 text-slate-800 backdrop:bg-slate-900/60" onCancel={e=>{if(busy)e.preventDefault()}}>
       <button className="float-right p-1 text-sm underline" disabled={busy} onClick={()=>dialog.current?.close()}>Close</button>
-      <h3 className="text-xl font-bold text-navy">{plan} business plan</h3>
+      <h3 className="text-xl font-bold text-navy">{plan} {plan.includes(" + ")?"bundle":"business plan"}</h3>
       <p className="my-3 rounded-lg bg-teal-50 p-3 font-bold text-teal-900">{tier} · KES {price}</p>
       {receipt ? <div role="status"><p>{receipt}</p><p className="mt-3">Payment pending. We will email payment instructions and deliver your files by email after verification.</p>
       <button className="mt-4 underline" onClick={()=>{requestId.current="";setReceipt("");dialog.current?.close()}}>Start another order</button></div> :

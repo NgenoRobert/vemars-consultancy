@@ -1,3 +1,4 @@
+import bundles from "@/app/store/bundles.json";
 import plans from "@/app/store/plans.json";
 import { saveRequest } from "@/lib/store-sync";
 import { createHash } from "node:crypto";
@@ -17,7 +18,8 @@ export async function POST(req:Request){
   if(!body||body.website)return fail(invalid);
   const field=(k:string):string=>typeof body[k]==="string"?body[k].trim():"";
   const [name,email,phone,notes,plan,tier,id]=["name","email","phone","notes","plan","tier","id"].map(field);
-  const price=plans.find(p=>p.plan===plan)?.tiers.find(t=>t[0]===tier)?.[1];
+  const price=plans.find(p=>p.plan===plan)?.tiers.find(t=>t[0]===tier)?.[1] ??
+    (tier==="Premium" ? bundles.find(b=>b.plan===plan)?.price : undefined);
   if(!price||!name||name.length>100||/[\r\n]/.test(name)||notes.length>600||
     !/^[a-f0-9-]{36}$/i.test(id)||email.length>254||!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||
     (phone&&!/^[+0-9() .-]{7,30}$/.test(phone)))return fail(invalid);

@@ -1,3 +1,5 @@
+import bundles from "./bundles.json";
+import Order from "./Order";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import Catalogue from "./Catalogue";
@@ -14,6 +16,17 @@ export default function Store() {
       </div>
     </section>
     <div className="container-wide pt-5"><Link className="font-bold text-teal-800 underline" href="/store/feasibility">Free business break-even calculator</Link></div>
+    <section id="bundles" className="container-wide pt-6">
+      <h2 className="text-2xl font-bold text-navy">Save 10% on two Premium plans</h2>
+      <p className="my-2 text-slate-700">One order, two complete Premium ZIP files. We email both after payment verification.</p>
+      <div className="grid gap-4 md:grid-cols-2">
+        {bundles.map(b=><article key={b.plan} className="flex flex-col gap-3 rounded-xl border border-teal-200 bg-teal-50 p-5">
+          <h3 className="text-lg font-bold text-navy">{b.plan}</h3>
+          <p className="mt-auto"><strong className="text-xl text-teal-900">KES {b.price}</strong> ? KES {b.total} separately ? Save KES {b.saving}</p>
+          <Order plan={b.plan} tier="Premium" price={b.price}/>
+        </article>)}
+      </div>
+    </section>
     <Catalogue />
     <aside className="container-wide pb-10 text-sm leading-6 text-slate-700">
       <h2 className="text-lg font-bold text-navy">How ordering works</h2>

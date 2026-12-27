@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { Resend } from "resend";
 import { storage } from "@/lib/store-sync";
+import bundles from "@/app/store/bundles.json";
 import plans from "@/app/store/plans.json";
 
 export const maxDuration = 30;
@@ -31,27 +32,40 @@ export async function POST(req:Request){
     if(!lookup.ok)return respond(503);
     const [order]=await lookup.json();
     if(!order)return respond(404);
+    const bundle=bundles.find(b=>b.plan===order.plan);
     const listing=plans.find(p=>p.plan===order.plan);
-    const tier=listing?.tiers.find(([name])=>name===order.tier);
-    if(!listing||!tier||Number(tier[1].replace(/,/g,""))!==order.amount)return respond(409);
-    const item={plan:listing.plan,tier:tier[0],amount:order.amount,
-      sha:checks[listing.plan+"|"+tier[0]],
-      file:"Vemars-"+listing.preview.slice(1).replace("-preview.pdf","")+"-"+tier[0]+(tier[0]==="Basic"?".pdf":".zip")};
-    if(!/^[a-f0-9]{64}$/.test(item.sha))return respond(503);
-    if(req.headers.get("x-order-amount")!==String(item.amount)||
+    const price=bundle ? (order.tier==="Premium" ? bundle.price : undefined)
+      : listing?.tiers.find(([name])=>name===order.tier)?.[1];
+    if(!price||Number(price.replace(/,/g,""))!==order.amount)return respond(409);
+    if(req.headers.get("x-order-amount")!==String(order.amount)||
        req.headers.get("x-recipient-check")!==createHash("sha256").update(order.email).digest("hex"))return respond(409);
     const data=Buffer.from(await req.arrayBuffer());
-    if(data.length!==length||createHash("sha256").update(data).digest("hex")!==item.sha)return respond(409);
-    const product=item.plan+" business plan";
-    const instructions=item.file.endsWith(".zip")?"Extract the ZIP file before opening your documents.":"Open the attached PDF to read your plan.";
-    const details=[product,item.tier+" package","KES "+item.amount.toLocaleString("en-KE"),ref];
+    if(data.length!==length)return respond(409);
+    // Bundle uploads prefix the two original ZIPs with the first ZIP length (uint32 BE).
+    if(bundle && data.length<5)return respond(409);
+    const split=bundle ? 4+data.readUInt32BE(0) : 0;
+    if(bundle && (split<=4||split>=length))return respond(409);
+    const parts=bundle ? [data.subarray(4,split),data.subarray(split)] : [data];
+    const attachments=[];
+    for(const [i,part] of parts.entries()){
+      const member=plans.find(p=>p.plan===(bundle ? bundle.members[i] : order.plan));
+      if(!member)return respond(409);
+      const sha=checks[member.plan+"|"+order.tier];
+      if(!/^[a-f0-9]{64}$/.test(sha))return respond(503);
+      if(createHash("sha256").update(part).digest("hex")!==sha)return respond(409);
+      const filename="Vemars-"+member.preview.slice(1).replace("-preview.pdf","")+"-"+order.tier+(order.tier==="Basic"?".pdf":".zip");
+      attachments.push({filename,content:part.toString("base64")});
+    }
+    const product=order.plan+(bundle?" bundle":" business plan");
+    const instructions=bundle?"Extract each ZIP into a separate folder.":order.tier==="Basic"?"Open the attached PDF to read your plan.":"Extract the ZIP file before opening your documents.";
+    const details=[product,order.tier+" package","KES "+order.amount.toLocaleString("en-KE"),ref];
     const mail=new Resend(key);
     const result=await mail.emails.send({
       from,to:order.email,replyTo:"info@vemarsconsultancy.co.ke",
       subject:"Your Vemars documents | "+product+" | "+ref,
       text:["Thank you for your payment.",...details,instructions,"For support, reply to this email with your order reference.","Vemars Consultancy"].join("\n"),
       html:'<div style="max-width:540px;margin:auto;font:16px/1.6 Arial;color:#003b60"><h2>Vemars Consultancy</h2><p>Thank you for your payment. Your documents are attached.</p><div style="padding:16px;background:#edf9f6">'+details.join("<br>")+'</div><p>'+instructions+'</p><p>For support, reply with your order reference.</p><small>Insight. Strategy. Growth.</small></div>',
-      attachments:[{filename:item.file,content:data.toString("base64")}]
+      attachments
     },{idempotencyKey:"documents-"+ref});
     if(!result.data?.id)return respond(result.error?.statusCode===409?409:502);
     return respond(200,result.data.id);

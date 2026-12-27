@@ -1,0 +1,22 @@
+[
+  {
+    "plan": "Mini supermarket + Car wash",
+    "members": [
+      "Mini supermarket",
+      "Car wash"
+    ],
+    "price": "5,400",
+    "total": "6,000",
+    "saving": "600"
+  },
+  {
+    "plan": "Salon & Barbershop + M-PESA agency",
+    "members": [
+      "Salon & Barbershop",
+      "M-PESA agency"
+    ],
+    "price": "4,500",
+    "total": "5,000",
+    "saving": "500"
+  }
+]
