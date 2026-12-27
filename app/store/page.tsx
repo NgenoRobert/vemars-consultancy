@@ -18,7 +18,7 @@ export default function Store() {
     <aside className="container-wide pb-10 text-sm leading-6 text-slate-700">
       <h2 className="text-lg font-bold text-navy">How ordering works</h2>
       <p className="mb-4">Submit an order request and check your email for a reference. We send payment instructions separately and email your files after payment verification. All projections are illustrative.</p>
-      <p>Coming soon ? Poultry farming. <Link href="/contact?service=Business%20plans%20%26%20feasibility%20studies&plan=Poultry%20farming" className="font-bold text-teal-800 underline">Request a custom quote</Link></p>
+      <p>Need a plan for your location? <Link href="/contact?service=Business%20plans%20%26%20feasibility%20studies" className="font-bold text-teal-800 underline">Request a custom quote</Link></p>
       <Link href="/services#category-4" className="font-bold text-teal-800 underline">Explore brochures, flyers and other creative services</Link>
     </aside>
   </>;

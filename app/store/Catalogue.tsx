@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Car, Flame, Hammer, Utensils, Wine, ChevronDown, FileText, Milk, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
+import { Car, Egg, Croissant, Shirt, Truck, Flame, Hammer, Utensils, Wine, ChevronDown, FileText, Milk, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { slugFor } from "./slugs";
 import plans from "./plans.json";
@@ -16,6 +16,10 @@ const covers: Record<string, {category:string; icon:typeof Car; color:string; de
   hardware: {category:"Retail", icon:Hammer, color:"#30556a", description:"Compare stock budgets and sales targets for three sizes of hardware shop."},
   restaurant: {category:"Services", icon:Utensils, color:"#853e32", description:"Test how meal prices, daily orders and food costs affect monthly earnings."},
   "wines-spirits": {category:"Retail", icon:Wine, color:"#70344f", description:"Plan stock, licensing and cash flow for an adults-only licensed retail outlet."},
+  poultry: {category:"Agriculture", icon:Egg, color:"#855120", description:"Compare 300, 600 and 1,200 layers. Test egg prices, feed bills and replacement costs."},
+  bakery: {category:"Services", icon:Croissant, color:"#934525", description:"Cost loaves, buns and cake slices. Test oven capacity and the effect of unsold batches."},
+  boutique: {category:"Retail", icon:Shirt, color:"#743960", description:"Compare three clothing shops and see how sizing, markdowns and slow stock affect cash."},
+  agribusiness: {category:"Agriculture", icon:Truck, color:"#216457", description:"Plan a fresh produce delivery route from farm to buyer. Test sorting losses, transport and credit."},
   salon: {category:"Services", icon:Scissors, color:"#633965", description:"Compare three neighbourhoods, from KES 50 haircuts to higher-priced styling appointments."}
 };
 const categories = ["All", ...Array.from(new Set(plans.map(p => covers[p.id].category)))];

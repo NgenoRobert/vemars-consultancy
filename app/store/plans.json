@@ -232,5 +232,109 @@
       "The estate retail illustration starts with KES 1,926,000. At 55 daily sales over 26 days, the mature monthly operating surplus is KES 117,445 before tax and financing.",
       "Confirm the applicable county alcohol licence, legal purchasing age, restrictions on hours and advertising, excise compliance, fire safety and permitted product categories. Refuse underage sales. The setup budget is not a county fee quote."
     ]
+  },
+  {
+    "id": "poultry",
+    "plan": "Poultry farming",
+    "preview": "/poultry-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The 600-layer example breaks even at 14 trays daily. Even at 16 trays, it does not recover the initial investment within 36 months. Feed is budgeted as a fixed cost.",
+      "Check land use, animal welfare, public health, manure disposal and movement requirements with county officers and a registered veterinarian. Budget for professional care."
+    ]
+  },
+  {
+    "id": "bakery",
+    "plan": "Bakery",
+    "preview": "/bakery-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The middle example assumes 210 items a day over 26 days. Check actual batch yield, energy costs and waste.",
+      "Confirm food premises approval, handler certificates, fire clearance, labelling and applicable KEBS requirements before sales. Document allergens and traceability."
+    ]
+  },
+  {
+    "id": "boutique",
+    "plan": "Boutique",
+    "preview": "/boutique-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The town shop assumes 13 items daily. Count individual garments and accessories, including those sold together.",
+      "Confirm county permits, consumer rights, returns disclosures, data privacy and genuine sourcing. Check import and labelling rules before sourcing abroad."
+    ]
+  },
+  {
+    "id": "agribusiness",
+    "plan": "Agribusiness",
+    "preview": "/agribusiness-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The town route assumes 35 lots of 10 kg daily and immediate payment. Credit sales need additional cash.",
+      "Confirm county produce cess, movement documents, food hygiene, verified weighing equipment and applicable AFA requirements. Check crop-specific packaging rules."
+    ]
   }
 ]
