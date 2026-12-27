@@ -1,3 +1,4 @@
+import { saveRequest } from "@/lib/store-sync";
 import { createHash } from "node:crypto";
 import { Resend } from "resend";
 
@@ -38,6 +39,11 @@ export async function POST(req:Request){
       text:[...summary,"","Customer: "+name,"Email: "+email,"Phone: "+(phone||"Not supplied"),"Instructions: "+(notes||"None")].join("\n")},{idempotencyKey:"order-"+token});
     if(!result.data?.id)return fail(unavailable,503);
   }catch{return fail(unavailable,503);}
+  // The delivered staff email remains a recovery copy during a database outage.
+  if(process.env.SUPABASE_URL){
+    const saved=await saveRequest({ref,name,email,phone,notes,plan,tier,amount:Number(price.replace(/,/g,""))}).catch(()=>false);
+    if(!saved)console.error("Reconcile store order from inbox",ref);
+  }
   let confirmed=false;
   const next="We will email payment instructions separately. After verifying payment, we will send the files to this email address. For help, reply with your order reference.";
   try{
