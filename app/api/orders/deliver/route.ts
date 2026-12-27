@@ -58,13 +58,14 @@ export async function POST(req:Request){
     }
     const product=order.plan+(bundle?" bundle":" business plan");
     const instructions=bundle?"Extract each ZIP into a separate folder.":order.tier==="Basic"?"Open the attached PDF to read your plan.":"Extract the ZIP file before opening your documents.";
+    const review="How did the documents help? Reply with one thing you found useful or would improve. Feedback stays private unless you give permission to publish it.";
     const details=[product,order.tier+" package","KES "+order.amount.toLocaleString("en-KE"),ref];
     const mail=new Resend(key);
     const result=await mail.emails.send({
       from,to:order.email,replyTo:"info@vemarsconsultancy.co.ke",
       subject:"Your Vemars documents | "+product+" | "+ref,
-      text:["Thank you for your payment.",...details,instructions,"For support, reply to this email with your order reference.","Vemars Consultancy"].join("\n"),
-      html:'<div style="max-width:540px;margin:auto;font:16px/1.6 Arial;color:#003b60"><h2>Vemars Consultancy</h2><p>Thank you for your payment. Your documents are attached.</p><div style="padding:16px;background:#edf9f6">'+details.join("<br>")+'</div><p>'+instructions+'</p><p>For support, reply with your order reference.</p><small>Insight. Strategy. Growth.</small></div>',
+      text:["Thank you for your payment.",...details,instructions,review,"For support, reply to this email with your order reference.","Vemars Consultancy"].join("\n"),
+      html:'<div style="max-width:540px;margin:auto;font:16px/1.6 Arial;color:#003b60"><h2>Vemars Consultancy</h2><p>Thank you for your payment. Your documents are attached.</p><div style="padding:16px;background:#edf9f6">'+details.join("<br>")+'</div><p>'+instructions+'</p><p>'+review+'</p><p>For support, reply with your order reference.</p><small>Insight. Strategy. Growth.</small></div>',
       attachments
     },{idempotencyKey:"documents-"+ref});
     if(!result.data?.id)return respond(result.error?.statusCode===409?409:502);

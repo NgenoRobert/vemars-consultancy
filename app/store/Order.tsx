@@ -1,4 +1,5 @@
 ﻿"use client";
+import { storeEvent } from "@/components/site-measurement";
 import { useRef, useState } from "react";
 
 export default function Order({plan,tier,price}:{plan:string;tier:string;price:string}) {
@@ -9,7 +10,7 @@ export default function Order({plan,tier,price}:{plan:string;tier:string;price:s
   const [receipt,setReceipt]=useState("");
   const field="block w-full rounded-lg border border-slate-300 px-3 py-2 mt-1 font-normal";
   return <>
-    <button className="mt-auto rounded-lg bg-teal-800 p-3 font-bold text-white" onClick={()=>dialog.current?.showModal()}>Order {tier}</button>
+    <button className="mt-auto rounded-lg bg-teal-800 p-3 font-bold text-white" onClick={()=>{dialog.current?.showModal();storeEvent("order_open",plan,tier)}}>Order {tier}</button>
     <dialog ref={dialog} aria-label="Business plan order" className="m-auto w-[94%] max-w-lg rounded-2xl p-6 text-slate-800 backdrop:bg-slate-900/60" onCancel={e=>{if(busy)e.preventDefault()}}>
       <button className="float-right p-1 text-sm underline" disabled={busy} onClick={()=>dialog.current?.close()}>Close</button>
       <h3 className="text-xl font-bold text-navy">{plan} {plan.includes(" + ")?"bundle":"business plan"}</h3>
@@ -26,6 +27,7 @@ export default function Order({plan,tier,price}:{plan:string;tier:string;price:s
           const response=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,plan,tier,id:requestId.current})});
           const result=await response.json();
           if(!response.ok){setError(result.error||"Please try again.");return;}
+          storeEvent("order_requested",plan,tier);
           setReceipt("Order request "+result.ref+" received. "+(result.confirmed?"Check your email for confirmation.":"Confirmation email unavailable. Please keep this reference and contact info@vemarsconsultancy.co.ke."));
         } catch {setError("We could not confirm submission. Retry here or contact info@vemarsconsultancy.co.ke.");}
         finally {setBusy(false);}

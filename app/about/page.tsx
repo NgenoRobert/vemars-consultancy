@@ -7,9 +7,9 @@ const schema = {
   "@type": "AccountingService",
   name: "Vemars Consultancy",
   email: "info@vemarsconsultancy.co.ke",
-  description: "Bookkeeping, accounting, tax filing and payroll consultancy serving businesses and professionals across Kenya.",
+  description: "Accounting, tax, economics, research, business advisory, technology and creative services for Kenyan businesses and organisations.",
   areaServed: { "@type": "Country", name: "Kenya" },
-  serviceType: ["Bookkeeping", "Accounting", "Tax preparation", "Payroll services"],
+  serviceType: ["Bookkeeping", "Accounting", "Tax preparation", "Payroll services", "Economics and research", "Business planning", "Technology and training", "Creative services"],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -36,9 +36,9 @@ export default function AboutPage() {
         <div className="container-wide grid gap-10 md:grid-cols-[1.1fr_.9fr] md:items-end">
           <div>
             <span className="eyebrow !text-emerald-300">A partner in your corner</span>
-            <h1 className="mt-5 max-w-2xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">Good numbers are good for <span className="text-emerald-300">people.</span></h1>
+            <h1 className="mt-5 max-w-2xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">Meet <span className="text-emerald-300">Vemars Consultancy</span></h1>
           </div>
-          <p className="max-w-xl leading-7 text-slate-300">We believe accounting should give you clarity—not another thing to worry about. Vemars brings thoughtful, practical finance support to the organisations building Kenya’s future.</p>
+          <p className="max-w-xl leading-7 text-slate-300">We help entrepreneurs and organisations in Kenya manage accounts, research markets and assess investments. We also build dashboards, develop websites and design business materials.</p>
         </div>
       </section>
 
@@ -46,9 +46,9 @@ export default function AboutPage() {
         <div className="container-wide grid gap-12 md:grid-cols-2 md:items-center">
           <div>
             <span className="eyebrow">Why Vemars</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy">Your finance function, with a human touch.</h2>
-            <p className="mt-5 leading-7 text-slate-600">Running a business or organisation already asks a lot of you. We make the financial side easier to understand, easier to manage and easier to plan around.</p>
-            <p className="mt-4 leading-7 text-slate-600">From the realities of M-PESA transactions to the details of KRA filings, our approach is grounded in the way Kenyan organisations actually work. You get a responsive partner, sensible processes and no unnecessary jargon.</p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-navy">From a business idea to daily operations</h2>
+            <p className="mt-5 leading-7 text-slate-600">Before you sign a lease, we can compare locations and estimate the sales needed to cover your costs. Once you open, we can reconcile M-PESA receipts, prepare payroll and help you meet filing deadlines.</p>
+            <p className="mt-4 leading-7 text-slate-600">Start with a <Link className="underline" href="/store">ready-made business plan</Link> or try the <Link className="underline" href="/store/feasibility">free break-even calculator</Link>. For a tailored study, tell us about your location, budget and target customers.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a className="button-primary" href="/vemars-company-profile.pdf" download>Download company profile (PDF)</a>
               <Link className="button-secondary" href="/contact">Get to know us <ArrowRight size={16} /></Link>

@@ -18,14 +18,24 @@ function product(slug:string){
 export function generateMetadata({params}:Route){
   const item=product(params.slug);
   const title=item.plan+" business plan in Kenya | Vemars Consultancy";
-  const description=item.notes[0].slice(0,155);
+  const description=`Preview the ${item.plan} business plan for Kenya. Compare PDF, editable Word and Premium Excel packages from KES ${item.tiers[0][1]}.`;
   const url=origin+"/store/"+params.slug;
   return {title,description,alternates:{canonical:url},openGraph:{url,title,description}};
 }
 
 export default function ProductPage({params}:Route){
   const item=product(params.slug);
+  const url=origin+"/store/"+params.slug;
+  const productData={
+    "@context":"https://schema.org", "@type":"Product", name:item.plan+" business plan in Kenya",
+    description:item.notes[0], url, brand:{"@type":"Brand",name:"Vemars Consultancy"},
+    offers:item.tiers.map(([name,price,description])=>({
+      "@type":"Offer",name,description,url,price:price.replace(/,/g,""),priceCurrency:"KES",
+      seller:{"@type":"Organization",name:"Vemars Consultancy"}
+    }))
+  };
   return <section className="container-wide py-10">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(productData).replace(/</g,"\\u003c")}}/>
     <Link href={"/store#"+item.id} className="font-bold text-teal-800 underline">All business plans</Link>
     <h1 className="my-5 text-3xl font-bold text-navy">{item.plan} business plan in Kenya</h1>
     <div className="max-w-3xl space-y-4 leading-7 text-slate-700">
@@ -39,6 +49,10 @@ export default function ProductPage({params}:Route){
         <p>{contents}</p><Order plan={item.plan} tier={tier} price={price}/>
       </article>)}</div>
     <p className="mt-5">We email payment instructions and send files after verification. The examples are illustrative.</p>
+    <aside className="mt-6 rounded-xl bg-teal-50 p-5">
+      <h2 className="font-bold text-navy">Have you used this plan?</h2>
+      <p className="mt-2">Reply to your delivery email with what helped and what could improve. We check feedback against completed orders and ask permission before publishing a quote.</p>
+    </aside>
     <Link href="/store/feasibility" className="mt-5 inline-block font-bold text-teal-800 underline">Calculate your own break-even volume</Link>
   </section>;
 }

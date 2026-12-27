@@ -1,3 +1,4 @@
+import SiteMeasurement from "@/components/site-measurement";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <WhatsAppFloat />
         </div>
         <Analytics />
+        <SiteMeasurement />
       </body>
     </html>
   );
