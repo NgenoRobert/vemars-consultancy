@@ -1,0 +1,44 @@
+﻿import Link from "next/link";
+import { notFound } from "next/navigation";
+import { origin } from "@/lib/seo";
+import plans from "../plans.json";
+import Order from "../Order";
+import { slugFor } from "../slugs";
+
+type Route = {params:{slug:string}};
+export function generateStaticParams(){return plans.map(p=>({slug:slugFor(p.id)}));}
+export const dynamicParams=false;
+
+function product(slug:string){
+  const item=plans.find(p=>slugFor(p.id)===slug);
+  if(!item)notFound();
+  return item;
+}
+
+export function generateMetadata({params}:Route){
+  const item=product(params.slug);
+  const title=item.plan+" business plan in Kenya | Vemars Consultancy";
+  const description=item.notes[0].slice(0,155);
+  const url=origin+"/store/"+params.slug;
+  return {title,description,alternates:{canonical:url},openGraph:{url,title,description}};
+}
+
+export default function ProductPage({params}:Route){
+  const item=product(params.slug);
+  return <section className="container-wide py-10">
+    <Link href={"/store#"+item.id} className="font-bold text-teal-800 underline">All business plans</Link>
+    <h1 className="my-5 text-3xl font-bold text-navy">{item.plan} business plan in Kenya</h1>
+    <div className="max-w-3xl space-y-4 leading-7 text-slate-700">
+      {item.notes.map(note=><p key={note}>{note}</p>)}
+      <a className="inline-block rounded-lg bg-teal-800 px-4 py-3 font-bold text-white" href={item.preview}>Free three-page preview</a>
+    </div>
+    <h2 className="mb-4 mt-9 text-xl font-bold text-navy">Choose a package</h2>
+    <div className="grid gap-4 md:grid-cols-3">{item.tiers.map(([tier,price,contents])=>
+      <article key={tier} className="flex flex-col gap-4 rounded-xl border bg-white p-5">
+        <h3 className="font-bold text-navy">{tier} · KES {price}</h3>
+        <p>{contents}</p><Order plan={item.plan} tier={tier} price={price}/>
+      </article>)}</div>
+    <p className="mt-5">We email payment instructions and send files after verification. The examples are illustrative.</p>
+    <Link href="/store/feasibility" className="mt-5 inline-block font-bold text-teal-800 underline">Calculate your own break-even volume</Link>
+  </section>;
+}

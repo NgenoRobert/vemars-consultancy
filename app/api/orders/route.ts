@@ -1,10 +1,9 @@
+import plans from "@/app/store/plans.json";
 import { saveRequest } from "@/lib/store-sync";
 import { createHash } from "node:crypto";
 import { Resend } from "resend";
 
 const inbox="info@vemarsconsultancy.co.ke";
-const prices=new Map([["Basic","750"],["Standard","1,500"],["Premium","2,500"]]);
-const higherPrices=new Map([["Basic","1,000"],["Standard","2,000"],["Premium","3,500"]]);
 const limits=new Map<string,number>();
 const fail=(error:string,status=400)=>Response.json({error},{status});
 
@@ -18,8 +17,8 @@ export async function POST(req:Request){
   if(!body||body.website)return fail(invalid);
   const field=(k:string):string=>typeof body[k]==="string"?body[k].trim():"";
   const [name,email,phone,notes,plan,tier,id]=["name","email","phone","notes","plan","tier","id"].map(field);
-  const price=(["Dairy farming","Mini supermarket"].includes(plan)?higherPrices:prices).get(tier);
-  if(!price||!["M-PESA agency","Car wash","Dairy farming","Salon & Barbershop","Mini supermarket"].includes(plan)||!name||name.length>100||/[\r\n]/.test(name)||notes.length>600||
+  const price=plans.find(p=>p.plan===plan)?.tiers.find(t=>t[0]===tier)?.[1];
+  if(!price||!name||name.length>100||/[\r\n]/.test(name)||notes.length>600||
     !/^[a-f0-9-]{36}$/i.test(id)||email.length>254||!/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||
     (phone&&!/^[+0-9() .-]{7,30}$/.test(phone)))return fail(invalid);
   const key=process.env.RESEND_API_KEY,from=process.env.RESEND_FROM_EMAIL;

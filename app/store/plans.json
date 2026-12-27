@@ -128,5 +128,109 @@
       "The budget shop starts with KES 135,000. At 20 haircuts for KES 50 each and three styling jobs for KES 300 each per day, it earns KES 49,400 over 26 days. That leaves KES 2,400 before tax and financing. One fewer styling job each day turns that into a KES 2,800 monthly loss.",
       "The middle-income and higher-income examples require KES 503,000 and KES 1,640,000 respectively. These are illustrative budgets. Check demand, lease costs, lawful pay and county requirements before investing."
     ]
+  },
+  {
+    "id": "lpg-retail",
+    "plan": "LPG gas retail",
+    "preview": "/lpg-retail-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The estate outlet illustration starts with KES 917,000. At 32 daily sales over 26 days, the mature monthly operating surplus is KES 37,536 before tax and financing.",
+      "Confirm current EPRA retail licensing, supplier authorisation, county fire clearance, insurance and inspection duties. Verify the premises and quantities against current rules. Do not open on a pending application."
+    ]
+  },
+  {
+    "id": "hardware",
+    "plan": "Hardware shop",
+    "preview": "/hardware-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The neighbourhood shop illustration starts with KES 2,255,000. At 36 daily sales over 26 days, the mature monthly operating surplus is KES 78,550 before tax and financing.",
+      "Confirm county permits, weights and measures, product conformity and workplace requirements. Source traceable items and exclude specialised regulated lines until their approvals are confirmed."
+    ]
+  },
+  {
+    "id": "restaurant",
+    "plan": "Restaurant & fast food",
+    "preview": "/restaurant-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The neighbourhood café illustration starts with KES 1,300,000. At 110 daily sales over 26 days, the mature monthly operating surplus is KES 94,205 before tax and financing.",
+      "Confirm food premises approval, food handler requirements, waste collection, fire clearance and current county rules. Obtain professional food safety guidance before opening."
+    ]
+  },
+  {
+    "id": "wines-spirits",
+    "plan": "Wines & spirits",
+    "preview": "/wines-spirits-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "30-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF, Word, three financial models and nine operating sheets"
+      ]
+    ],
+    "notes": [
+      "The estate retail illustration starts with KES 1,926,000. At 55 daily sales over 26 days, the mature monthly operating surplus is KES 117,445 before tax and financing.",
+      "Confirm the applicable county alcohol licence, legal purchasing age, restrictions on hours and advertising, excise compliance, fire safety and permitted product categories. Refuse underage sales. The setup budget is not a county fee quote."
+    ]
   }
 ]

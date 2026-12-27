@@ -1,7 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
-import { Car, ChevronDown, FileText, Milk, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
+import { Car, Flame, Hammer, Utensils, Wine, ChevronDown, FileText, Milk, Scissors, ShoppingBasket, Smartphone } from "lucide-react";
+import Link from "next/link";
+import { slugFor } from "./slugs";
 import plans from "./plans.json";
 import Order from "./Order";
 
@@ -10,6 +12,10 @@ const covers: Record<string, {category:string; icon:typeof Car; color:string; de
   retail: {category:"Retail", icon:ShoppingBasket, color:"#98451d", description:"Compare a kiosk, mini supermarket and larger shop. Test margins, stock losses and supplier credit."},
   dairy: {category:"Agriculture", icon:Milk, color:"#375b33", description:"Explore six farm setups from one to 25 cows, including milk prices, borrowing and family labour."},
   "car-wash": {category:"Services", icon:Car, color:"#135983", description:"Check whether a two-bay wash can cover wages and rent through water shortages and slower days."},
+  "lpg-retail": {category:"Retail", icon:Flame, color:"#91501d", description:"Estimate cylinder stock, margins and compliance costs for an authorised sealed-cylinder outlet."},
+  hardware: {category:"Retail", icon:Hammer, color:"#30556a", description:"Compare stock budgets and sales targets for three sizes of hardware shop."},
+  restaurant: {category:"Services", icon:Utensils, color:"#853e32", description:"Test how meal prices, daily orders and food costs affect monthly earnings."},
+  "wines-spirits": {category:"Retail", icon:Wine, color:"#70344f", description:"Plan stock, licensing and cash flow for an adults-only licensed retail outlet."},
   salon: {category:"Services", icon:Scissors, color:"#633965", description:"Compare three neighbourhoods, from KES 50 haircuts to higher-priced styling appointments."}
 };
 const categories = ["All", ...Array.from(new Set(plans.map(p => covers[p.id].category)))];
@@ -57,7 +63,7 @@ export default function Catalogue() {
             </svg>
             <Icon aria-hidden className="absolute right-7 top-11 opacity-90" size={58} strokeWidth={1.35}/>
             <p className="text-xs font-bold uppercase tracking-widest">Vemars  /  0{i+1}</p>
-            <h2 className="mt-5 max-w-[72%] text-2xl font-bold leading-tight">{plan}</h2>
+            <h2 className="mt-5 max-w-[72%] text-2xl font-bold leading-tight"><Link className="hover:underline" href={"/store/"+slugFor(id)}>{plan}</Link></h2>
             <p className="mt-2 text-sm text-white/90">{category} · {tiers[0][2].split("-")[0]} pages</p>
           </header>
           <div className="p-5">

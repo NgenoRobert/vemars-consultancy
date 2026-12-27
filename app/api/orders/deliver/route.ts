@@ -11,7 +11,7 @@ export async function POST(req:Request){
   let checks:Record<string,string>;
   try {
     checks=JSON.parse(process.env.ORDER_FILE_CHECKS || "{}");
-    if (!checks || !plans.every(p=>p.tiers.every(([tier])=>/^[a-f0-9]{64}$/.test(checks[p.plan+"|"+tier])))) return respond(503);
+    if (!checks) return respond(503);
   } catch {return respond(503);}
   const secret=process.env.ORDERS_SYNC_PASSWORD;
   const key=process.env.RESEND_API_KEY,from=process.env.RESEND_FROM_EMAIL;
@@ -37,6 +37,7 @@ export async function POST(req:Request){
     const item={plan:listing.plan,tier:tier[0],amount:order.amount,
       sha:checks[listing.plan+"|"+tier[0]],
       file:"Vemars-"+listing.preview.slice(1).replace("-preview.pdf","")+"-"+tier[0]+(tier[0]==="Basic"?".pdf":".zip")};
+    if(!/^[a-f0-9]{64}$/.test(item.sha))return respond(503);
     if(req.headers.get("x-order-amount")!==String(item.amount)||
        req.headers.get("x-recipient-check")!==createHash("sha256").update(order.email).digest("hex"))return respond(409);
     const data=Buffer.from(await req.arrayBuffer());

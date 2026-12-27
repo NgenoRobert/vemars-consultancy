@@ -13,6 +13,7 @@ export default function Store() {
         <p className="max-w-2xl leading-7 text-slate-200">Explore startup costs, cash flow and break-even estimates. Preview three pages free before choosing a package.</p>
       </div>
     </section>
+    <div className="container-wide pt-5"><Link className="font-bold text-teal-800 underline" href="/store/feasibility">Free business break-even calculator</Link></div>
     <Catalogue />
     <aside className="container-wide pb-10 text-sm leading-6 text-slate-700">
       <h2 className="text-lg font-bold text-navy">How ordering works</h2>
