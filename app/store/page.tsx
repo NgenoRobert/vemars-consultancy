@@ -1,6 +1,6 @@
 import Order from "./Order";
 import Link from "next/link";
-import { ArrowUpRight, Bird, ShoppingBasket, Smartphone } from "lucide-react";
+import { ArrowUpRight, Bird, Smartphone } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/store");
@@ -8,7 +8,6 @@ export const metadata = pageMetadata("/store");
 const plans = [
   ["M-PESA agency", "Financial services", Smartphone, "bg-teal-800", "Estimate the cash and electronic float needed at peak times. Compare commission income with rent, staffing and security costs."],
   ["Poultry farming", "Agriculture", Bird, "bg-emerald-900", "Model feed costs, flock losses and sales per production cycle. Test how changes in feed prices affect margins."],
-  ["Mini supermarket", "Retail", ShoppingBasket, "bg-orange-900", "Build an opening stock budget and compare margins across product lines. Allow for spoilage and supplier payment terms."],
 ] as const;
 
 export default function Store() {
@@ -17,11 +16,12 @@ export default function Store() {
       <div className="container-wide">
         <p className="eyebrow !text-emerald-300">Kenya / Business resources</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight sm:text-5xl">Vemars Digital Store</h1>
-        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan business plans for salons and barbershops, dairy farming, car washes and M-PESA agencies, download a free sample or place an order request online.</p>
+        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan business plans for grocery retailers, salons and barbershops, dairy farming, car washes and M-PESA agencies, download a free sample or place an order request online.</p>
         <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare M-PESA packages</a>
         <a href="#car-wash" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare car wash packages</a>
         <a href="#salon" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare salon packages</a>
         <a href="#dairy" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare dairy packages</a>
+        <a href="#retail" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare retail packages</a>
       </div>
     </section>
     <section id="packages" className="container-wide scroll-mt-28 py-10">
@@ -41,6 +41,28 @@ export default function Store() {
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
             <p className="mb-5">{contents}</p>
             <Order plan="M-PESA agency" tier={name} price={price}/>
+          </article>
+        ))}
+      </div>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Choose a package to request an order. We email payment instructions and deliver files after payment verification. All projections are illustrative. Custom research is quoted separately.</p>
+    </section>
+    <section id="retail" className="container-wide scroll-mt-28 py-10">
+      <p className="eyebrow">Featured plan / Kenya</p>
+      <h2 className="mt-3 text-3xl font-bold text-navy">Mini supermarket business plan</h2>
+      <p className="my-4 max-w-3xl leading-7">Compare a neighbourhood kiosk, a mini supermarket and a larger grocery outlet. Test how basket size, stock losses and supplier credit affect the cash available for restocking.</p>
+      <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/retail-preview.pdf">Download free preview (3-page PDF)</a>
+      <details className="my-6 rounded-xl bg-slate-50 p-5">
+        <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
+        <p className="mt-3 leading-7">The mini supermarket example starts with KES 1,870,000. At 150 baskets a day averaging KES 400 over 30 days, monthly sales reach KES 1,800,000. Increasing stock losses from 2% to 4% cuts the monthly operating surplus from KES 83,000 to KES 47,000.</p>
+        <p className="mt-3 leading-7">The kiosk and larger outlet examples require KES 230,000 and KES 7,000,000 respectively. Forecasts exclude tax and financing. Confirm local rents, supplier terms, permits and staffing costs.</p>
+      </details>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[["Basic","1,000","32-page PDF plan"],["Standard","2,000","PDF and editable Word plan"],["Premium","3,500","PDF and Word plan, three Excel financial models and nine retail templates"]].map(([name,price,contents])=>(
+          <article key={name} className="flex flex-col rounded-xl border p-6">
+            <h3 className="font-bold text-teal-800">{name}</h3>
+            <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
+            <p className="mb-5">{contents}</p>
+            <Order plan="Mini supermarket" tier={name} price={price}/>
           </article>
         ))}
       </div>
