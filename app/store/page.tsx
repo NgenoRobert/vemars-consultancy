@@ -26,7 +26,7 @@ export default function Store() {
     <section id="packages" className="container-wide scroll-mt-28 py-10">
       <p className="eyebrow">Featured plan / Kenya</p>
       <h2 className="mt-3 text-3xl font-bold text-navy">M-PESA agency business plan</h2>
-      <p className="my-4 max-w-3xl leading-7">Should you open a dedicated outlet or add a counter to an existing shop? This 18-page plan compares both options and shows how transaction volume, cash float and staffing affect returns.</p>
+      <p className="my-4 max-w-3xl leading-7">Should you open a dedicated outlet or add a counter to an existing shop? This 19-page plan compares a standalone outlet with five existing businesses, from a retail shop to a banking agency. See how float, staffing and extra sales affect returns.</p>
       <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/mpesa-preview.pdf">Download free preview (3-page PDF)</a>
       <details className="my-6 rounded-xl bg-slate-50 p-5">
         <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
@@ -34,7 +34,7 @@ export default function Store() {
         <p className="mt-3 leading-7">The model assumes 5% withholding and 30% company income tax. The KES 20,000 setup allowance is a planning budget. Confirm tax treatment, county permits, wage requirements, eligibility, commissions and settlement terms locally. This independent guide does not guarantee appointment or income.</p>
       </details>
       <div className="grid gap-4 sm:grid-cols-3">
-        {[["Basic","750","18-page PDF plan"],["Standard","1,500","PDF and editable Word plan"],["Premium","2,500","PDF and Word plan, 15-sheet Excel model and operating templates"]].map(([name,price,contents])=>(
+        {[["Basic","750","19-page PDF plan"],["Standard","1,500","PDF and editable Word plan"],["Premium","2,500","PDF and Word plan, 18-sheet Excel model and eight operating templates"]].map(([name,price,contents])=>(
           <article key={name} className="flex flex-col rounded-xl border p-6">
             <h3 className="font-bold text-teal-800">{name}</h3>
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
