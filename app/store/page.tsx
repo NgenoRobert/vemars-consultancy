@@ -18,9 +18,10 @@ export default function Store() {
       <div className="container-wide">
         <p className="eyebrow !text-emerald-300">Kenya / Business resources</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight sm:text-5xl">Vemars Digital Store</h1>
-        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan car wash and M-PESA agency plans, download a free sample or place an order request online.</p>
+        <p className="max-w-2xl leading-7 text-slate-200">Explore Kenyan dairy farming, car wash and M-PESA agency plans, download a free sample or place an order request online.</p>
         <a href="#packages" className="mt-5 inline-block font-bold text-emerald-300 underline">Compare M-PESA packages</a>
         <a href="#car-wash" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare car wash packages</a>
+        <a href="#dairy" className="ml-5 inline-block font-bold text-emerald-300 underline">Compare dairy packages</a>
       </div>
     </section>
     <section id="packages" className="container-wide scroll-mt-28 py-10">
@@ -40,6 +41,28 @@ export default function Store() {
             <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
             <p className="mb-5">{contents}</p>
             <Order plan="M-PESA agency" tier={name} price={price}/>
+          </article>
+        ))}
+      </div>
+      <p className="mt-5 text-sm leading-6 text-slate-700">Choose a package to request an order. We email payment instructions and deliver files after payment verification. All projections are illustrative. Custom research is quoted separately.</p>
+    </section>
+    <section id="dairy" className="container-wide scroll-mt-28 py-10">
+      <p className="eyebrow">Featured plan / Kenya</p>
+      <h2 className="mt-3 text-3xl font-bold text-navy">Dairy farming business plan</h2>
+      <p className="my-4 max-w-3xl leading-7">What can a dairy farm afford to borrow? Compare six farm setups from one to 25 cows. Test milk prices, feed costs and repayments over five years.</p>
+      <a className="inline-block rounded-lg bg-teal-800 px-5 py-3 font-bold text-white" href="/dairy-preview.pdf">Download free preview (3-page PDF)</a>
+      <details className="my-6 rounded-xl bg-slate-50 p-5">
+        <summary className="cursor-pointer font-bold text-navy">What do the estimates assume?</summary>
+        <p className="mt-3 leading-7">The five-cow example requires KES 1,690,000, including a KES 350,000 reserve. At a 15% required return, its five-year net present value is negative KES 893,424. The improved example also falls short by KES 535,852.</p>
+        <p className="mt-3 leading-7">County figures and borrowing costs are planning examples. Confirm buyer prices, permits, veterinary advice and lender terms before investing.</p>
+      </details>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[["Basic","1,000","23-page PDF plan"],["Standard","2,000","PDF and editable Word plan"],["Premium","3,500","PDF and Word plan, Excel financial model and 13 farm record sheets"]].map(([name,price,contents])=>(
+          <article key={name} className="flex flex-col rounded-xl border p-6">
+            <h3 className="font-bold text-teal-800">{name}</h3>
+            <p className="my-2 text-2xl font-bold text-navy">KES {price}</p>
+            <p className="mb-5">{contents}</p>
+            <Order plan="Dairy farming" tier={name} price={price}/>
           </article>
         ))}
       </div>
