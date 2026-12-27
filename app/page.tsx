@@ -10,6 +10,9 @@ import {
 } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { ClientTestimonialsSection } from "@/components/client-testimonials-section";
+import catalogue from "./store/plans.json";
+import { slugFor } from "./store/slugs";
+import { Smartphone, ShoppingBasket, Egg, Calculator } from "lucide-react";
 import { plans } from "@/lib/plans";
 
 export const metadata = pageMetadata("/");
@@ -59,6 +62,42 @@ export default function HomePage() {
             );
           })}
           <Link href="/store" className="flex items-center justify-between rounded-xl bg-navy px-6 py-4 text-white hover:bg-teal-900"><span><strong>Vemars Digital Store</strong><span className="block text-sm text-teal-100">Explore business plans and financial models</span></span><ArrowRight size={20}/></Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="featured-plans" className="container-wide pb-9">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="featured-plans" className="text-2xl font-bold tracking-tight text-navy">Featured business plans</h2>
+          <Link href="/store" className="flex items-center gap-2 text-sm font-bold text-teal-800 hover:underline">View all {catalogue.length} plans <ArrowRight size={16}/></Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {([
+            ["packages", Smartphone, "Compare a standalone agency with a counter in an existing shop.", "bg-teal-800"],
+            ["retail", ShoppingBasket, "Test stock costs and margins across three shop sizes.", "bg-amber-800"],
+            ["poultry", Egg, "Compare feed bills and egg sales for 300 to 1,200 layers.", "bg-lime-800"],
+          ] as const).map(([id, Icon, summary, color]) => {
+            const item = catalogue.find(p => p.id === id);
+            if (!item) return null;
+            return <Link key={id} href={"/store/"+slugFor(id)} className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 hover:border-teal-700">
+              <div className="flex items-center gap-3">
+                <Icon size={40} aria-hidden="true" className={color+" shrink-0 rounded-lg p-2 text-white"}/>
+                <h3 className="text-lg font-bold text-navy">{item.plan}</h3>
+              </div>
+              <p className="my-3 text-sm leading-6 text-slate-600">{summary}</p>
+              <div className="mt-auto flex flex-wrap justify-between gap-2 text-sm font-bold text-navy">
+                From KES {item.tiers[0][1]}
+                <span className="flex items-center gap-1 text-teal-800 group-hover:underline">Preview plan <ArrowRight size={16}/></span>
+              </div>
+            </Link>;
+          })}
+        </div>
+        <div className="mt-3 grid overflow-hidden rounded-xl text-sm font-bold md:grid-cols-2">
+          <Link href="/store#bundles" className="flex items-center justify-between gap-3 bg-navy p-5 text-white hover:bg-teal-900">
+            Save 10% on selected Premium bundles <ArrowRight size={18}/>
+          </Link>
+          <Link href="/store/feasibility" className="flex items-center gap-3 bg-teal-50 p-5 text-teal-900 hover:bg-teal-100">
+            <Calculator size={20}/> Free business break-even calculator <ArrowRight className="ml-auto" size={18}/>
+          </Link>
         </div>
       </section>
 
