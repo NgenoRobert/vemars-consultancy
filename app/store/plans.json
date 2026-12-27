@@ -1,0 +1,132 @@
+[
+  {
+    "id": "packages",
+    "plan": "M-PESA agency",
+    "preview": "/mpesa-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "750",
+        "19-page PDF plan"
+      ],
+      [
+        "Standard",
+        "1,500",
+        "PDF and editable Word plan"
+      ],
+      [
+        "Premium",
+        "2,500",
+        "PDF and Word plan, 18-sheet Excel model and eight operating templates"
+      ]
+    ],
+    "notes": [
+      "The standalone example uses KES 425,000 in starting capital, 120 paid transactions daily for 26 days and KES 12.57 retained per transaction. After monthly operating costs of KES 25,000, about KES 14,218 remains before tax. Allowing KES 18,000 for owner time gives a monthly shortfall of KES 3,782.",
+      "The model assumes 5% withholding and 30% company income tax. The KES 20,000 setup allowance is a planning budget. Confirm tax treatment, county permits, wage requirements, eligibility, commissions and settlement terms locally. This independent guide does not guarantee appointment or income."
+    ]
+  },
+  {
+    "id": "retail",
+    "plan": "Mini supermarket",
+    "preview": "/retail-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "32-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word plan"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF and Word plan, three Excel financial models and nine retail templates"
+      ]
+    ],
+    "notes": [
+      "The mini supermarket example starts with KES 1,870,000. At 150 baskets a day averaging KES 400 over 30 days, monthly sales reach KES 1,800,000. Increasing stock losses from 2% to 4% cuts the monthly operating surplus from KES 83,000 to KES 47,000.",
+      "The kiosk and larger outlet examples require KES 230,000 and KES 7,000,000 respectively. Forecasts exclude tax and financing. Confirm local rents, supplier terms, permits and staffing costs."
+    ]
+  },
+  {
+    "id": "dairy",
+    "plan": "Dairy farming",
+    "preview": "/dairy-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "1,000",
+        "24-page PDF plan"
+      ],
+      [
+        "Standard",
+        "2,000",
+        "PDF and editable Word plan"
+      ],
+      [
+        "Premium",
+        "3,500",
+        "PDF and Word plan, Excel financial model, printable investment summary and 13 farm record sheets"
+      ]
+    ],
+    "notes": [
+      "The five-cow example requires KES 1,690,000, including a KES 350,000 reserve. At a 15% required return, its five-year net present value is negative KES 893,424. The improved example also falls short by KES 535,852.",
+      "County figures and borrowing costs are planning examples. Confirm buyer prices, permits, veterinary advice and lender terms before investing."
+    ]
+  },
+  {
+    "id": "car-wash",
+    "plan": "Car wash",
+    "preview": "/car-wash-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "750",
+        "28-page PDF plan"
+      ],
+      [
+        "Standard",
+        "1,500",
+        "PDF and editable Word plan"
+      ],
+      [
+        "Premium",
+        "2,500",
+        "PDF and Word plan, Excel financial model and eight operating templates"
+      ]
+    ],
+    "notes": [
+      "The example starts with KES 575,000. At KES 500 per wash, 18 vehicles daily for 26 days generate KES 234,000. After operating costs, KES 51,120 remains before tax and financing. At 14 vehicles daily, that falls to KES 15,760.",
+      "The higher estimate uses both bays at full practical capacity. Check customer demand, local water tariffs, equipment quotes, county permits and wastewater requirements before investing."
+    ]
+  },
+  {
+    "id": "salon",
+    "plan": "Salon & Barbershop",
+    "preview": "/salon-preview.pdf",
+    "tiers": [
+      [
+        "Basic",
+        "750",
+        "32-page PDF plan"
+      ],
+      [
+        "Standard",
+        "1,500",
+        "PDF and editable Word plan"
+      ],
+      [
+        "Premium",
+        "2,500",
+        "PDF and Word plan, three Excel financial models and nine operating templates"
+      ]
+    ],
+    "notes": [
+      "The budget shop starts with KES 135,000. At 20 haircuts for KES 50 each and three styling jobs for KES 300 each per day, it earns KES 49,400 over 26 days. That leaves KES 2,400 before tax and financing. One fewer styling job each day turns that into a KES 2,800 monthly loss.",
+      "The middle-income and higher-income examples require KES 503,000 and KES 1,640,000 respectively. These are illustrative budgets. Check demand, lease costs, lawful pay and county requirements before investing."
+    ]
+  }
+]
