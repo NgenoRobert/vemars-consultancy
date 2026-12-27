@@ -6,6 +6,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, Mail, X } from "lucide-react";
 
+const storeLinks = [
+  ["Business Plans", "/store"],
+  ["Free Business Break-Even Calculator", "/store/feasibility"],
+];
+
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About us" },
@@ -44,7 +49,7 @@ export function SiteHeader() {
                 onClick={()=>setDropdown(dropdown===link.href?"":link.href)}>{link.label}</button>
               {dropdown===link.href && <div className="absolute left-0 top-full mt-3 w-64 rounded-xl border bg-white p-2 shadow-lg">
                 {(link.href==="/services" ? [["All services","/services"], ...categories.map((group,i)=>[group.title,"/services#category-"+i])] :
-                  link.href==="/store" ? [["Business plans","/store"],["Planned packages","/store#packages"],["Custom business plans","/services#feasibility"]] :
+                  link.href==="/store" ? storeLinks :
                   [["Calculators","/tools"],["Tax calendar","/tax-calendar"]]).map(([label,href])=>(
                     <Link key={href} href={href} onClick={()=>setDropdown("")} className="block rounded-lg p-3 text-sm font-semibold text-navy hover:bg-teal-50">{label}</Link>
                   ))}
@@ -72,7 +77,14 @@ export function SiteHeader() {
       </div>
       {menuOpen && (
         <nav className="max-h-[75vh] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
-          {[...links, {href:"/tax-calendar", label:"Tax calendar"}].map((link) => (
+          {[...links, {href:"/tax-calendar", label:"Tax calendar"}].map((link) => link.href === "/store" ? (
+            <details key={link.href} className="border-b border-slate-100 text-sm font-semibold text-slate-700">
+              <summary className="cursor-pointer py-3.5">{link.label}</summary>
+              {storeLinks.map(([label,href]) => (
+                <Link key={href} className="block px-4 py-3 text-navy" href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
+              ))}
+            </details>
+          ) : (
             <Link key={link.href} className="block border-b border-slate-100 py-3.5 text-sm font-semibold text-slate-700" href={link.href} onClick={() => setMenuOpen(false)}>
               {link.label}
             </Link>

@@ -58,7 +58,7 @@ export default function HomePage() {
               </details>
             );
           })}
-          <Link href="/store" className="flex items-center justify-between rounded-xl bg-navy px-6 py-4 text-white hover:bg-teal-900"><span><strong>Vemars Digital Store</strong><span className="block text-sm text-teal-100">Preview upcoming business plans</span></span><ArrowRight size={20}/></Link>
+          <Link href="/store" className="flex items-center justify-between rounded-xl bg-navy px-6 py-4 text-white hover:bg-teal-900"><span><strong>Vemars Digital Store</strong><span className="block text-sm text-teal-100">Explore business plans and financial models</span></span><ArrowRight size={20}/></Link>
         </div>
       </section>
 
