@@ -6,7 +6,7 @@ import { track } from "@vercel/analytics";
 import plans from "@/app/store/plans.json";
 import { slugFor } from "@/app/store/slugs";
 
-const id=process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
+const id=process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-J3DWFF0MZ0";
 const enabled=/^G-[A-Z0-9]+$/.test(id);
 const key="vemars-ga-choice";
 type Browser=Window & {dataLayer?:unknown[]; gtag?:(...args:unknown[])=>void};
@@ -41,10 +41,12 @@ export default function SiteMeasurement(){
       document.head.appendChild(script);
     }
     w.gtag("event","page_view",{page_location:location.origin+path,page_referrer:""});
+    const item=plans.find(p=>path==="/store/"+slugFor(p.id));
+    if(item)w.gtag("event","plan_view",{plan:item.plan});
   },[path,status]);
   useEffect(()=>{
     const item=plans.find(p=>path==="/store/"+slugFor(p.id));
-    if(item)storeEvent("plan_view",item.plan);
+    if(item)track("plan_view",{plan:item.plan});
     function click(e:MouseEvent){
       const href=e.target instanceof Element ? e.target.closest("a")?.getAttribute("href"):null;
       const preview=plans.find(p=>p.preview===href);
