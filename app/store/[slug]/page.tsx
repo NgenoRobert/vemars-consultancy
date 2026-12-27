@@ -5,6 +5,8 @@ import plans from "../plans.json";
 import Order from "../Order";
 import { slugFor } from "../slugs";
 
+function cover(preview:string){return preview.replace("-preview.pdf","-cover.png");}
+
 type Route = {params:{slug:string}};
 export function generateStaticParams(){return plans.map(p=>({slug:slugFor(p.id)}));}
 export const dynamicParams=false;
@@ -20,7 +22,7 @@ export function generateMetadata({params}:Route){
   const title=item.plan+" business plan in Kenya | Vemars Consultancy";
   const description=`Preview the ${item.plan} business plan for Kenya. Compare PDF, editable Word and Premium Excel packages from KES ${item.tiers[0][1]}.`;
   const url=origin+"/store/"+params.slug;
-  return {title,description,alternates:{canonical:url},openGraph:{url,title,description}};
+  return {title,description,alternates:{canonical:url},openGraph:{url,title,description,images:[origin+cover(item.preview)]}};
 }
 
 export default function ProductPage({params}:Route){
@@ -28,9 +30,9 @@ export default function ProductPage({params}:Route){
   const url=origin+"/store/"+params.slug;
   const productData={
     "@context":"https://schema.org", "@type":"Product", name:item.plan+" business plan in Kenya",
-    description:item.notes[0], url, brand:{"@type":"Brand",name:"Vemars Consultancy"},
+    image:[origin+cover(item.preview)], description:item.notes[0], url, brand:{"@type":"Brand",name:"Vemars Consultancy"},
     offers:item.tiers.map(([name,price,description])=>({
-      "@type":"Offer",name,description,url,price:price.replace(/,/g,""),priceCurrency:"KES",
+      "@type":"Offer",name,description,url,price:price.replace(/,/g,""),priceCurrency:"KES",availability:"https://schema.org/InStock",
       seller:{"@type":"Organization",name:"Vemars Consultancy"}
     }))
   };
@@ -38,9 +40,14 @@ export default function ProductPage({params}:Route){
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(productData).replace(/</g,"\\u003c")}}/>
     <Link href={"/store#"+item.id} className="font-bold text-teal-800 underline">All business plans</Link>
     <h1 className="my-5 text-3xl font-bold text-navy">{item.plan} business plan in Kenya</h1>
+    <div className="flex flex-col gap-5 sm:flex-row">
+    <a className="w-32 shrink-0 self-start sm:w-44" href={item.preview}>
+      <img className="w-full rounded-lg shadow-md" src={cover(item.preview)} alt={"Preview the "+item.plan+" business plan PDF"}/>
+    </a>
     <div className="max-w-3xl space-y-4 leading-7 text-slate-700">
       {item.notes.map(note=><p key={note}>{note}</p>)}
       <a className="inline-block rounded-lg bg-teal-800 px-4 py-3 font-bold text-white" href={item.preview}>Free three-page preview</a>
+    </div>
     </div>
     <h2 className="mb-4 mt-9 text-xl font-bold text-navy">Choose a package</h2>
     <div className="grid gap-4 md:grid-cols-3">{item.tiers.map(([tier,price,contents])=>
