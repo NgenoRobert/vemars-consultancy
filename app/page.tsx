@@ -24,7 +24,7 @@ export default function HomePage() {
     <>
       <Link href="/tax-calendar" className="flex items-center justify-center gap-3 bg-emerald-50 px-4 py-2 text-xs font-bold text-teal-900 hover:underline sm:text-sm">
         <span className="rounded bg-teal-800 px-2 py-1 text-[10px] uppercase tracking-wider text-white">Tax calendar</span>
-        Check upcoming KRA deadlines <ArrowRight size={15}/>
+        Tax and payroll deadlines <ArrowRight size={15}/>
       </Link>
       <HomeBanner />
       <nav aria-label="Quick links" className="container-wide relative -mt-10">

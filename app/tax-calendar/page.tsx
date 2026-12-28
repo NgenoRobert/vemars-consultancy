@@ -10,7 +10,7 @@ export default function TaxCalendarPage() {
       <section className="bg-navy px-5 py-16 text-white sm:py-20">
         <div className="container-wide">
           <span className="eyebrow !text-emerald-300">Your monthly compliance companion</span>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">A calmer way to keep up with <span className="text-emerald-300">tax deadlines.</span></h1>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">A calmer way to keep up with <span className="text-emerald-300">tax and payroll deadlines.</span></h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">A practical reminder of common Kenyan filing dates—filter the list, tick off items and ask us for help when you need it.</p>
         </div>
       </section>

@@ -9,6 +9,7 @@ const deadlines = [
   { date: "9th", title: "NSSF contributions", description: "Submit and remit monthly NSSF contributions.", category: "Payroll" },
   { date: "9th", title: "SHIF contributions", description: "Remit employee and employer SHIF contributions.", category: "Payroll" },
   { date: "9th", title: "Affordable Housing Levy", description: "File and remit the monthly levy for the previous month.", category: "Payroll" },
+  { date: "15th of every month", title: "HELB loan deductions", description: "Employers should submit the monthly deduction list and remit the previous month's student loan deductions to the Higher Education Loans Board (HELB) for affected employees.", category: "Payroll", guidance: "https://www.helb.co.ke/faqs/employers-faqs/" },
   { date: "20th", title: "VAT", description: "File the monthly VAT return and pay any tax due.", category: "KRA taxes" },
   { date: "20th", title: "Turnover Tax (TOT)", description: "File and pay TOT for the previous month, where applicable.", category: "KRA taxes" },
   { date: "20th", title: "Monthly Rental Income (MRI)", description: "File and pay monthly rental income tax, where applicable.", category: "KRA taxes" },
@@ -68,6 +69,7 @@ export function TaxChecklist() {
                 </div>
                 <h3 className={`mt-2 font-bold ${isComplete ? "text-slate-500 line-through" : "text-navy"}`}>{item.title}</h3>
                 <p className="mt-1 text-sm leading-6 text-slate-600">{item.description}</p>
+                {item.guidance && <a href={item.guidance} className="text-sm font-semibold text-teal-800 underline">HELB employer guidance</a>}
               </div>
               <Link
                 href={`/contact?service=${encodeURIComponent(item.category === "Payroll" ? "Payroll & statutory compliance" : "KRA tax filing")}`}
@@ -80,7 +82,7 @@ export function TaxChecklist() {
         })}
       </div>
       <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-        Deadlines are a general guide and may change with current legislation or KRA guidance. Confirm the obligation and due date for your circumstances on iTax or with a tax professional.
+        Deadlines are a general guide and may change with legislation or agency guidance. Confirm your obligations and deadlines with the relevant statutory body.
       </div>
       <Link className="button-primary mt-6" href="/contact?service=KRA%20tax%20filing">
         Get help filing <CalendarDays size={16} aria-hidden="true" />
