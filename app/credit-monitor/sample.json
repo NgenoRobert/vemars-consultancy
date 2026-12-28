@@ -1,0 +1,586 @@
+[
+  {
+    "id": "LN-26005",
+    "branch": "Bomet",
+    "officer": "Officer 1",
+    "product": "Business",
+    "balance": 610000,
+    "arrears": 225000,
+    "days": 96,
+    "score": 100,
+    "band": "Critical",
+    "drivers": [
+      {
+        "label": "96 days past due",
+        "points": 50
+      },
+      {
+        "label": "37% of balance in arrears",
+        "points": 20
+      },
+      {
+        "label": "4 missed instalments",
+        "points": 15
+      },
+      {
+        "label": "Restructured facility",
+        "points": 8
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 7
+      },
+      {
+        "label": "55 days since last contact",
+        "points": 5
+      },
+      {
+        "label": "Open policy exception",
+        "points": 5
+      }
+    ],
+    "action": "Recovery escalation and security review in line with policy"
+  },
+  {
+    "id": "LN-26012",
+    "branch": "Kericho",
+    "officer": "Officer 4",
+    "product": "Asset Finance",
+    "balance": 588000,
+    "arrears": 178000,
+    "days": 72,
+    "score": 97,
+    "band": "Critical",
+    "drivers": [
+      {
+        "label": "72 days past due",
+        "points": 42
+      },
+      {
+        "label": "30% of balance in arrears",
+        "points": 20
+      },
+      {
+        "label": "3 missed instalments",
+        "points": 15
+      },
+      {
+        "label": "Restructured facility",
+        "points": 8
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 7
+      },
+      {
+        "label": "54 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Intensive recovery plan and restructuring assessment"
+  },
+  {
+    "id": "LN-26024",
+    "branch": "Nakuru",
+    "officer": "Officer 6",
+    "product": "Institutional",
+    "balance": 840000,
+    "arrears": 119000,
+    "days": 63,
+    "score": 88,
+    "band": "Critical",
+    "drivers": [
+      {
+        "label": "63 days past due",
+        "points": 42
+      },
+      {
+        "label": "14% of balance in arrears",
+        "points": 14
+      },
+      {
+        "label": "3 missed instalments",
+        "points": 15
+      },
+      {
+        "label": "Restructured facility",
+        "points": 8
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 4
+      },
+      {
+        "label": "37 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Intensive recovery plan and restructuring assessment"
+  },
+  {
+    "id": "LN-26016",
+    "branch": "Nakuru",
+    "officer": "Officer 6",
+    "product": "Business",
+    "balance": 421000,
+    "arrears": 98000,
+    "days": 52,
+    "score": 80,
+    "band": "Critical",
+    "drivers": [
+      {
+        "label": "52 days past due",
+        "points": 35
+      },
+      {
+        "label": "23% of balance in arrears",
+        "points": 20
+      },
+      {
+        "label": "2 missed instalments",
+        "points": 10
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 5
+      },
+      {
+        "label": "43 days since last contact",
+        "points": 5
+      },
+      {
+        "label": "Open policy exception",
+        "points": 5
+      }
+    ],
+    "action": "Supervisor review, field visit and documented repayment plan"
+  },
+  {
+    "id": "LN-26022",
+    "branch": "Kericho",
+    "officer": "Officer 4",
+    "product": "Business",
+    "balance": 291000,
+    "arrears": 67000,
+    "days": 35,
+    "score": 75,
+    "band": "High",
+    "drivers": [
+      {
+        "label": "35 days past due",
+        "points": 35
+      },
+      {
+        "label": "23% of balance in arrears",
+        "points": 20
+      },
+      {
+        "label": "2 missed instalments",
+        "points": 10
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 5
+      },
+      {
+        "label": "48 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Supervisor review, field visit and documented repayment plan"
+  },
+  {
+    "id": "LN-26002",
+    "branch": "Bomet",
+    "officer": "Officer 1",
+    "product": "Agribusiness",
+    "balance": 525000,
+    "arrears": 76000,
+    "days": 38,
+    "score": 68,
+    "band": "High",
+    "drivers": [
+      {
+        "label": "38 days past due",
+        "points": 35
+      },
+      {
+        "label": "14% of balance in arrears",
+        "points": 14
+      },
+      {
+        "label": "2 missed instalments",
+        "points": 10
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 4
+      },
+      {
+        "label": "40 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Supervisor review, field visit and documented repayment plan"
+  },
+  {
+    "id": "LN-26010",
+    "branch": "Kericho",
+    "officer": "Officer 4",
+    "product": "Asset Finance",
+    "balance": 980000,
+    "arrears": 141000,
+    "days": 44,
+    "score": 68,
+    "band": "High",
+    "drivers": [
+      {
+        "label": "44 days past due",
+        "points": 35
+      },
+      {
+        "label": "14% of balance in arrears",
+        "points": 14
+      },
+      {
+        "label": "2 missed instalments",
+        "points": 10
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 4
+      },
+      {
+        "label": "46 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Supervisor review, field visit and documented repayment plan"
+  },
+  {
+    "id": "LN-26020",
+    "branch": "Kericho",
+    "officer": "Officer 3",
+    "product": "Microenterprise",
+    "balance": 159000,
+    "arrears": 25000,
+    "days": 21,
+    "score": 54,
+    "band": "Medium",
+    "drivers": [
+      {
+        "label": "21 days past due",
+        "points": 24
+      },
+      {
+        "label": "16% of balance in arrears",
+        "points": 16
+      },
+      {
+        "label": "1 missed instalment",
+        "points": 5
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 4
+      },
+      {
+        "label": "38 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Contact customer and agree a dated promise to pay"
+  },
+  {
+    "id": "LN-26004",
+    "branch": "Bomet",
+    "officer": "Officer 2",
+    "product": "Business",
+    "balance": 166000,
+    "arrears": 17000,
+    "days": 9,
+    "score": 46,
+    "band": "Medium",
+    "drivers": [
+      {
+        "label": "9 days past due",
+        "points": 24
+      },
+      {
+        "label": "10% of balance in arrears",
+        "points": 10
+      },
+      {
+        "label": "1 missed instalment",
+        "points": 5
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 2
+      },
+      {
+        "label": "27 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Contact customer and agree a dated promise to pay"
+  },
+  {
+    "id": "LN-26008",
+    "branch": "Kericho",
+    "officer": "Officer 3",
+    "product": "Business",
+    "balance": 715000,
+    "arrears": 59000,
+    "days": 27,
+    "score": 45,
+    "band": "Medium",
+    "drivers": [
+      {
+        "label": "27 days past due",
+        "points": 24
+      },
+      {
+        "label": "8% of balance in arrears",
+        "points": 8
+      },
+      {
+        "label": "1 missed instalment",
+        "points": 5
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 3
+      },
+      {
+        "label": "33 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Contact customer and agree a dated promise to pay"
+  },
+  {
+    "id": "LN-26018",
+    "branch": "Nakuru",
+    "officer": "Officer 6",
+    "product": "Microenterprise",
+    "balance": 72000,
+    "arrears": 12000,
+    "days": 6,
+    "score": 43,
+    "band": "Medium",
+    "drivers": [
+      {
+        "label": "6 days past due",
+        "points": 12
+      },
+      {
+        "label": "17% of balance in arrears",
+        "points": 17
+      },
+      {
+        "label": "1 missed instalment",
+        "points": 5
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 4
+      },
+      {
+        "label": "25 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Early reminder and confirmation of payment date"
+  },
+  {
+    "id": "LN-26014",
+    "branch": "Nakuru",
+    "officer": "Officer 5",
+    "product": "Agribusiness",
+    "balance": 356000,
+    "arrears": 22000,
+    "days": 14,
+    "score": 42,
+    "band": "Medium",
+    "drivers": [
+      {
+        "label": "14 days past due",
+        "points": 24
+      },
+      {
+        "label": "6% of balance in arrears",
+        "points": 6
+      },
+      {
+        "label": "1 missed instalment",
+        "points": 5
+      },
+      {
+        "label": "Current-month payment shortfall",
+        "points": 2
+      },
+      {
+        "label": "28 days since last contact",
+        "points": 5
+      }
+    ],
+    "action": "Contact customer and agree a dated promise to pay"
+  },
+  {
+    "id": "LN-26001",
+    "branch": "Bomet",
+    "officer": "Officer 1",
+    "product": "Business",
+    "balance": 318000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26003",
+    "branch": "Bomet",
+    "officer": "Officer 2",
+    "product": "Agribusiness",
+    "balance": 190000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26006",
+    "branch": "Bomet",
+    "officer": "Officer 2",
+    "product": "Microenterprise",
+    "balance": 69000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26007",
+    "branch": "Kericho",
+    "officer": "Officer 3",
+    "product": "Agribusiness",
+    "balance": 402000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26009",
+    "branch": "Kericho",
+    "officer": "Officer 4",
+    "product": "Microenterprise",
+    "balance": 116000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26011",
+    "branch": "Kericho",
+    "officer": "Officer 3",
+    "product": "Business",
+    "balance": 279000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26013",
+    "branch": "Nakuru",
+    "officer": "Officer 5",
+    "product": "Microenterprise",
+    "balance": 87000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26015",
+    "branch": "Nakuru",
+    "officer": "Officer 6",
+    "product": "Business",
+    "balance": 630000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26017",
+    "branch": "Nakuru",
+    "officer": "Officer 5",
+    "product": "Business",
+    "balance": 250000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26019",
+    "branch": "Bomet",
+    "officer": "Officer 1",
+    "product": "Institutional",
+    "balance": 1310000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26021",
+    "branch": "Bomet",
+    "officer": "Officer 2",
+    "product": "Agribusiness",
+    "balance": 560000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  },
+  {
+    "id": "LN-26023",
+    "branch": "Nakuru",
+    "officer": "Officer 5",
+    "product": "Microenterprise",
+    "balance": 124000,
+    "arrears": 0,
+    "days": 0,
+    "score": 0,
+    "band": "Low",
+    "drivers": [],
+    "action": "Routine monitoring and relationship follow-up"
+  }
+]

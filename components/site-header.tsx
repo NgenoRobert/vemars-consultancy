@@ -50,7 +50,7 @@ export function SiteHeader() {
               {dropdown===link.href && <div className="absolute left-0 top-full mt-3 w-64 rounded-xl border bg-white p-2 shadow-lg">
                 {(link.href==="/services" ? [["All services","/services"], ...categories.map((group,i)=>[group.title,"/services#category-"+i])] :
                   link.href==="/store" ? storeLinks :
-                  [["Calculators","/tools"],["Tax calendar","/tax-calendar"]]).map(([label,href])=>(
+                  [["Calculators","/tools"],["Credit Monitor","/credit-monitor"],["Tax calendar","/tax-calendar"]]).map(([label,href])=>(
                     <Link key={href} href={href} onClick={()=>setDropdown("")} className="block rounded-lg p-3 text-sm font-semibold text-navy hover:bg-teal-50">{label}</Link>
                   ))}
               </div>}

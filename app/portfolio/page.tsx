@@ -14,6 +14,14 @@ export default function Portfolio() {
           <p className="mt-5 max-w-xl leading-7 text-slate-200">Explore our tools and see how we approach business questions. The examples use fictional data and show no client records.</p>
         </div>
       </section>
+      <article className="container-wide mt-10">
+        <div className="rounded-3xl bg-teal-50 p-7">
+          <p className="eyebrow">Featured project / Credit supervision</p>
+          <h2 className="mt-3 text-2xl font-bold">Vemars Credit Monitor</h2>
+          <p className="my-4">Which loans need a follow-up first? Compare branches and explore the reasons behind each risk score across 24 fictional loans.</p>
+          <Link className="font-bold text-teal-800 underline" href="/credit-monitor">Explore the interactive portfolio &rarr;</Link>
+        </div>
+      </article>
       <div className="container-wide grid gap-8 py-14 lg:grid-cols-2">
 
         <article className="rounded-3xl border border-slate-200 bg-white p-6">

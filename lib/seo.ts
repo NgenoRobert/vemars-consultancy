@@ -7,6 +7,7 @@ export const pages = {
   "/about": ["About Our Consultancy in Kenya", "Learn how Vemars works with clients across Kenya and download our company profile covering accounting, research, advisory, technology and creative services."],
   "/store": ["Vemars Digital Store | Business Plans and Excel Templates in Kenya", "Compare Kenyan business plans for retail, farming, finance and services. Preview each plan free and order PDF, Word or Excel packages."],
   "/services": ["Accounting, Tax & Business Advisory in Kenya", "Explore our services across accounting and tax, economic research, business advisory, data analytics, websites, training and graphic design in Kenya."],
+  "/credit-monitor": ["Vemars Credit Monitor | Loan Portfolio Demo", "Explore fictional Kenyan loan portfolios, compare branches, review PAR30 and PAR90 and see what drives each loan risk score."],
   "/tools": ["Kenya PAYE, VAT, Loan & Currency Calculators", "Estimate take-home pay, convert currencies and calculate loan payments, VAT, break-even sales, investment returns and survey sample sizes."],
   "/tax-calendar": ["Kenya Tax Calendar & Filing Deadlines", "Track HELB loan deductions, statutory payroll deadlines, VAT and annual returns with a filterable checklist for Kenyan businesses."],
   "/portfolio": ["Sample Projects in Accounting & Research", "Explore a sales reconciliation, survey dashboard, tax planning checklist and cash flow forecast. Download a sample dataset for practice."],
