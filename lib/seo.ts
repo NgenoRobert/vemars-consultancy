@@ -5,7 +5,7 @@ export const origin = "https://www.vemarsconsultancy.co.ke";
 export const pages = {
   "/": ["Accounting, Economics & Research in Kenya", "Get bookkeeping, KRA tax, payroll, economic research and data analysis support for your Kenyan business, NGO or research project."],
   "/about": ["About Our Consultancy in Kenya", "Learn how Vemars works with clients across Kenya and download our company profile covering accounting, research, advisory, technology and creative services."],
-  "/store": ["Vemars Digital Store | Business Plans in Kenya", "Compare Kenyan business plans for retail, farming, finance and services. Preview each plan free and order PDF, Word or Excel packages."],
+  "/store": ["Vemars Digital Store | Business Plans and Excel Templates in Kenya", "Compare Kenyan business plans for retail, farming, finance and services. Preview each plan free and order PDF, Word or Excel packages."],
   "/services": ["Accounting, Tax & Business Advisory in Kenya", "Explore our services across accounting and tax, economic research, business advisory, data analytics, websites, training and graphic design in Kenya."],
   "/tools": ["Kenya PAYE, VAT, Loan & Currency Calculators", "Estimate take-home pay, convert currencies and calculate loan payments, VAT, break-even sales, investment returns and survey sample sizes."],
   "/tax-calendar": ["Kenya Tax Calendar & Filing Deadlines", "Track common KRA deadlines for payroll, VAT and annual returns with a filterable checklist for Kenyan businesses."],

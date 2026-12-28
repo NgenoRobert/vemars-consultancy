@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import { categories } from "@/lib/categories";
 import { serviceSections } from "@/lib/catalogue";
 import { HomeBanner } from "@/components/home-banner";
+import CashPreview from "@/components/cash-preview";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BookOpenCheck,
@@ -61,7 +63,7 @@ export default function HomePage() {
               </details>
             );
           })}
-          <Link href="/store" className="flex items-center justify-between rounded-xl bg-navy px-6 py-4 text-white hover:bg-teal-900"><span><strong>Vemars Digital Store</strong><span className="block text-sm text-teal-100">Explore business plans and financial models</span></span><ArrowRight size={20}/></Link>
+          <Link href="/store" className="flex items-center justify-between rounded-xl bg-navy px-6 py-4 text-white hover:bg-teal-900"><span><strong>Vemars Digital Store</strong><span className="block text-sm text-teal-100">Explore business plans and Excel templates</span></span><ArrowRight size={20}/></Link>
         </div>
       </section>
 
@@ -78,7 +80,12 @@ export default function HomePage() {
           ] as const).map(([id, Icon, summary, color]) => {
             const item = catalogue.find(p => p.id === id);
             if (!item) return null;
-            return <Link key={id} href={"/store/"+slugFor(id)} className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 hover:border-teal-700">
+            return <Link key={id} href={"/store/"+slugFor(id)} className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-5 hover:border-teal-700 motion-safe:transition-shadow hover:shadow-lg">
+              <div className={"relative -mx-5 -mt-5 mb-5 flex h-40 justify-center overflow-hidden bg-gradient-to-br from-white/20 to-black/25 "+color}>
+                <div aria-hidden="true" className="absolute -right-8 -top-14 h-48 w-48 rounded-full border border-white/20 ring-[28px] ring-white/10"/>
+                <Image alt="" src={item.preview.replace("-preview.pdf","-cover.png")} width={140} height={198} unoptimized
+                  className="mt-4 h-auto w-36 self-start -rotate-6 rounded-sm shadow-2xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-0 motion-safe:group-hover:-translate-y-2"/>
+              </div>
               <div className="flex items-center gap-3">
                 <Icon size={40} aria-hidden="true" className={color+" shrink-0 rounded-lg p-2 text-white"}/>
                 <h3 className="text-lg font-bold text-navy">{item.plan}</h3>
@@ -101,6 +108,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <CashPreview />
       <ClientTestimonialsSection />
 
       <section id="pricing" className="scroll-mt-24 py-10 bg-paper">

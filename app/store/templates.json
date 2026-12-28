@@ -1,0 +1,26 @@
+[
+  {
+    "plan": "Bookkeeping Excel template",
+    "slug": "bookkeeping",
+    "price": "1,500",
+    "summary": "Record up to 1,000 cash movements, reconcile monthly balances and flag duplicate references. Cash basis only."
+  },
+  {
+    "plan": "Payroll Excel template",
+    "slug": "payroll",
+    "price": "2,000",
+    "summary": "Estimate monthly take-home pay for up to 100 resident employees and print individual payslips. Uses editable February 2026 assumptions. Verify statutory rates before use."
+  },
+  {
+    "plan": "Inventory Excel template",
+    "slug": "inventory",
+    "price": "1,500",
+    "summary": "Track up to 100 products and 1,000 movements. See stock values at standard cost and suggested reorder quantities."
+  },
+  {
+    "plan": "Cash flow Excel template",
+    "slug": "cash-flow",
+    "price": "1,500",
+    "summary": "Forecast 12 months of cash receipts and payments. Test a collection shortfall and see the additional cash reserve needed."
+  }
+]
