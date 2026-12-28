@@ -39,7 +39,9 @@ export async function POST(req:Request){
     const fixed=bundle??template;
     const price=fixed ? (order.tier==="Premium" ? fixed.price : undefined)
       : listing?.tiers.find(([name])=>name===order.tier)?.[1];
-    if(!price||Number(price.replace(/,/g,""))!==order.amount)return respond(409);
+    // Honour existing Premium orders recorded at the original Excel launch prices.
+    const launchOrder=template && order.tier==="Premium" && order.amount===(template.slug==="payroll"?2000:1500);
+    if(!price||(!launchOrder && Number(price.replace(/,/g,""))!==order.amount))return respond(409);
     if(req.headers.get("x-order-amount")!==String(order.amount)||
        req.headers.get("x-recipient-check")!==createHash("sha256").update(order.email).digest("hex"))return respond(409);
     const data=Buffer.from(await req.arrayBuffer());
