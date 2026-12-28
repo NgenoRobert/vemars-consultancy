@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { storeEvent } from "@/components/site-measurement";
 import { useRef, useState } from "react";
 
@@ -38,7 +38,7 @@ export default function Order({plan,tier,price}:{plan:string;tier:string;price:s
           <label className="block">Phone (optional)<input className={field} name="phone" type="tel" autoComplete="tel" maxLength={30}/></label>
           <label className="block">Additional instructions (optional)<textarea className={field} name="notes" rows={2} maxLength={600}/></label>
           <input hidden name="website" autoComplete="off"/>
-          <p>No payment is taken here. We will email instructions and send your files after payment verification. Please exclude sensitive details. <a className="underline" href="/privacy" target="_blank" rel="noreferrer">Privacy policy</a></p>
+          <p>No payment is taken here. We will email instructions and send your files within one business day after payment verification. <a className="underline" href="/delivery-refunds" target="_blank" rel="noreferrer">Delivery and refunds</a>. Please exclude sensitive details. <a className="underline" href="/privacy" target="_blank" rel="noreferrer">Privacy policy</a></p>
           {error && <p role="alert" className="text-red-800">{error}</p>}
           <button className="w-full rounded-lg bg-teal-800 p-3 font-bold text-white">{busy?"Submitting…":"Submit order request"}</button>
         </fieldset>

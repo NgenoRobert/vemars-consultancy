@@ -1,3 +1,4 @@
+import guides from "../../insights/guides.json";
 ﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { origin } from "@/lib/seo";
@@ -55,7 +56,8 @@ export default function ProductPage({params}:Route){
         <h3 className="font-bold text-navy">{tier} · KES {price}</h3>
         <p>{contents}</p><Order plan={item.plan} tier={tier} price={price}/>
       </article>)}</div>
-    <p className="mt-5">We email payment instructions and send files after verification. The examples are illustrative.</p>
+    <p className="mt-5">We email payment instructions and send files within one business day after payment verification. <Link href="/delivery-refunds" className="underline">Delivery and refunds</Link>. The examples are illustrative.</p>
+    {guides.filter(g=>g.id===item.id).map(g=><Link key={g.slug} href={"/insights/"+g.slug} className="mt-5 block font-bold text-teal-800 underline">{g.title}</Link>)}
     <aside className="mt-6 rounded-xl bg-teal-50 p-5">
       <h2 className="font-bold text-navy">Have you used this plan?</h2>
       <p className="mt-2">Reply to your delivery email with what helped and what could improve. We check feedback against completed orders and ask permission before publishing a quote.</p>

@@ -46,7 +46,7 @@ export async function POST(req:Request){
     if(!saved)console.error("Reconcile store order from inbox",ref);
   }
   let confirmed=false;
-  const next="We will email payment instructions separately. After verifying payment, we will send the files to this email address. For help, reply with your order reference.";
+  const next="We will email payment instructions separately. We will send the files to this email address within one business day after payment verification. Delivery and refunds at https://www.vemarsconsultancy.co.ke/delivery-refunds. For help, reply with your order reference.";
   try{
     const result=await mail.emails.send({from,to:email,replyTo:inbox,subject:"Vemars order request received | "+ref,
       text:["Thank you for your order request.",...summary,next,inbox].join("\n"),

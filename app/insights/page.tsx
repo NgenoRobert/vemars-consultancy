@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
-﻿import Link from "next/link";
+import articles from "./guides.json";
+import Link from "next/link";
 
 const guides = [
   ["Economics", "Did sales grow after inflation?", "Suppose annual sales rose from KES 1 million to KES 1.08 million while relevant prices rose 5%. Divide 1.08 by 1.05 and subtract one. Real growth was about 2.86%.", "Choose a price index that reflects what you sell. Compare the same periods and check unit sales alongside revenue. The national consumer price index may differ from your sector.", "https://www.knbs.or.ke/", "Kenya National Bureau of Statistics"],
@@ -15,6 +16,11 @@ export default function Insights(){
     <Link href="/economy" className="button-primary mb-6">View Kenya economic indicators</Link>
     <p>Worked examples using illustrative figures for Kenyan businesses and research teams.</p>
     <div className="mt-8 grid gap-5 lg:grid-cols-3">
+      {articles.map(a=><article key={a.slug} className="flex flex-col rounded-xl border bg-teal-50 p-6">
+        <h2 className="mb-3 text-xl font-bold text-navy"><Link href={"/insights/"+a.slug}>{a.title}</Link></h2>
+        <p className="mb-4 leading-7">{a.summary}</p>
+        <Link href={"/insights/"+a.slug} className="mt-auto font-bold text-teal-800 underline">See the calculations</Link>
+      </article>)}
       {guides.map(([topic,title,example,action,href,label])=><article key={title} className="flex flex-col rounded-xl border border-t-4 border-t-teal-700 bg-white p-6">
         <span className="text-sm font-bold text-teal-800">{topic}</span>
         <h2 className="my-4 text-2xl font-bold text-navy">{title}</h2>

@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "mpesa-agency-break-even-kenya",
+    "id": "packages",
+    "title": "How many daily transactions can sustain an M-PESA agency in Kenya?",
+    "summary": "Estimate the transaction volume needed to cover shop expenses and pay yourself. Compare a dedicated outlet with a counter in an existing shop.",
+    "sections": [
+      [
+        "Start with retained commission",
+        "A customer depositing KES 5,000 has not generated KES 5,000 of revenue for the agent. Use the amount you retain after applicable commission splits and transaction costs. For a proposed site, obtain current written terms from the operator or authorised partner. Separate deposits and withdrawals by value band before calculating a weighted average."
+      ],
+      [
+        "Include the cost of your time",
+        "Suppose you retain KES 12.57 per paid transaction and trade 26 days a month. Monthly operating expenses of KES 25,000 require 77 paid transactions a day, rounding up. Add KES 18,000 for your time and the target becomes 132. At 120 daily transactions the business is about KES 3,782 short of that higher target each month."
+      ],
+      [
+        "Compare locations using the same method",
+        "If an existing shop needs another KES 12,000 a month for staffing and security, its incremental break-even is 37 transactions daily at the same commission. Include the value of sales displaced while staff serve the counter. Compare additional costs with additional income."
+      ],
+      [
+        "Check liquidity before committing",
+        "Observe ordinary weekdays and a payday separately. Estimate cash needed for withdrawals and electronic float for deposits during the busiest interval between rebalancing trips. Budget for both even if total daily deposits and withdrawals look balanced. Confirm eligibility and authorisation before signing a lease."
+      ]
+    ]
+  },
+  {
+    "slug": "mini-supermarket-stock-budget-kenya",
+    "id": "retail",
+    "title": "How much opening stock does a mini supermarket need in Kenya?",
+    "summary": "Use daily sales, gross margin and supplier lead times to estimate opening stock and protect cash for the first reorder.",
+    "sections": [
+      [
+        "Convert shelf prices to buying costs",
+        "Suppose you expect KES 20,000 in daily sales at a 15% gross margin. The goods sold cost KES 17,000 a day. A 14-day supply therefore costs KES 238,000 before extra safety stock. A 15% markup on cost produces a different answer. Check which measure your supplier uses."
+      ],
+      [
+        "Set reorder points by product",
+        "For a line selling eight units a day, a three-day delivery lead time uses 24 units. Add two days of safety stock and reorder when available stock falls to 40 units, allowing for orders already in transit. For perishables, check that you can sell the replenishment before expiry."
+      ],
+      [
+        "Stress-test cash shortages",
+        "With KES 3,000 gross profit per day, losses equal to 2% of sales consume KES 400. That leaves KES 2,600 daily, or KES 67,600 over 26 trading days, for rent, payroll and other expenses. If those bills total KES 70,000, the monthly gap is KES 2,400."
+      ],
+      [
+        "Before placing the first order",
+        "List the top 20 lines, pack sizes, wholesale prices, delivery days and return terms. Call two suppliers for comparable quotes. Keep rent deposits, shelving, permits and a cash reserve separate from the inventory budget. Count fast-moving lines after the first week and update your reorder points."
+      ]
+    ]
+  },
+  {
+    "slug": "poultry-egg-production-cost-kenya",
+    "id": "poultry",
+    "title": "What does it cost to produce a tray of eggs in Kenya?",
+    "summary": "Work through a 600-layer example and see how feed prices and saleable egg output affect the cost of each tray.",
+    "sections": [
+      [
+        "Count only eggs you can sell",
+        "At 80% saleable output, 600 layers produce 480 saleable eggs daily. That fills 16 trays of 30 eggs, or 480 trays in a 30-day month. Record cracked eggs separately so they do not inflate your sales estimate."
+      ],
+      [
+        "Estimate feed cost per tray",
+        "Using an illustrative daily allowance of 110 grams per bird, monthly feed use is 1,980 kg. At KES 55 per kg, that costs KES 108,900, or KES 226.88 per tray. A KES 5 increase per kg adds KES 9,900 monthly. Use your own flock records and supplier quotations."
+      ],
+      [
+        "Test a drop in production",
+        "At 70% saleable output, the same flock produces 420 trays per month. Holding feed use constant raises feed cost to KES 259.29 per tray. Compare that with the amount your buyer actually pays after any delivery deductions."
+      ],
+      [
+        "Allow for flock replacement",
+        "If all other monthly costs including labour and replacement total KES 72,100, and packaging and transport cost KES 28 per tray, break-even at 480 trays is KES 405.08 per tray before financing and tax. Count delivery only once. Check whether operating surpluses will also repay housing and opening flock costs within your investment horizon."
+      ]
+    ]
+  }
+]
