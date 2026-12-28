@@ -10,10 +10,10 @@ export default function Order({plan,tier,price}:{plan:string;tier:string;price:s
   const [receipt,setReceipt]=useState("");
   const field="block w-full rounded-lg border border-slate-300 px-3 py-2 mt-1 font-normal";
   return <>
-    <button className="mt-auto rounded-lg bg-teal-800 p-3 font-bold text-white" onClick={()=>{dialog.current?.showModal();storeEvent("order_open",plan,tier)}}>Order {tier}</button>
+    <button className="mt-auto rounded-lg bg-teal-800 p-3 font-bold text-white" onClick={()=>{dialog.current?.showModal();storeEvent("order_open",plan,tier)}}>Order {plan==="Vemars Credit Monitor Learning Edition"?"Learning Edition":tier}</button>
     <dialog ref={dialog} aria-label={plan+" order"} className="m-auto w-[94%] max-w-lg rounded-2xl p-6 text-slate-800 backdrop:bg-slate-900/60" onCancel={e=>{if(busy)e.preventDefault()}}>
       <button className="float-right p-1 text-sm underline" disabled={busy} onClick={()=>dialog.current?.close()}>Close</button>
-      <h3 className="text-xl font-bold text-navy">{plan} {plan.endsWith("Excel template")?"":plan.includes(" + ")?"bundle":"business plan"}</h3>
+      <h3 className="text-xl font-bold text-navy">{plan} {plan==="Vemars Credit Monitor Learning Edition"||plan.endsWith("Excel template")?"":plan.includes(" + ")?"bundle":"business plan"}</h3>
       <p className="my-3 rounded-lg bg-teal-50 p-3 font-bold text-teal-900">{tier} · KES {price}</p>
       {receipt ? <div role="status"><p>{receipt}</p><p className="mt-3">Payment pending. We will email payment instructions and deliver your files by email after verification.</p>
       <button className="mt-4 underline" onClick={()=>{requestId.current="";setReceipt("");dialog.current?.close()}}>Start another order</button></div> :
@@ -33,6 +33,7 @@ export default function Order({plan,tier,price}:{plan:string;tier:string;price:s
         finally {setBusy(false);}
       }}>
         <fieldset disabled={busy} className="space-y-3">
+          {plan==="Vemars Credit Monitor Learning Edition" && <label className="block"><input type="checkbox" required name="trainingTerms" value="accepted"/> I accept a perpetual, single-user licence for version 1.0. Fictional training data only. No sharing, resale or live lending use.</label>}
           <label className="block">Full name<input className={field} name="name" autoComplete="name" required maxLength={100}/></label>
           <label className="block">Delivery email<input className={field} name="email" type="email" autoComplete="email" required maxLength={254}/></label>
           <label className="block">Phone (optional)<input className={field} name="phone" type="tel" autoComplete="tel" maxLength={30}/></label>

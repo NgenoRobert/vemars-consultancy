@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { Resend } from "resend";
 import { storage } from "@/lib/store-sync";
+import training from "@/app/credit-monitor/product.json";
 import bundles from "@/app/store/bundles.json";
 import templates from "@/app/store/templates.json";
 import plans from "@/app/store/plans.json";
@@ -36,7 +37,8 @@ export async function POST(req:Request){
     const bundle=bundles.find(b=>b.plan===order.plan);
     const listing=plans.find(p=>p.plan===order.plan);
     const template=templates.find(t=>t.plan===order.plan);
-    const fixed=bundle??template;
+    const software=order.plan===training.plan ? training : undefined;
+    const fixed=bundle??template??software;
     const price=fixed ? (order.tier==="Premium" ? fixed.price : undefined)
       : listing?.tiers.find(([name])=>name===order.tier)?.[1];
     // Honour existing Premium orders recorded at the original Excel launch prices.
@@ -54,15 +56,15 @@ export async function POST(req:Request){
     const attachments=[];
     for(const [i,part] of parts.entries()){
       const member=plans.find(p=>p.plan===(bundle ? bundle.members[i] : order.plan));
-      if(!member&&!template)return respond(409);
-      const sha=checks[(template?.plan??member!.plan)+"|"+order.tier];
+      if(!member&&!template&&!software)return respond(409);
+      const sha=software?.sha??checks[(template?.plan??member!.plan)+"|"+order.tier];
       if(!/^[a-f0-9]{64}$/.test(sha))return respond(503);
       if(createHash("sha256").update(part).digest("hex")!==sha)return respond(409);
-      const filename="Vemars-"+(template?.slug??member!.preview.slice(1).replace("-preview.pdf",""))+"-"+order.tier+(order.tier==="Basic"?".pdf":".zip");
+      const filename="Vemars-"+(software?.slug??template?.slug??member!.preview.slice(1).replace("-preview.pdf",""))+"-"+order.tier+(order.tier==="Basic"?".pdf":".zip");
       attachments.push({filename,content:part.toString("base64")});
     }
-    const product=template?template.plan:order.plan+(bundle?" bundle":" business plan");
-    const instructions=template?"Extract the ZIP and start with the Example workbook. Save a copy of Blank for your own data. Check rates and assumptions before use.":bundle?"Extract each ZIP into a separate folder.":order.tier==="Basic"?"Open the attached PDF to read your plan.":"Extract the ZIP file before opening your documents.";
+    const product=software?.plan??(template?template.plan:order.plan+(bundle?" bundle":" business plan"));
+    const instructions=software?"Extract the ZIP and open index.html. See START HERE.txt and LICENCE.txt. Your order reference is proof of your single-user training licence. Use fictional data only.":template?"Extract the ZIP and start with the Example workbook. Save a copy of Blank for your own data. Check rates and assumptions before use.":bundle?"Extract each ZIP into a separate folder.":order.tier==="Basic"?"Open the attached PDF to read your plan.":"Extract the ZIP file before opening your documents.";
     const review="How did the documents help? Reply with one thing you found useful or would improve. Feedback stays private unless you give permission to publish it.";
     const details=[product,order.tier+" package","KES "+order.amount.toLocaleString("en-KE"),ref];
     const mail=new Resend(key);

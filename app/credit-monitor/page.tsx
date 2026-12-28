@@ -1,4 +1,6 @@
-﻿import Link from "next/link";
+import training from "@/app/credit-monitor/product.json";
+import Order from "../store/Order";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import Demo from "./demo";
 
@@ -25,6 +27,15 @@ export default function CreditMonitor() {
       </div>
     </section>
     <Demo />
+    {process.env.CREDIT_TRAINING_SALES!=="disabled" && <section className="container-wide pb-12">
+      <div className="rounded-2xl bg-teal-50 p-7">
+        <p className="eyebrow">Offline Learning Edition 1.0</p>
+        <h2 className="my-3 text-2xl font-bold">Single user &middot; KES {training.price} once</h2>
+        <p className="mb-4">Practise collections, change risk thresholds and print reports with 24 fictional loans and three exercises. Extract the ZIP and open index.html in desktop Edge or Chrome. No real borrower data, uploads or shared branch use.</p>
+        <Order plan={training.plan} tier="Premium" price={training.price}/>
+        <p className="mt-4">Branch and enterprise pricing by enquiry.</p>
+      </div>
+    </section>}
     <section className="container-wide pb-14">
       <h2 className="text-2xl font-bold">Adapt the monitor to your lending policy</h2>
       <p className="my-3 max-w-2xl">Discuss branch reporting, collection follow-ups and risk thresholds with Vemars. Please leave borrower details out of your enquiry.</p>
