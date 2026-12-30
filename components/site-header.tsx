@@ -3,7 +3,7 @@
 import { categories } from "@/lib/categories";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Menu, Mail, X } from "lucide-react";
 
 const storeLinks = [
@@ -25,7 +25,6 @@ const links = [
 export function SiteHeader() {
   const [dropdown,setDropdown] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <>
@@ -68,19 +67,16 @@ export function SiteHeader() {
 
         <button
           type="button"
-          ref={menuButtonRef}
           className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-navy xl:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </div>
       {menuOpen && (
-        <nav id="mobile-navigation" className="max-h-[75vh] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation"
-          onKeyDown={event => { if (event.key === "Escape") { setMenuOpen(false); menuButtonRef.current?.focus(); } }}>
+        <nav className="max-h-[75vh] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden" aria-label="Mobile navigation">
           {[...links, {href:"/tax-calendar", label:"Tax calendar"}].map((link) => link.href === "/store" ? (
             <details key={link.href} className="border-b border-slate-100 text-sm font-semibold text-slate-700">
               <summary className="cursor-pointer py-3.5">{link.label}</summary>
